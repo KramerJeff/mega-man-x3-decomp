@@ -1,0 +1,219 @@
+# Roadmap
+
+Goal: Mega Man X3 (USA) as named, documented 65816 source that rebuilds to a byte-identical ROM, then a C port that behaves the same frame by frame.
+
+Done means all of these hold:
+
+- `python tools/check_build.py` prints `MATCH b226f7ec59283b05c1e276e2f433893f45027cac`.
+- Every routine and data label has a real name. Branch targets inside a routine are local labels.
+- Every pointer is a label, so a bank can grow by one byte and the game plays the same.
+- The Cx4 program and the sound driver are source, not `db` bytes.
+- The source is split into files by game system, with one checked note per system.
+- The whole game runs in C and matches the ROM on every frame of a full playthrough.
+
+## What we know about the ROM
+
+Measured on 2026-12-28 from the ROM in the repo root.
+
+| Fact | Value |
+| --- | --- |
+| File | `Mega Man X3 (USA).sfc`, 2,097,152 bytes, no copier header |
+| sha1 | `b226f7ec59283b05c1e276e2f433893f45027cac` |
+| CRC32 | `FA0FE671` |
+| Checksum | `$4055`, and the header agrees. The ROM fills its 2 MB, so nothing is mirrored |
+| Mapping | LoROM, header at `$00:7FC0` in the file, 64 banks |
+| Chip | Cx4 (chipset byte `$F3`, sub-type `$10`) |
+| Save RAM | None |
+| Reset | `$00:8000` |
+| NMI, IRQ | `$00:1FF3`, `$00:1FF7`. Every other vector is `$00:1FFB`. Each is 4 bytes higher than in X2 |
+| Code run from RAM | Reset copies about `$624` bytes from `$08:8000` to `$7E:2000`, and 12 bytes of vector jumps from `$06:8075` to `$1FF3` |
+
+### What X3 shares with X2
+
+| Part | Result | What it means |
+| --- | --- | --- |
+| Sound driver, `$09:8148` | All 2,783 bytes are the same | X2's driver source, names and C port should work unchanged |
+| Cx4 program, `$02:8000` | 7,678 of 7,680 bytes are the same. `$02:9076` and `$02:9588` hold `$08`, not `$28` | X2's Cx4 tools, names and C port come over. Explain the two bytes |
+| Graphics packing | X2's format. The list at `$06:F732` has 221 entries of 5 bytes (long pointer, size). All 221 unpack to their exact size | Solved. The 218 different streams fill banks `$1A` to `$2A` with no gap or overlap between them |
+| Routines | Of 811 logged X2 stretches of 8 or more instructions, 192 (24%) are in X3 with only addresses changed. 61 more (8%) differ only in operands | Match first, then name. Most of the game is still new work |
+| Bank `$09` | 87% of its bytes are in X2 | Sound data |
+| Bank `$0B` | All of it is in X2, at another place | Sound data |
+| Banks `$2D`, `$2E` | About 45% in both X1 and X2 | Shared graphics or data. Not checked |
+
+Banks move between games. Most matches stay in bank `$00` or `$01`, but X2's bank `$08` code is now in `$04`, and bank `$2A` code is in `$01` and `$02`. One X2 bank `$01` group is in `$39`. So code also sits in the high banks: do not assume X2's bank map.
+
+The routine figures cover only code that X2's movies ran, and skip 1,619 shorter stretches. Treat them as a guide.
+
+### What is new in X3
+
+This is general knowledge of the game, not yet read from the code.
+
+- Zero can be called in and played, with his own weapons and a way to lose him for good.
+- Bit, Byte and Vile appear in the stages, and how they are beaten changes later bosses.
+- Four ride armours, armour upgrades, four chips and the gold armour.
+- Passwords must hold all of that.
+
+These are the places where X2 will help least, and where movies need extra branches.
+
+### Outside sources
+
+- https://wiki.superfamicom.org/mega-man-x3 describes the graphics list and packing. We checked it against the ROM.
+- https://www.tcrf.net/Mega_Man_X3_(SNES) refuses automated reading. Read it by hand for unused content before Phase 7.
+- No public X3 disassembly or recomp turned up in a quick search. X2's cross-check against a recomp has no X3 version.
+
+## Lessons from X1 and X2
+
+| Lesson | What X3 does |
+| --- | --- |
+| X1 and X2 were ported to C with no full playthrough to check them. X1 then imported a TAS: it found three C port bugs that 99 other movies had missed, and now matches on all 136,572 frames. X2 still has none. | Phase 2 imports TAS runs, so nobody has to play. |
+| X1 logged the real game late and had to go back over 732 data-bank guesses. X2 logged first and had none left. | The logging emulator runs before deep tracing. |
+| X2's tools already handle RAM code, the Cx4, paired pushes, typed pointers and local labels. | Port X2's final tools, not X1's. |
+| Names copied by eye would be wrong. X2 shared under 15% with X1, so it copied nothing. | X3 shares more. A tool proves each match before a name comes over. |
+| 60 of 191 X1 enemy notes were wrong because only helpers were read. | Read every state before writing the note. A second reader checks it. |
+| X1 left 49 enemies unnamed until it compared pictures. | Render every object first, then name. |
+| Pointers missed in data broke shifted builds. | `play_shifted` runs at the end of every data wave. |
+| X2's C port matches all movies, but about 90 routines still differ in random states, partly from impossible states made by the checker. | Start from X2's newest checker. Log each difference as it appears. |
+| Unused hints and unknown keys hid mistakes. | Strict hints are part of the gate from Phase 1. |
+
+## Phases
+
+Times are agent working time. They are estimates from X2's commit times: phases 1 to 8 took about 6 hours and the C port about 11.5. X3 has a third more ROM and more systems. Total: about 21 to 29 hours, with no playing by hand.
+
+Every phase ends with the gate passing and gets its own branch.
+
+| Phase | Result | Time |
+| --- | --- | --- |
+| 0 | Roadmap and rules | done |
+| 1 | Tools; ROM rebuilds | 1 h |
+| 2 | Emulator logs, TAS runs and movies | 3 to 4 h |
+| 3 | All code traced | 2 to 3 h |
+| 4 | Cx4 source | 30 min |
+| 5 | Typed data, banks can move | 1.5 to 2 h |
+| 6 | Sound source | 30 min |
+| 7 | Names, files, notes | 2 to 3 h |
+| 8 | Audit | 1 h |
+| 9 | C port | 10 to 14 h |
+
+### Phase 0: roadmap (2026-12-28)
+
+`.gitignore`, `CLAUDE.md`, `README.md` and this file.
+
+### Phase 1: tools
+
+Copy the tools from X2's last commit, `4d5e612`. X2 still has open work on `phase-9-port`, mostly the C checker and port. Take that in Phase 9, once it is committed.
+
+1. `rom` (X3 name, sha1, `MMX3_ROM`, 2 MB, no mirrored checksum), `opcodes`, `decode`.
+2. `hints`, `validate_hints`, `trace`, `structs`, `hardware`, `ram_code`.
+3. `emit`, `emit_data`, `layout`, `symbols`, `rename_symbols`, `check_build`.
+4. `suggest`, `name_queue`, `report`, `progress`.
+5. Each tool's test file comes over first and must fail before the tool does.
+
+Known X2-only values: the ROM size `0x180000` in `tools/rom.py`, `tools/port.py`, `tools/check_port.py`, `host/console.c`, `host/facts.c`, `host/origin.c`, `port/host/shadow.c` and `port/include/chip.h`, and every `mmx2` name. Leave the config and symbol files behind.
+
+Exit: `check_build` prints `MATCH` from a trace of the reset vector alone.
+
+### Phase 2: ground truth from play
+
+1. Port `host/` (LakeSnes with our Cx4 core), `play`, `movie`, `logged`, `facts`, `explore`, `stages`.
+2. Pass the game's own Cx4 self-test, if X3 has one, and reach the title screen.
+3. Import full runs from TAS files, as described below. No one has to play.
+4. Make short movies: attract mode, options, right and wrong passwords, deaths, game over, every stage, each ride armour, each way to beat Bit, Byte and Vile, Zero called, Zero lost, and every ending. A TAS never shows most of these.
+5. Fallback, only if no TAS stays in step: a window that records a person playing. X1 has one (`port/host/window.c`, `movie.c`) that saves, replays and resumes.
+
+#### Full runs from TAS files
+
+A TAS (tool-assisted speedrun) is a file of button presses for a whole game. TASVideos lists its Mega Man X3 runs for a ROM with the same sha1 as ours.
+
+| Order | Run | Length | Made in | Why |
+| --- | --- | --- | --- | --- |
+| 1 | [1923M](https://tasvideos.org/1923M), agwawaf | 43:12 | Snes9x 1.43, `.smv` | Best ending, nearly all items. Same emulator as X1's import, so it is the least new work |
+| 2 | [3241M](https://tasvideos.org/3241M), Hetfield90, nrg_zam and GlitchMan | 42:16 | BizHawk 1.11.7, `.bk2` | 100% items |
+| 3 | [3247M](https://tasvideos.org/3247M), GlitchMan and Hetfield90 | 37:55 | BizHawk 1.11.7, `.bk2` | Few upgrades, takes the Z-Saber |
+
+Button presses alone are not enough. A TAS depends on which frames lag, and our emulator does not lag on the same frames. X1 solved this in commit `439e4fa` (`tas-support` branch). X3 does the same:
+
+1. Play the TAS in the emulator it was made in, with a script that logs each game step: the pad, whether the frame lagged, and the random seed. Start from X1's `tools/snes9x/tas_log.lua`. Its addresses are X1's; find X3's in the interrupt, scheduler and joypad code.
+2. Port `tools/import_tas.py` and its tests. It turns the log into a movie with `lag` and `drop` frames, `cut` where a task was interrupted, and `expect` checks on the random seed.
+3. Teach the movie player those lines. The emulator then runs in the mode where game logic takes no time, and lags only where the movie says so.
+4. A failed `expect` stops the run at once and names the frame. Fix the cause. Never poke RAM to get back in step.
+5. For the BizHawk runs, write the same log script for BizHawk. The importer stays the same.
+6. `python -m tools.play_tas NAME` replays a run with no window, writes the logs, and says how far it got.
+7. Check that the log reaches the last frame of the TAS. X1's log stopped 195 frames early for an unknown reason, and those frames had to be copied from the `.smv`.
+8. A TAS ends at its last needed press. Add frames with no buttons for the credits, and any presses the last text boxes need. X1 needed eight taps of Start. List what was added in `movies/CREDITS.md`.
+9. Save the console state at intervals, so parts of a run can be checked at the same time. X1's run takes about 35 minutes in one piece. One check from power-on to the credits is still needed at the end of Phases 2, 8 and 9.
+
+Rules: download each file by hand from its TASVideos page, and keep the original in `build/`. The site's content is CC BY 2.0, so each converted movie in `movies/` is listed with its authors and link in `movies/CREDITS.md`. No ROM bytes go into a movie.
+
+A TAS uses glitches and plays perfectly. It proves the whole game, but it does not cover normal play, so the short movies are still needed.
+
+Exit: a committed log of addresses and states with no ROM bytes, movies that reach every stage, and at least one TAS that runs from power-on to the credits in our emulator with every `expect` passing.
+
+### Phase 3: code coverage
+
+1. Write `tools/match_x2.py`: compare each X2 routine with X3, ignoring addresses. It lists sure, possible and failed matches, and copies a name only for a sure and unique one.
+2. RAM code at `$7E:2000`, the vectors, boot, scheduler and interrupts. Compare with X2's `boot_and_interrupts.md`.
+3. Jump tables and code pointers, wave by wave: engine, player, Zero, objects, enemies, bosses, menus.
+4. Search the high banks (`$39`, `$3A`, `$3C`, `$3D`, `$3F` first) for code the logs miss.
+
+Exit: every logged instruction is traced. Raw jumps, raw table words, stops and conflicts are all 0.
+
+### Phase 4: Cx4
+
+1. Port `cx4_decode`, `cx4_trace`, `emit_cx4` and their tests.
+2. Bring over X2's names. Find what the two changed bytes do.
+3. Check each start address X3 writes to `$7F49-$7F4F` against X2's list.
+
+Exit: no Cx4 program byte is `db`.
+
+### Phase 5: typed data
+
+1. Port `pointer_tables`, `logged_pointers`, `offset_words`, `shift_build`, `play_shifted`.
+2. Graphics: point `unpack` at `$06:F732` and make the 218 streams assets.
+3. Stage data: find X3's version of X2's layout, screen, block and collision tables, then unpack every stage.
+4. Sprites, animation, palettes, hitboxes, spawn lists, text.
+5. Banks `$00`, `$09` to `$0B` and `$1A` to `$2C` end with no filler, so they cannot take a byte on their own. Move those by carrying the last byte into the next bank, as X1 did.
+
+Exit: raw data refs are 0. A ROM with an extra byte in every bank that has room plays every movie the same.
+
+### Phase 6: sound
+
+1. Port `sound`, `spc_decode`, `spc_trace`, `spc_track`. Reuse the driver source.
+2. Read the upload table at `$09:8000`. Type every song, effect set and sample.
+
+Exit: the driver is source and every track pointer is a label.
+
+### Phase 7: names, files and notes
+
+1. RAM map and object structs first. Test X2's fields against X3's code before using them.
+2. Names in this order: engine, player, Zero, weapons, objects, ride armours, enemies, bosses, menus, story scenes.
+3. Render every object with `object_sheet`. Name from the picture and the official list.
+4. Each wave moves its code into files with `config/layout.yaml` and writes its note.
+
+Exit: 100% of routines and data labels named, one note per system.
+
+### Phase 8: audit
+
+1. A reader who did not write a note checks it against the code.
+2. Replay every TAS run on the original and on the shifted ROM.
+3. Regenerate `docs/COVERAGE.md`. Close or log every open issue in `docs/OPEN_ISSUES.md`.
+
+Exit: every "Done" line at the top holds, except the C port. The disassembly is complete here.
+
+### Phase 9: C port
+
+A C port cannot match bytes. It is proved by playing in step with the ROM.
+
+1. Port the harness, checker and window from X2.
+2. Bring over X2's C for the sound driver and the Cx4 program, then for each routine `match_x2` calls sure. Each must still pass X3's checks.
+3. Port the rest in the Phase 7 order, then the main loop and boot.
+4. `mmx3.exe --verify` compares the C game with the ROM after every frame.
+
+Rules: no inline assembly, no code that exists only to pass a check, and original bugs are kept only when the disassembly shows them, listed in `docs/systems/bugs.md`.
+
+Exit: every routine is in C, and every TAS run matches the ROM on every frame.
+
+## Open questions
+
+- What do the two changed Cx4 bytes do?
+- Are there cases where X3 reads a table that X2's tools expect at a fixed address?
+- How many endings and Zero scenes are there? The code will tell.
