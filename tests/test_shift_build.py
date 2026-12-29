@@ -163,3 +163,13 @@ def test_sound_data_gives_up_its_last_byte(line, kept, carried):
 def test_a_label_on_the_last_byte_cannot_be_split_from_it():
     with pytest.raises(ShiftError, match="label"):
         shift_chain([["org $018000", "db $01", "end:"], ["org $028000", PAD]], None, None)
+
+
+def test_a_label_in_a_file_of_the_bank_can_be_the_point(tmp_path):
+    asm = project(tmp_path)
+    old = shift_build(asm, {1: "data_018001"})
+    lines = (asm / "bank_01.asm").read_text().splitlines()
+    (asm / "game").mkdir()
+    (asm / "game" / "part.asm").write_text("\n".join(lines[1:4]) + "\n")
+    (asm / "bank_01.asm").write_text("\n".join([lines[0], 'incsrc "game/part.asm"', *lines[4:]]) + "\n")
+    assert shift_build(asm, {1: "data_018001"}) == old

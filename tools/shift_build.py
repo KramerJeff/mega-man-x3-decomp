@@ -6,6 +6,7 @@ import tempfile
 from pathlib import Path
 
 from tools.asar import run_asar
+from tools.layout import bank_view
 from tools.rom import ROOT
 
 MIN_FREE = 16
@@ -124,7 +125,7 @@ def _bank_files(asm):
 
 
 def _lines(path):
-    return path.read_text(encoding="utf-8").splitlines()
+    return bank_view(path.parent, int(BANK_FILE.match(path.name).group(1), 16))
 
 
 def _points(path):

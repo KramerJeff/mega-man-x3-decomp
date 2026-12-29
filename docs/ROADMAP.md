@@ -90,7 +90,7 @@ Every phase ends with the gate passing and gets its own branch.
 | 4 | Cx4 source | 30 min |
 | 5 | Typed data, banks can move | 1.5 to 2 h |
 | 6 | Sound source | 30 min |
-| 7 | Names, files, notes | 2 to 3 h |
+| 7 | Names, files, notes | done |
 | 8 | Audit | 1 h |
 | 9 | C port | 10 to 14 h |
 
@@ -132,7 +132,7 @@ Learned: X3 sets the stage to `$0F` while it shows the boss card, so a movie mus
 | `$1FAE` | stage (`$0F` boss card, `$10` weapon get and logos) |
 | `$1FAF` | fortress progress; `05` at a stage clear starts the ending |
 | `$1FB2` | bit `$40` Zero is lost; bit `$80` probably his saber |
-| `$1FB4`, `$1FB7` | lives; bosses beaten, with `$80` set |
+| `$1FB4`, `$1FB7`-`$1FBA` | lives; the four sub tanks, with `$80` set when owned |
 | `$1FBC` | weapon energy, 8 words |
 | `$1FD1`, `$1FD2`, `$1FD3` | armour; most health; opening done |
 | `$1FD7` | ride armours (low half), chips (high half) |
@@ -234,6 +234,8 @@ Exit: the driver is source and every track pointer is a label.
 Result (2026-12-29): done. The driver and the shared samples are X2's, byte for byte, so X2's `sound` hint fits. All 84 uploads are source, with 0 raw sound words. Six jumps in the original go to a wrong address; two are labels plus an offset, and four can only be numbers. See `docs/systems/sound.md`. All 26 short movies still play the same with the banks moved. The movies compare pictures, not sound.
 
 ### Phase 7: names, files and notes
+
+Result (2026-12-29): done. All 6,485 routines, 393 places in RAM and every data label have a name. The code is in 359 files by system and object (`config/layout.yaml`). `docs/systems/source_map.md` says which note covers which file. `tools.carry_names` paired X3 routines with X2's; each carried name was read again in X3's code. Pictures of every object that the TAS shows came from `tools.object_sheet --tas`, and the official enemy names from the cast text at `$39:EB16`.
 
 1. RAM map and object structs first. Test X2's fields against X3's code before using them.
 2. Names in this order: engine, player, Zero, weapons, objects, ride armours, enemies, bosses, menus, story scenes.

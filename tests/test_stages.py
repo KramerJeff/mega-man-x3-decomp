@@ -3,7 +3,7 @@ import pytest
 from tests.test_console import console as console
 from tools.explore import LEVEL, MODE
 from tools.movie import Recorder, parse_movie
-from tools.stages import BOSSES_BEATEN, OPENING_DONE, RIDES_AND_CHIPS, STAGES, enter_stage
+from tools.stages import FIRST_SUB_TANK, OPENING_DONE, RIDES_AND_CHIPS, STAGES, enter_stage
 
 
 @pytest.mark.real_rom
@@ -43,4 +43,4 @@ def test_the_kit_opens_the_later_fights(console, rom):
     enter_stage(Recorder(one), 8, True)
     assert one.ram[OPENING_DONE] == 1
     assert one.ram[RIDES_AND_CHIPS] == 0x0F
-    assert one.ram[BOSSES_BEATEN] & 0x7F == 2
+    assert one.ram[FIRST_SUB_TANK] & 0x7F == 2

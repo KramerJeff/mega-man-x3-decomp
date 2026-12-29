@@ -19,7 +19,7 @@ MOVIES = Path(ROOT) / "movies"
 FOLDER = Path(ROOT) / "build" / "shifted"
 AREAS = (("tiles", "vram"), ("colours", "cgram"), ("sprites", "oam"))
 LONGEST_DELAY = 2
-STEP_POINT = "code_0081A3"
+STEP_POINT = "task_start"
 TELL_EVERY = 10000
 SUMS = struct.Struct("<3I")
 

@@ -6,7 +6,7 @@ Turn Mega Man X3 (USA) (sha1 b226f7ec59283b05c1e276e2f433893f45027cac) into a by
 The plan is `docs/ROADMAP.md`. Read it before starting a phase.
 
 ## Status
-Phases 0 to 6 are done: the ROM rebuilds, a whole TAS replays in our emulator, all code the logs saw is traced (106,975 instructions, no stops or conflicts), the Cx4 program is source, and data pointers are labels, so the banks can move, and the sound driver and data are source. Next is Phase 7: names, files and notes. The full TAS on the moved ROM is still to run (Phase 8).
+Phases 0 to 7 are done: the ROM rebuilds, a whole TAS replays in our emulator, all code the logs saw is traced (106,975 instructions, no stops or conflicts), the Cx4 program is source, and data pointers are labels, so the banks can move, the sound driver and data are source, and every routine is named, filed and covered by a note. Next is Phase 8: the audit.
 
 ## Environment
 - Python: `C:\Users\jeffk\AppData\Local\Programs\Python\Python312\python.exe` (call by full path; `python` on PATH is a Store stub).
@@ -26,6 +26,8 @@ Run `python -m pytest`, then `python tools/check_build.py`, which must print `MA
 - `python -m tools.validate_hints [--redundant]`: checks every hint; prints nothing when clean.
 - `python -m tools.suggest [--bank $BB] [--limit N]`: likely code pointers and tables.
 - `python -m tools.match_x2 [--kind sure|possible|failed] [--at $BB:AAAA]`: X2 routines that also exist in X3.
+- `python -m tools.carry_names --kind same|near|alike|ram`: X2 names for X3 routines of the same shape. A proposal: read the X3 code first.
+- `python -m tools.object_sheet [--tas] [--spawns]`: a picture of each object type in `build/objects/` (`--tas` takes about 28 minutes).
 - `python -m tools.unused_code`: code nothing reaches, as hints to paste. Check that its calls land on real instructions first.
 - `python -m tools.name_queue [--bank $BB] [--limit N]`: unnamed routines, most called first.
 - `python -m tools.rename_symbols old=new [--dry-run]`: the only way to rename a symbol.
@@ -40,6 +42,12 @@ Run `python -m pytest`, then `python tools/check_build.py`, which must print `MA
 - `python -m tools.unpack`: the packed graphics as lines for `config/assets.yaml`.
 - `python -m tools.stages [N ...] [--kit] [--seconds S]`: plays stages at random and keeps the best movie.
 - `python -m tools.progress`: named and documented routine counts.
+
+## Layout
+- `docs/systems/`: one note per system. `source_map.md` says which note covers which folder of `asm/`.
+- `config/layout.yaml`: which routines go in which file. `config/structs.yaml`: object fields.
+- `symbols/rom.txt`, `symbols/ram.txt`: one `name = $BB:AAAA ; 0xSIZE` per line. Data without a name there is named after its reader.
+- `asm/`, `assets/`, `build/`: generated, ignored by git.
 
 ## Rules
 - The ROM, and any file holding bytes copied from it (`assets/`, generated `asm/`), is never committed.

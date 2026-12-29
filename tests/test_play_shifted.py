@@ -85,7 +85,7 @@ def test_sums_of_a_step_movie_come_from_its_saved_states(tmp_path):
 
 
 def test_step_movies_keep_the_scheduler_in_place():
-    assert step_inserts({0: None, 5: None}) == {0: "code_0081A3", 5: None}
+    assert step_inserts({0: None, 5: None}) == {0: "task_start", 5: None}
     assert step_inserts({5: None}) == {5: None}
 
 

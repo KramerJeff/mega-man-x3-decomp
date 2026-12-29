@@ -19,7 +19,7 @@ FULL_WEAPON = 0x5C
 UPGRADES = 0x1FD1
 OPENING_DONE = 0x1FD3
 RIDES_AND_CHIPS = 0x1FD7
-BOSSES_BEATEN = 0x1FB7
+FIRST_SUB_TANK = 0x1FB7
 FIRST_HEALTH = 0x10
 KIT_HEALTH = 0x20
 START = button_mask("start")
@@ -51,7 +51,7 @@ def enter_stage(recorder, stage, kit):
         recorder.poke(UPGRADES, 0xFF)
         recorder.poke(OPENING_DONE, 1)
         recorder.poke(RIDES_AND_CHIPS, 0x0F)
-        recorder.poke(BOSSES_BEATEN, 0x82)
+        recorder.poke(FIRST_SUB_TANK, 0x82)
         for address in WEAPONS:
             recorder.hold(address, FULL_WEAPON)
     recorder.hold(HEALTH, KIT_HEALTH if kit else FIRST_HEALTH)

@@ -124,6 +124,9 @@ def rename(pairs, root, dry_run=False):
         replaced = bound.sub(lambda m: m.group(1) + mapping[m.group(2)], text)
         if replaced != text:
             new_texts[layout_path] = replaced
+    points_path = os.path.join(root, "config", "shift_points.txt")
+    if os.path.exists(points_path):
+        new_texts[points_path] = word.sub(lambda m: mapping[m.group(1)], read(points_path))
     indexed = re.compile(
         r"(\bsymbol:\s*[\"']?)(" + "|".join(re.escape(o) for o in mapping) + r")(?![A-Za-z0-9_])"
     )

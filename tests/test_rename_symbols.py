@@ -231,3 +231,12 @@ def test_a_one_word_name_changes_in_docs_only_inside_backticks(tmp_path):
     doc.write_text("The door opens. `door` and `jsl door` run it. A door closes.\n")
     rename([("door", "update_door")], root)
     assert doc.read_text() == "The door opens. `update_door` and `jsl update_door` run it. A door closes.\n"
+
+
+def test_rename_updates_shift_points(tmp_path):
+    root = build(tmp_path)
+    (tmp_path / "config").mkdir()
+    points = tmp_path / "config" / "shift_points.txt"
+    points.write_text("00 init_game 01\n09 init_game_extra\n1A - 2B\n")
+    assert str(points) in rename([("init_game", "game_boot")], root)
+    assert points.read_text() == "00 game_boot 01\n09 init_game_extra\n1A - 2B\n"
