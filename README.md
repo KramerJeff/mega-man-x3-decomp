@@ -9,9 +9,9 @@ You need your own legally obtained ROM. This repo contains no game code or data.
 
 ## Status
 
-Phases 0 to 3 of 9 done (2026-12-28).
+Phases 0 to 4 of 9 done (2026-12-29).
 
-- The ROM rebuilds byte for byte. 106,980 instructions are traced, including every one seen running except one known quirk (`docs/ROADMAP.md`, Phase 3). Graphics, sound and Cx4 are still `db` bytes.
+- The ROM rebuilds byte for byte. 106,980 instructions are traced, including every one seen running except one known quirk (`docs/ROADMAP.md`, Phase 3). The Cx4 chip's program is source too. Graphics and sound are still `db` bytes.
 - The game runs in our own test emulator, which logs every instruction and pointer it uses.
 - A whole tool-assisted speedrun replays from power-on to the last credits screen: `python -m tools.play_tas tas_1923m`. Authors: `movies/CREDITS.md`.
 

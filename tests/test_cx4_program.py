@@ -8,6 +8,21 @@ from tools.rom import load_rom, rom_path
 
 pytestmark = pytest.mark.real_rom
 SAMPLES = random.Random(2)
+JOBS = {
+    0x01E73A: (0x2, 0x22),
+    0x038315: (0x2, 0x15),
+    0x03834B: (0x2, 0x0D),
+    0x038494: (0x3, 0x00),
+    0x038DEC: (0x0, 0x00),
+    0x038E32: (0xC, 0x00),
+    0x058D69: (0x2, 0x22),
+    0x05F9C8: (0xE, 0x54),
+    0x05FA08: (0xE, 0x5C),
+    0x05FA38: (0xE, 0x89),
+    0x05FB20: (0xE, 0x40),
+    0x0780DF: (0x5, 0x00),
+    0x08D688: (0x2, 0x22),
+}
 
 
 @pytest.fixture(scope="module")
@@ -82,3 +97,26 @@ def test_set_length(chip):
 def test_multiply_gives_48_bits(chip):
     regs = run(chip, 0x25, -1234567, 654321)
     assert (regs[1] << 24) + (regs[0] & 0xFFFFFF) == -1234567 * 654321
+
+
+def test_every_instruction_is_source(real_check):
+    trace = real_check.codemap.cx4
+    assert len(trace.ops) == 3051
+    assert trace.stops == []
+    assert real_check.emitted.cx4_raw_words == 0
+
+
+def test_every_routine_has_a_name(real_check):
+    trace = real_check.codemap.cx4
+    assert [hex(trace.address(at)) for at in trace.entries if not real_check.symbols.name_for(trace.address(at))] == []
+
+
+@pytest.mark.parametrize("site", JOBS, ids=hex)
+def test_each_job_the_game_starts_is_an_entry(real_check, site):
+    at, page, word = site, *JOBS[site]
+    trace = real_check.codemap.cx4
+    instrs = real_check.codemap.instrs
+    before = [instrs[a] for a in range(at - 14, at) if a in instrs]
+    values = {i.mnemonic: i.operand for i in before if i.mode.startswith("immediate")}
+    assert (values["LDA"], values["LDY"]) == (page, word)
+    assert page * 0x100 + word in trace.entries

@@ -13,7 +13,7 @@
 | Raw branch operands | 0 |
 | Raw jumps | 0 |
 | Raw indirect jumps | 0 |
-| Cx4 instructions | 0 |
+| Cx4 instructions | 3051 |
 | Raw Cx4 words | 0 |
 | Sound driver instructions | 0 |
 | Raw sound words | 0 |

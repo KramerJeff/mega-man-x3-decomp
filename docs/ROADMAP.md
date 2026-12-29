@@ -33,7 +33,7 @@ Measured on 2026-12-28 from the ROM in the repo root.
 | Part | Result | What it means |
 | --- | --- | --- |
 | Sound driver, `$09:8148` | All 2,783 bytes are the same | X2's driver source, names and C port should work unchanged |
-| Cx4 program, `$02:8000` | 7,678 of 7,680 bytes are the same. `$02:9076` and `$02:9588` hold `$08`, not `$28` | X2's Cx4 tools, names and C port come over. Explain the two bytes |
+| Cx4 program, `$02:8000` | 7,678 of 7,680 bytes are the same. `$02:9076` and `$02:9588` hold `$08`, not `$28` | X2's Cx4 tools, names and C port come over. The two bytes are the bank of the wireframe points |
 | Graphics packing | X2's format. The list at `$06:F732` has 221 entries of 5 bytes (long pointer, size). All 221 unpack to their exact size | Solved. The 218 different streams fill banks `$1A` to `$2A` with no gap or overlap between them |
 | Routines | Of 811 logged X2 stretches of 8 or more instructions, 192 (24%) are in X3 with only addresses changed. 61 more (8%) differ only in operands | Match first, then name. Most of the game is still new work |
 | Bank `$09` | 87% of its bytes are in X2 | Sound data |
@@ -194,13 +194,15 @@ Learned:
 
 Moved to Phase 7: the written comparison with X2's `boot_and_interrupts.md`. The RAM code, scheduler and interrupts are traced.
 
-### Phase 4: Cx4
+### Phase 4: Cx4 (done 2026-12-29)
 
 1. Declare the program with X2's `cx4_programs` hint. The tools came over in Phase 1.
 2. Bring over X2's names. Find what the two changed bytes do.
 3. Check each start address X3 writes to `$7F49-$7F4F` against X2's list.
 
 Exit: no Cx4 program byte is `db`.
+
+Result (2026-12-29): done. All 3,051 instructions are source, with 91 names from X2. The two changed bytes are the bank of the wireframe points: `$08`, not `$28`. Every job X3 starts is on X2's entry list. See `docs/systems/cx4.md`.
 
 ### Phase 5: typed data
 
@@ -252,6 +254,5 @@ Exit: every routine is in C, and every TAS run matches the ROM on every frame.
 
 ## Open questions
 
-- What do the two changed Cx4 bytes do?
 - Are there cases where X3 reads a table that X2's tools expect at a fixed address?
 - How many endings and Zero scenes are there? The code will tell.

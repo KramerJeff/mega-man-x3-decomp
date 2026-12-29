@@ -6,7 +6,7 @@ Turn Mega Man X3 (USA) (sha1 b226f7ec59283b05c1e276e2f433893f45027cac) into a by
 The plan is `docs/ROADMAP.md`. Read it before starting a phase.
 
 ## Status
-Phases 0 to 3 are done: the ROM rebuilds, a whole TAS replays in our emulator, and all code the logs saw is traced (106,980 instructions, no stops or conflicts). Next is Phase 4: Cx4.
+Phases 0 to 4 are done: the ROM rebuilds, a whole TAS replays in our emulator, and all code the logs saw is traced (106,980 instructions, no stops or conflicts), and the Cx4 program is source. Next is Phase 5: typed data.
 
 ## Environment
 - Python: `C:\Users\jeffk\AppData\Local\Programs\Python\Python312\python.exe` (call by full path; `python` on PATH is a Store stub).
