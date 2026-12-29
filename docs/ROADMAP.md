@@ -118,7 +118,7 @@ Exit: `check_build` prints `MATCH` from a trace of the reset vector alone.
 
 Result: the 1923M TAS replays from power-on to the last credits screen. All 179,169 steps match Snes9x on random seed, stage, mode and player position. With 11 short movies and a random explorer in all 15 stages, 74,697 instructions are logged in `config/logged_code.txt`. How to import and replay a run: `docs/TAS.md`.
 
-Still open, to close in Phase 3 once the trace shows which code never ran:
+Still open. The trace now shows which code never ran, so these can be aimed at it:
 
 - the Vile fights, and every way to beat Bit and Byte except the one the TAS uses;
 - the ride armours;
@@ -173,7 +173,7 @@ A TAS uses glitches and plays perfectly. It proves the whole game, but it does n
 
 Exit: a committed log of addresses and states with no ROM bytes, movies that reach every stage, and at least one TAS that runs from power-on to the credits in our emulator with every `expect` passing.
 
-### Phase 3: code coverage
+### Phase 3: code coverage (done 2026-12-28)
 
 1. Write `tools/match_x2.py`: compare each X2 routine with X3, ignoring addresses. It lists sure, possible and failed matches, and copies a name only for a sure and unique one.
 2. RAM code at `$7E:2000`, the vectors, boot, scheduler and interrupts. Compare with X2's `boot_and_interrupts.md`.
@@ -181,6 +181,18 @@ Exit: a committed log of addresses and states with no ROM bytes, movies that rea
 4. Search the high banks (`$39`, `$3A`, `$3C`, `$3D`, `$3F` first) for code the logs miss.
 
 Exit: every logged instruction is traced. Raw jumps, raw table words, stops and conflicts are all 0.
+
+Result (2026-12-28): done. 106,980 instructions are traced, 11.5% of the ROM. Stops, conflicts, raw jumps and raw table words are all 0.
+
+Learned:
+
+- `$02:F81E` is the one logged address left out. The game also enters `$02:F819` with a 16-bit A, which reads the same bytes as other instructions. `KNOWN_UNTRACED` in `tests/test_logged.py` holds it.
+- `$02:D8A7` (find a free object slot) returns with 16-bit X and Y when no slot is free. Several callers then misread their next instruction: a bug in the original game that needs all slots full.
+- `$01:ED81` to `$01:F0C4` holds whole objects that nothing points at. They are traced as unused code.
+- `$04:FD5D` and `$3F:F19E` hold code from an older build. Its calls land in the middle of today's instructions, so it stays data.
+- About 40% of X2's routines have a likely match in X3 (366 sure, 1,047 possible).
+
+Moved to Phase 7: the written comparison with X2's `boot_and_interrupts.md`. The RAM code, scheduler and interrupts are traced.
 
 ### Phase 4: Cx4
 
@@ -213,6 +225,7 @@ Exit: the driver is source and every track pointer is a label.
 2. Names in this order: engine, player, Zero, weapons, objects, ride armours, enemies, bosses, menus, story scenes.
 3. Render every object with `object_sheet`. Name from the picture and the official list.
 4. Each wave moves its code into files with `config/layout.yaml` and writes its note.
+5. Compare the boot, scheduler and interrupts with X2's `boot_and_interrupts.md`, and write X3's version.
 
 Exit: 100% of routines and data labels named, one note per system.
 

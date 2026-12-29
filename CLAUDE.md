@@ -6,7 +6,7 @@ Turn Mega Man X3 (USA) (sha1 b226f7ec59283b05c1e276e2f433893f45027cac) into a by
 The plan is `docs/ROADMAP.md`. Read it before starting a phase.
 
 ## Status
-Phases 0 to 2 are done: the ROM rebuilds, a whole TAS replays in our emulator, and 74,697 instructions are logged. The trace itself still covers only the reset vector (198 instructions). Next is Phase 3: trace the logged code.
+Phases 0 to 3 are done: the ROM rebuilds, a whole TAS replays in our emulator, and all code the logs saw is traced (106,980 instructions, no stops or conflicts). Next is Phase 4: Cx4.
 
 ## Environment
 - Python: `C:\Users\jeffk\AppData\Local\Programs\Python\Python312\python.exe` (call by full path; `python` on PATH is a Store stub).
@@ -25,6 +25,8 @@ Run `python -m pytest`, then `python tools/check_build.py`, which must print `MA
 - `python -m tools.trace`: size of the trace, stops and conflicts.
 - `python -m tools.validate_hints [--redundant]`: checks every hint; prints nothing when clean.
 - `python -m tools.suggest [--bank $BB] [--limit N]`: likely code pointers and tables.
+- `python -m tools.match_x2 [--kind sure|possible|failed] [--at $BB:AAAA]`: X2 routines that also exist in X3.
+- `python -m tools.unused_code`: code nothing reaches, as hints to paste. Check that its calls land on real instructions first.
 - `python -m tools.name_queue [--bank $BB] [--limit N]`: unnamed routines, most called first.
 - `python -m tools.rename_symbols old=new [--dry-run]`: the only way to rename a symbol.
 - `python -m tools.symbols export`: Mesen and bsnes label files in `build/`.

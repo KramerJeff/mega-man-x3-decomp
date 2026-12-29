@@ -143,6 +143,7 @@ def _callee_set(cm):
 
 
 MAX_AUTO_ENTRIES = 128
+RETURN_OPCODES = (0x60, 0x6B)
 
 
 def _guess_table(rom, instr, blocks):
@@ -151,7 +152,10 @@ def _guess_table(rom, instr, blocks):
     run = blocks.to_run(instr.addr)
     bank = run & 0xFF0000
     base = instr.operand
-    near = base == (run & 0xFFFF) + 3
+    after = (run & 0xFFFF) + 3
+    ret = pc_or_none(rom, instr.addr + 3)
+    returns = ret is not None and rom[ret] in RETURN_OPCODES
+    near = base == after or instr.mnemonic == "JSR" and returns and base == after + 1
     if not near and base < 0x8000:
         return None
     lowest = 0x10000

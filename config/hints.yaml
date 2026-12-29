@@ -1,1 +1,351 @@
-{}
+ram_code:
+- {source: $08:8000, run: $7E:2000, size: 0x624}
+- {source: $06:8075, run: $00:1FF3, size: 12}
+- {source: $00:D770, run: $7E:26A0, size: 0x14F}
+code_pointers:
+- {at: $00:88A8, bank: 0x7E, m8: true, x8: true}
+- {at: $00:80AA, bank: 0x00, m8: true, x8: true}
+- {at: $00:B1EC, bank: 0x00, m8: true, x8: true}
+- {at: $00:B5BC, bank: 0x00, m8: true, x8: true}
+- {at: $00:B71D, bank: 0x00, m8: true, x8: true}
+- {at: $00:E99F, bank: 0x00, m8: true, x8: true}
+- {at: $07:8224, bank: 0x00, m8: true, x8: true}
+- {at: $07:827C, bank: 0x00, m8: true, x8: true}
+- {at: $00:B3D3, bank: 0x00, m8: true, x8: true}
+- {at: $00:B50F, bank: 0x00, m8: true, x8: true}
+code_pointer_halves:
+- {hi: $3F:E214, lo: $3F:E217, bank: 0x00, m8: true, x8: true}
+- {hi: $07:803D, lo: $07:8038, bank: 0x7E, m8: true, x8: true}
+- {hi: $00:866D, lo: $00:8670, bank: 0x00, m8: true, x8: true}
+- {hi: $00:867F, lo: $00:8682, bank: 0x00, m8: true, x8: true}
+- {hi: $01:E1AC, lo: $01:E1AF, bank: 0x00, m8: true, x8: true}
+returns:
+  $3C:BC61: [true, true]
+  $00:CE61: [true, true]
+  $13:D197: [true, true]
+  $13:CD2D: [true, true]
+  $3C:BC31: [true, true]
+  $00:8162: keep
+  $00:816E: keep
+  $00:8187: keep
+  $00:8879: keep
+  $39:BA84: keep
+  $04:CA30: keep
+plp_flags:
+  $07:CFE8: [true, true]
+  $00:8156: [true, true]
+ram_jumps:
+- $00:8148
+data_banks:
+  $00:81DA: 0x06
+  $00:8675: 0x06
+  $00:8687: 0x06
+  $00:9668: 0x06
+  $00:96BF: 0x06
+  $00:96F6: 0x06
+  $00:B1FC: 0x06
+  $00:B3E6: 0x06
+  $00:B51C: 0x06
+  $00:B5CC: 0x06
+  $00:B730: 0x06
+  $00:E624: 0x06
+direct_pages:
+- {at: $00:8675, value: 0}
+- {at: $00:8687, value: 0}
+- {at: $00:96F6, value: 0}
+- {at: $00:81DA, value: 0}
+- {at: $00:9668, value: 0}
+- {at: $00:96BF, value: 0}
+- {at: $00:B1FC, value: 0}
+- {at: $00:B5CC, value: 0}
+- {at: $00:B730, value: 0}
+- {at: $00:E624, value: 0}
+jump_tables:
+- {at: $02:E322, table: $02:E34D, count: 7, bank: 0x02}
+- {at: $02:FE27, table: $02:FE33, count: 2, bank: 0x02}
+- {at: $04:E0C7, table: $04:E0D6, count: 4, bank: 0x04}
+- {at: $04:F2B6, table: $04:F2DA, count: 4, bank: 0x04}
+- {at: $04:FC34, table: $04:FC3F, count: 3, bank: 0x04}
+- {at: $05:B84F, table: $05:B87F, count: 5, bank: 0x05}
+- {at: $05:BE4F, table: $05:BE84, count: 10, bank: 0x05}
+- {at: $05:C181, table: $05:C18C, count: 2, bank: 0x05}
+- {at: $05:CCAE, table: $05:CCDC, count: 3, bank: 0x05}
+- {at: $07:AD45, table: $07:AD67, count: 4, bank: 0x07}
+- {at: $07:B44B, table: $07:B450, count: 6, bank: 0x07}
+- {at: $07:C0EA, table: $07:C121, count: 5, bank: 0x07}
+- {at: $07:C50A, table: $07:C552, count: 2, bank: 0x07}
+- {at: $07:C85D, table: $07:C8AA, count: 7, bank: 0x07}
+- {at: $07:D0B6, table: $07:D0E7, count: 5, bank: 0x07}
+- {at: $07:D4C1, table: $07:D4FC, count: 4, bank: 0x07}
+- {at: $07:D903, table: $07:D962, count: 6, bank: 0x07}
+- {at: $07:DC68, table: $07:DC92, count: 5, bank: 0x07}
+- {at: $07:DF56, table: $07:DF81, count: 8, bank: 0x07}
+- {at: $07:E45C, table: $07:E46E, count: 3, bank: 0x07}
+- {at: $07:EAA6, table: $07:EAD4, count: 7, bank: 0x07}
+- {at: $07:F26F, table: $07:F2CE, count: 7, bank: 0x07}
+- {at: $08:C7FA, table: $08:C815, count: 5, bank: 0x08}
+- {at: $08:CCFA, table: $08:CD07, count: 3, bank: 0x08}
+- {at: $08:D04B, table: $08:D058, count: 4, bank: 0x08}
+- {at: $13:D364, table: $13:D379, count: 4, bank: 0x13}
+- {at: $32:F77B, table: $32:F783, count: 6, bank: 0x32}
+- {at: $39:A346, table: $39:A35E, count: 2, bank: 0x39}
+- {at: $39:AE5C, table: $39:AE72, count: 4, bank: 0x39}
+- {at: $39:AE69, table: $39:AE72, count: 4, bank: 0x39}
+- {at: $39:BFCE, table: $39:BFFF, count: 9, bank: 0x39}
+- {at: $39:BFE1, table: $39:C011, count: 9, bank: 0x39}
+- {at: $3C:AC84, table: $3C:ACAF, count: 8, bank: 0x3C}
+- {at: $3C:B410, table: $3C:B432, count: 2, bank: 0x3C}
+- {at: $01:B29C, table: $01:B29F, count: 3, bank: 0x01}
+- {at: $01:B96E, table: $01:B971, count: 3, bank: 0x01}
+- {at: $03:C4B0, table: $03:F50C, count: 45, bank: 0x03}
+- {at: $03:C4BF, table: $03:F566, count: 45, bank: 0x03}
+- {at: $03:CAEA, table: $03:CAED, count: 6, bank: 0x03}
+- {at: $05:F870, table: $05:F873, count: 10, bank: 0x05}
+- {at: $00:CAAE, table: $00:CAB1, count: 16, bank: 0x00}
+- {at: $04:A60B, table: $04:A60E, count: 4, bank: 0x04}
+- {at: $3C:B21F, table: $3C:B223, count: 3, bank: 0x3C}
+- {at: $01:EB4E, table: $01:EB51, count: 3, bank: 0x01}
+flags:
+  $00:9987: [true, true]
+  $00:ED46: [true, true]
+  $02:F819: [true, true]
+  $04:CA30: [true, true]
+  $07:9F4B: [true, false]
+  $03:8E0C: [true, false]
+  $03:8E11: [true, true]
+  $01:BA6D: [false, false]
+unused_code:
+- {addr: $00:B3C7, m8: true, x8: true}
+- {addr: $00:83B9, m8: true, x8: true}
+- {addr: $00:851B, m8: true, x8: true}
+- {addr: $00:852B, m8: true, x8: true}
+- {addr: $00:86FF, m8: true, x8: true}
+- {addr: $00:8720, m8: true, x8: true}
+- {addr: $00:8725, m8: true, x8: true}
+- {addr: $00:872A, m8: true, x8: true}
+- {addr: $00:87CD, m8: true, x8: true}
+- {addr: $00:89DD, m8: true, x8: true}
+- {addr: $00:8A1C, m8: true, x8: true}
+- {addr: $00:8D77, m8: true, x8: true}
+- {addr: $00:8DA7, m8: true, x8: true}
+- {addr: $00:8DB6, m8: true, x8: true}
+- {addr: $00:964C, m8: true, x8: true}
+- {addr: $00:988F, m8: true, x8: true}
+- {addr: $00:98ED, m8: true, x8: true}
+- {addr: $00:9E48, m8: true, x8: true}
+- {addr: $00:9EF9, m8: true, x8: true}
+- {addr: $00:A4B9, m8: true, x8: true}
+- {addr: $00:A7B7, m8: true, x8: true}
+- {addr: $00:A89F, m8: true, x8: true}
+- {addr: $00:AA75, m8: true, x8: true}
+- {addr: $00:AA78, m8: true, x8: true}
+- {addr: $00:B2AA, m8: false, x8: false}
+- {addr: $00:B2B9, m8: false, x8: false}
+- {addr: $00:B2C8, m8: false, x8: false}
+- {addr: $00:B2D7, m8: true, x8: true}
+- {addr: $00:B3C3, m8: true, x8: true}
+- {addr: $00:B476, m8: true, x8: true}
+- {addr: $00:B68B, m8: false, x8: true}
+- {addr: $00:B70D, m8: true, x8: true}
+- {addr: $00:BEB0, m8: true, x8: true}
+- {addr: $00:BEBB, m8: true, x8: true}
+- {addr: $00:C509, m8: true, x8: true}
+- {addr: $00:D274, m8: true, x8: true}
+- {addr: $00:D6D5, m8: true, x8: true}
+- {addr: $00:D72F, m8: true, x8: true}
+- {addr: $00:D75D, m8: true, x8: true}
+- {addr: $00:D75E, m8: true, x8: true}
+- {addr: $00:D768, m8: true, x8: true}
+- {addr: $00:D76C, m8: true, x8: true}
+- {addr: $00:D897, m8: true, x8: true}
+- {addr: $00:D953, m8: true, x8: true}
+- {addr: $00:DF9F, m8: true, x8: true}
+- {addr: $00:E21C, m8: true, x8: true}
+- {addr: $00:E22C, m8: true, x8: true}
+- {addr: $00:E230, m8: true, x8: true}
+- {addr: $00:F320, m8: true, x8: true}
+- {addr: $01:8127, m8: true, x8: true}
+- {addr: $01:8128, m8: true, x8: true}
+- {addr: $01:818B, m8: true, x8: true}
+- {addr: $01:8198, m8: true, x8: true}
+- {addr: $01:8199, m8: true, x8: true}
+- {addr: $01:81D2, m8: true, x8: true}
+- {addr: $01:8E06, m8: true, x8: true}
+- {addr: $01:9102, m8: true, x8: true}
+- {addr: $01:91BB, m8: true, x8: true}
+- {addr: $01:A133, m8: true, x8: true}
+- {addr: $01:B2A5, m8: true, x8: true}
+- {addr: $01:B977, m8: true, x8: true}
+- {addr: $01:BDC8, m8: true, x8: true}
+- {addr: $01:CE3D, m8: true, x8: true}
+- {addr: $01:E408, m8: true, x8: true}
+- {addr: $01:E6C5, m8: true, x8: true}
+- {addr: $01:EB4C, m8: true, x8: true}
+- {addr: $01:ECCC, m8: true, x8: true}
+- {addr: $01:ED43, m8: true, x8: true}
+- {addr: $01:F53C, m8: true, x8: true}
+- {addr: $01:F73B, m8: true, x8: true}
+- {addr: $02:D5AB, m8: true, x8: true}
+- {addr: $02:D77F, m8: true, x8: true}
+- {addr: $02:D940, m8: true, x8: true}
+- {addr: $02:DA1B, m8: true, x8: true}
+- {addr: $02:DA7A, m8: true, x8: true}
+- {addr: $02:DADB, m8: true, x8: true}
+- {addr: $02:DDD2, m8: true, x8: true}
+- {addr: $02:E1AC, m8: true, x8: true}
+- {addr: $02:EA67, m8: true, x8: true}
+- {addr: $02:EAFE, m8: true, x8: true}
+- {addr: $02:F929, m8: true, x8: true}
+- {addr: $02:FD1E, m8: true, x8: true}
+- {addr: $02:FEEB, m8: true, x8: true}
+- {addr: $03:8078, m8: true, x8: true}
+- {addr: $03:807B, m8: true, x8: true}
+- {addr: $03:807C, m8: true, x8: true}
+- {addr: $03:822C, m8: true, x8: true}
+- {addr: $03:8437, m8: true, x8: true}
+- {addr: $03:9C80, m8: true, x8: true}
+- {addr: $03:A632, m8: true, x8: true}
+- {addr: $03:AEE1, m8: true, x8: true}
+- {addr: $03:B453, m8: true, x8: true}
+- {addr: $03:C3BE, m8: true, x8: true}
+- {addr: $03:C56C, m8: true, x8: true}
+- {addr: $03:C59E, m8: true, x8: true}
+- {addr: $03:C5A4, m8: true, x8: true}
+- {addr: $03:C798, m8: true, x8: true}
+- {addr: $03:CC66, m8: true, x8: true}
+- {addr: $03:D62E, m8: true, x8: true}
+- {addr: $04:8C74, m8: true, x8: true}
+- {addr: $04:8C75, m8: true, x8: true}
+- {addr: $04:8C76, m8: true, x8: true}
+- {addr: $04:8C77, m8: true, x8: true}
+- {addr: $04:8C78, m8: true, x8: true}
+- {addr: $04:8C79, m8: true, x8: true}
+- {addr: $04:8C7A, m8: true, x8: true}
+- {addr: $04:8C7B, m8: true, x8: true}
+- {addr: $04:8C7C, m8: true, x8: true}
+- {addr: $04:8C7D, m8: true, x8: true}
+- {addr: $04:8C7E, m8: true, x8: true}
+- {addr: $04:8D2F, m8: true, x8: true}
+- {addr: $04:8D30, m8: true, x8: true}
+- {addr: $04:8D54, m8: true, x8: true}
+- {addr: $04:97D9, m8: true, x8: true}
+- {addr: $04:9869, m8: true, x8: true}
+- {addr: $04:9885, m8: true, x8: true}
+- {addr: $04:9C70, m8: true, x8: true}
+- {addr: $04:9DEA, m8: true, x8: true}
+- {addr: $04:A09C, m8: true, x8: true}
+- {addr: $04:A616, m8: true, x8: true}
+- {addr: $04:A774, m8: true, x8: true}
+- {addr: $04:B50E, m8: true, x8: true}
+- {addr: $04:B586, m8: true, x8: true}
+- {addr: $04:B66B, m8: true, x8: true}
+- {addr: $04:B860, m8: true, x8: true}
+- {addr: $04:B861, m8: true, x8: true}
+- {addr: $04:BDB9, m8: true, x8: true}
+- {addr: $04:BED8, m8: true, x8: true}
+- {addr: $04:BEDC, m8: true, x8: true}
+- {addr: $04:BF09, m8: true, x8: true}
+- {addr: $04:BF0D, m8: true, x8: true}
+- {addr: $04:CBC4, m8: true, x8: true}
+- {addr: $04:D04E, m8: true, x8: true}
+- {addr: $04:D0D9, m8: true, x8: true}
+- {addr: $04:D222, m8: true, x8: true}
+- {addr: $04:D2E1, m8: true, x8: true}
+- {addr: $04:D2EC, m8: true, x8: true}
+- {addr: $04:D2FA, m8: true, x8: true}
+- {addr: $04:D41D, m8: true, x8: true}
+- {addr: $04:D691, m8: true, x8: true}
+- {addr: $04:D88C, m8: true, x8: true}
+- {addr: $04:D8AA, m8: false, x8: true}
+- {addr: $04:D8B9, m8: true, x8: true}
+- {addr: $04:D8C4, m8: true, x8: true}
+- {addr: $04:DAFE, m8: true, x8: true}
+- {addr: $04:DB1D, m8: true, x8: true}
+- {addr: $04:DB2E, m8: true, x8: true}
+- {addr: $04:DB3F, m8: true, x8: true}
+- {addr: $04:DB50, m8: true, x8: true}
+- {addr: $04:DBD9, m8: true, x8: true}
+- {addr: $04:DD09, m8: true, x8: true}
+- {addr: $04:DD41, m8: true, x8: true}
+- {addr: $04:DE22, m8: true, x8: true}
+- {addr: $04:DEB8, m8: true, x8: true}
+- {addr: $04:DED9, m8: true, x8: true}
+- {addr: $04:DF41, m8: true, x8: true}
+- {addr: $04:DFF7, m8: true, x8: true}
+- {addr: $04:E0CF, m8: true, x8: true}
+- {addr: $04:E3B2, m8: true, x8: true}
+- {addr: $04:EBF9, m8: true, x8: true}
+- {addr: $04:F2CC, m8: true, x8: true}
+- {addr: $04:F598, m8: true, x8: true}
+- {addr: $05:8AA9, m8: true, x8: true}
+- {addr: $05:A1C2, m8: true, x8: true}
+- {addr: $05:B8E8, m8: true, x8: true}
+- {addr: $05:B9C8, m8: true, x8: true}
+- {addr: $05:B9C9, m8: true, x8: true}
+- {addr: $05:BE31, m8: true, x8: true}
+- {addr: $05:C8B4, m8: true, x8: true}
+- {addr: $05:CA05, m8: true, x8: true}
+- {addr: $05:CA06, m8: true, x8: true}
+- {addr: $05:CB0F, m8: true, x8: true}
+- {addr: $07:86AC, m8: true, x8: true}
+- {addr: $07:89CF, m8: true, x8: true}
+- {addr: $07:B45C, m8: true, x8: true}
+- {addr: $07:C047, m8: true, x8: true}
+- {addr: $07:C4D9, m8: true, x8: true}
+- {addr: $07:CFE8, m8: true, x8: true}
+- {addr: $07:DA85, m8: true, x8: true}
+- {addr: $07:DB94, m8: true, x8: true}
+- {addr: $07:E356, m8: true, x8: true}
+- {addr: $07:E467, m8: true, x8: true}
+- {addr: $07:E741, m8: true, x8: true}
+- {addr: $07:FC25, m8: true, x8: true}
+- {addr: $07:FDFD, m8: true, x8: true}
+- {addr: $08:82CF, m8: true, x8: true}
+- {addr: $08:A4F6, m8: true, x8: true}
+- {addr: $08:A9C3, m8: true, x8: true}
+- {addr: $08:B685, m8: true, x8: true}
+- {addr: $08:B7B0, m8: true, x8: true}
+- {addr: $08:BF16, m8: true, x8: true}
+- {addr: $08:CA80, m8: true, x8: true}
+- {addr: $13:CDB4, m8: true, x8: true}
+- {addr: $13:E10C, m8: true, x8: true}
+- {addr: $13:F789, m8: true, x8: true}
+- {addr: $39:9351, m8: true, x8: true}
+- {addr: $39:A18A, m8: true, x8: true}
+- {addr: $39:A326, m8: true, x8: true}
+- {addr: $39:A6FC, m8: true, x8: true}
+- {addr: $39:BA4A, m8: true, x8: true}
+- {addr: $39:BA4B, m8: true, x8: true}
+- {addr: $39:BA4C, m8: true, x8: true}
+- {addr: $39:C09D, m8: true, x8: true}
+- {addr: $39:C0A0, m8: true, x8: true}
+- {addr: $3C:B1FE, m8: true, x8: true}
+- {addr: $3C:B424, m8: true, x8: true}
+- {addr: $3C:B538, m8: true, x8: true}
+- {addr: $3C:BF01, m8: true, x8: true}
+- {addr: $3F:EC17, m8: true, x8: true}
+- {addr: $00:D77C, m8: true, x8: true}
+- {addr: $03:A6B4, m8: true, x8: true}
+- {addr: $04:9D9A, m8: true, x8: true}
+- {addr: $05:88C1, m8: true, x8: true}
+- {addr: $05:88C2, m8: true, x8: true}
+- {addr: $05:8926, m8: true, x8: true}
+- {addr: $08:CA86, m8: true, x8: true}
+- {addr: $03:8E50, m8: true, x8: true}
+- {addr: $01:ED81, m8: true, x8: true}
+- {addr: $01:EE34, m8: true, x8: true}
+- {addr: $01:F085, m8: true, x8: true}
+- {addr: $03:874C, m8: true, x8: true}
+- {addr: $04:B9B2, m8: true, x8: true}
+- {addr: $04:B9DC, m8: true, x8: true}
+- {addr: $04:BA88, m8: true, x8: true}
+- {addr: $04:BB38, m8: true, x8: true}
+- {addr: $04:BBCD, m8: true, x8: true}
+- {addr: $07:B36E, m8: true, x8: true}
+- {addr: $07:8233, m8: true, x8: true}
+- {addr: $07:824F, m8: true, x8: true}
+- {addr: $07:8253, m8: true, x8: true}
+- {addr: $07:826A, m8: true, x8: true}
+- {addr: $01:EE55, m8: true, x8: true}
+- {addr: $01:F0A6, m8: true, x8: true}
+- {addr: $01:EFA8, m8: true, x8: true}

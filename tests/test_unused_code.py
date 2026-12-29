@@ -63,3 +63,13 @@ def test_a_call_into_ram_code_is_checked_against_its_rom_copy():
     rom = make_rom({0x8000: code, 0x9000: b"\x6B"})
     cm = trace(rom, [Entry(0x8000, True, True)], Hints(ram_code=[RamCode(0x9000, 0x7E2000, 1)]))
     assert find_unused(rom, cm) == [Entry(0x8008, True, True)]
+
+
+def test_ignores_empty_space_before_the_code():
+    code = b"\x22\x40\x80\x01\x60"
+    assert unused({0x8000: code, 0x18000: b"\xFF" * 0x40 + b"\x60"}) == []
+
+
+def test_ignores_bytes_that_call_ram():
+    code = b"\x20\x09\x80\x60" + b"\x22\x00\xDE\x7F\x60" + b"\x60"
+    assert unused({0x8000: code}) == []

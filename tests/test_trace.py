@@ -307,6 +307,17 @@ def test_jsr_indirect_x_guess():
     assert [t.count for t in cm.auto_tables] == [1]
 
 
+def test_a_table_after_the_return_of_its_call_is_guessed():
+    rom = make_rom({0x8000: bytes.fromhex("FC0480 60 0A80 0080 1234567860")})
+    cm = trace(rom, [Entry(0x8000, True, True)], Hints())
+    assert [t.count for t in cm.auto_tables] == [2]
+
+
+def test_a_table_after_another_opcode_is_not_near():
+    rom = make_rom({0x8000: bytes.fromhex("FC0480 EA 0A80 0080 1234567860")})
+    assert trace(rom, [Entry(0x8000, True, True)], Hints()).auto_tables == []
+
+
 def test_table_not_adjacent_is_not_guessed():
     rom = make_rom({0x8000: b"\x7C\x10\x80\x09\x80\x00\x60\x60"})
     cm = trace(rom, [Entry(0x8000, True, True)], Hints())
