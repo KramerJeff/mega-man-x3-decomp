@@ -6,7 +6,7 @@ Turn Mega Man X3 (USA) (sha1 b226f7ec59283b05c1e276e2f433893f45027cac) into a by
 The plan is `docs/ROADMAP.md`. Read it before starting a phase.
 
 ## Status
-Phase 0. No tools exist yet. Next is Phase 1.
+Phases 0 and 1 are done: the tools work and the ROM rebuilds from a trace of the reset vector alone (198 instructions). Next is Phase 2.
 
 ## Environment
 - Python: `C:\Users\jeffk\AppData\Local\Programs\Python\Python312\python.exe` (call by full path; `python` on PATH is a Store stub).
@@ -16,8 +16,20 @@ Phase 0. No tools exist yet. Next is Phase 1.
 - ROM: the `.sfc` in the repo root, or the path in env `MMX3_ROM`.
 - X2 decomp, the source of the tools: `../mega-man-x2-decomp`. X1: `../mega-man-x-decomp`.
 
-## Gate (from Phase 1)
-Run `python -m pytest`, then `python tools/check_build.py`, which must print `MATCH b226f7ec59283b05c1e276e2f433893f45027cac`.
+## Gate
+Run `python -m pytest`, then `python tools/check_build.py`, which must print `MATCH b226f7ec59283b05c1e276e2f433893f45027cac`. A bad or unused hint fails it.
+
+## Commands
+- `python -m pytest -m "not real_rom"`: fast loop without the ROM. `-n 0` runs serially.
+- `python tools/check_build.py [--no-emit]`: `--no-emit` assembles `asm/` as it is.
+- `python -m tools.trace`: size of the trace, stops and conflicts.
+- `python -m tools.validate_hints [--redundant]`: checks every hint; prints nothing when clean.
+- `python -m tools.suggest [--bank $BB] [--limit N]`: likely code pointers and tables.
+- `python -m tools.name_queue [--bank $BB] [--limit N]`: unnamed routines, most called first.
+- `python -m tools.rename_symbols old=new [--dry-run]`: the only way to rename a symbol.
+- `python -m tools.symbols export`: Mesen and bsnes label files in `build/`.
+- `python -m tools.report`: regenerates `docs/COVERAGE.md`.
+- `python -m tools.progress`: named and documented routine counts.
 
 ## Rules
 - The ROM, and any file holding bytes copied from it (`assets/`, generated `asm/`), is never committed.

@@ -1,0 +1,136 @@
+import os
+
+import pytest
+
+from tools.rom import ROM_NAME, ROM_SHA1, ROM_SIZE, RomMismatch, canonical, checksum, is_rom_address, parse_aram_addr, parse_snes_addr, pc_to_snes, rom_path, snes_to_pc, verify_rom
+
+
+def test_verify_accepts_target(rom):
+    verify_rom(rom)
+
+
+def test_verify_rejects_one_flipped_byte(rom):
+    bad = bytearray(rom)
+    bad[0x1234] ^= 1
+    with pytest.raises(RomMismatch):
+        verify_rom(bytes(bad))
+
+
+def test_target_is_mega_man_x3():
+    assert ROM_NAME == "Mega Man X3 (USA).sfc"
+    assert ROM_SHA1 == "b226f7ec59283b05c1e276e2f433893f45027cac"
+
+
+def test_rom_path_defaults_to_the_repo_root(monkeypatch):
+    monkeypatch.delenv("MMX3_ROM", raising=False)
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    assert rom_path() == os.path.join(root, ROM_NAME)
+
+
+def test_rom_path_comes_from_the_environment(monkeypatch):
+    monkeypatch.setenv("MMX3_ROM", "elsewhere.sfc")
+    assert rom_path() == "elsewhere.sfc"
+
+
+def test_checksum_counts_every_byte_once():
+    data = bytearray(0x200000)
+    data[0] = 1
+    data[0xFFFFF] = 2
+    data[0x100000] = 0x10
+    data[0x1FFFFF] = 0x20
+    assert checksum(bytes(data)) == 0x33
+
+
+def test_the_rom_is_two_megabytes(rom):
+    assert len(rom) == ROM_SIZE == 0x200000
+
+
+def test_the_last_bank_is_rom_and_the_next_is_not():
+    assert is_rom_address(0x3FFFFF)
+    assert not is_rom_address(0x408000)
+
+
+def test_checksum_wraps_at_sixteen_bits():
+    assert checksum(b"\xFF" * 0x200000) == (0xFF * 0x200000) & 0xFFFF
+
+
+def test_header_holds_the_checksum_and_its_complement(rom):
+    stored = int.from_bytes(rom[0x7FDE:0x7FE0], "little")
+    assert checksum(rom) == stored
+    assert int.from_bytes(rom[0x7FDC:0x7FDE], "little") == stored ^ 0xFFFF
+
+
+@pytest.mark.parametrize("snes,pc", [(0x008000, 0x0), (0x018000, 0x8000), (0x02FFFF, 0x17FFF), (0x808000, 0x0), (0x3FFFFF, 0x1FFFFF)])
+def test_snes_to_pc(snes, pc):
+    assert snes_to_pc(snes) == pc
+
+
+def test_pc_to_snes_roundtrip():
+    for pc in (0, 0x7FFF, 0x8000, 0x1FFFFF):
+        assert snes_to_pc(pc_to_snes(pc)) == pc
+
+
+def test_pc_to_snes_fast_sets_high_bank_bit():
+    assert pc_to_snes(0x8000) == 0x018000
+    assert pc_to_snes(0x8000, fast=True) == 0x818000
+    assert snes_to_pc(pc_to_snes(0x17FFF0, fast=True)) == 0x17FFF0
+
+
+def test_wram_is_not_rom():
+    with pytest.raises(ValueError):
+        snes_to_pc(0x7E0000)
+
+
+@pytest.mark.parametrize("addr", [0x7E8000, 0x7F8000, 0xFE8000, 0x000000, 0x007FFF, 0x7F7FFF])
+def test_non_rom_addresses_raise(addr):
+    with pytest.raises(ValueError):
+        snes_to_pc(addr)
+
+
+def test_canonical_folds_mirror():
+    assert canonical(0x818917) == 0x018917
+    assert canonical(0x018917) == 0x018917
+
+
+def test_pc_or_none_maps_rom_addresses():
+    from tools.rom import pc_or_none
+
+    rom = bytes(0x10000)
+    assert pc_or_none(rom, 0x8000) == 0
+    assert pc_or_none(rom, 0x808000) == 0
+
+
+def test_pc_or_none_rejects_non_rom_and_past_end():
+    from tools.rom import pc_or_none
+
+    rom = bytes(0x10000)
+    assert pc_or_none(rom, 0x7E8000) is None
+    assert pc_or_none(rom, 0x0000) is None
+    assert pc_or_none(rom, 0x028000) is None
+
+
+def test_fmt_addr():
+    from tools.rom import fmt_addr
+
+    assert fmt_addr(0x0283D2) == "$02:83D2"
+    assert fmt_addr(0x808000) == "$80:8000"
+    assert fmt_addr(0x7) == "$00:0007"
+
+
+def test_parse_snes_addr_canonical():
+    assert parse_snes_addr("$81:8000") == 0x018000
+    assert parse_snes_addr("$01:8000") == 0x018000
+    assert parse_snes_addr("$0a:ffff") == 0x0AFFFF
+
+
+@pytest.mark.parametrize("text", ["81:8000", "$1:8000", "$01:80000", "$01-8000", "$018000", "", "$01:80G0", 5, None])
+def test_parse_snes_addr_rejects_other_shapes(text):
+    with pytest.raises(ValueError):
+        parse_snes_addr(text)
+
+
+def test_parse_aram_addr_needs_four_digits():
+    assert parse_aram_addr("$02C0") == 0x02C0
+    for text in ("$2C0", "$002C0", "02C0", "$01:8000", 0x2C0):
+        with pytest.raises(ValueError):
+            parse_aram_addr(text)

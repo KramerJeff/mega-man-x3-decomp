@@ -84,7 +84,7 @@ Every phase ends with the gate passing and gets its own branch.
 | Phase | Result | Time |
 | --- | --- | --- |
 | 0 | Roadmap and rules | done |
-| 1 | Tools; ROM rebuilds | 1 h |
+| 1 | Tools; ROM rebuilds | done |
 | 2 | Emulator logs, TAS runs and movies | 3 to 4 h |
 | 3 | All code traced | 2 to 3 h |
 | 4 | Cx4 source | 30 min |
@@ -98,7 +98,9 @@ Every phase ends with the gate passing and gets its own branch.
 
 `.gitignore`, `CLAUDE.md`, `README.md` and this file.
 
-### Phase 1: tools
+### Phase 1: tools (done 2026-12-28)
+
+Result: 36 tools with their tests. The ROM rebuilds from a trace of the reset vector alone: 198 instructions, 2 stops, 0 conflicts. The Cx4 and sound tools came over here too, because the tracer and emitter import them. Left for later: the tests that log from the emulator (Phase 2) and the C port count in `progress` (Phase 9). `suggest` now drops a table at its first bad entry, because the old way took over two minutes on an untraced ROM.
 
 Copy the tools from X2's last commit, `4d5e612`. X2 still has open work on `phase-9-port`, mostly the C checker and port. Take that in Phase 9, once it is committed.
 
@@ -159,7 +161,7 @@ Exit: every logged instruction is traced. Raw jumps, raw table words, stops and 
 
 ### Phase 4: Cx4
 
-1. Port `cx4_decode`, `cx4_trace`, `emit_cx4` and their tests.
+1. Declare the program with X2's `cx4_programs` hint. The tools came over in Phase 1.
 2. Bring over X2's names. Find what the two changed bytes do.
 3. Check each start address X3 writes to `$7F49-$7F4F` against X2's list.
 
@@ -167,7 +169,7 @@ Exit: no Cx4 program byte is `db`.
 
 ### Phase 5: typed data
 
-1. Port `pointer_tables`, `logged_pointers`, `offset_words`, `shift_build`, `play_shifted`.
+1. Port `shift_build` and `play_shifted`. The pointer tools came over in Phase 1.
 2. Graphics: point `unpack` at `$06:F732` and make the 218 streams assets.
 3. Stage data: find X3's version of X2's layout, screen, block and collision tables, then unpack every stage.
 4. Sprites, animation, palettes, hitboxes, spawn lists, text.
@@ -177,7 +179,7 @@ Exit: raw data refs are 0. A ROM with an extra byte in every bank that has room 
 
 ### Phase 6: sound
 
-1. Port `sound`, `spc_decode`, `spc_trace`, `spc_track`. Reuse the driver source.
+1. Declare the uploads with X2's `sound` hint. The tools came over in Phase 1.
 2. Read the upload table at `$09:8000`. Type every song, effect set and sample.
 
 Exit: the driver is source and every track pointer is a label.
