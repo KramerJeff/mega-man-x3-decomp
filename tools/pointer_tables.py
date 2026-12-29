@@ -1,9 +1,10 @@
 from tools.rom import canonical, fmt_addr, is_rom_address, snes_to_pc
 
-PALETTE_BANK = 0x05
+PALETTE_BANK = 0x0C
 END_WORD = 0xFFFF
 WIREFRAME_ENTRY = 4
 LINE_BYTES = 5
+LEVEL_TILES_ENTRY = 9
 
 
 class Walker:
@@ -51,13 +52,13 @@ def longs(walker, start, stop=None, bank=None, count=None):
 
 
 def tile_sets(walker, start, stop=None, bank=None, count=None):
-    offsets = []
+    offsets = set()
     at = start
     while not offsets or at < start + min(offsets):
-        offsets.append(walker.number(at, 2))
+        offsets |= {walker.number(at, 2)} - {0}
         at += 2
-    for offset in set(offsets):
-        at = start + offset
+    for offset in offsets:
+        at = start & 0xFF0000 | start + offset & 0xFFFF
         while walker.number(at, 1):
             if is_rom_address(walker.number(at + 1, 3)):
                 walker.add(at + 1)
@@ -93,13 +94,24 @@ def palette_list(walker, start, stop=None, bank=None, count=None):
         at += 4
 
 
-def level_palettes(walker, start, stop=None, bank=None, count=None):
+def _level_lists(walker, start):
     levels = _offsets(walker, start, start, None)
-    lists = _offsets(walker, start, min(levels), None)
-    for at in set(lists):
+    return set(_offsets(walker, start, min(levels), None)) - {start + END_WORD}
+
+
+def level_palettes(walker, start, stop=None, bank=None, count=None):
+    for at in _level_lists(walker, start):
         while walker.number(at, 2) != END_WORD:
             walker.add(at, PALETTE_BANK)
             at += 3
+
+
+def level_tiles(walker, start, stop=None, bank=None, count=None):
+    for at in _level_lists(walker, start):
+        while walker.number(at, 2):
+            if is_rom_address(walker.number(at + 4, 3)):
+                walker.add(at + 4)
+            at += LEVEL_TILES_ENTRY
 
 
 def wireframes(walker, start, stop=None, bank=None, count=None):
@@ -139,6 +151,7 @@ RECORDS = {
     "palette_script": palette_script,
     "palette_list": palette_list,
     "level_palettes": level_palettes,
+    "level_tiles": level_tiles,
     "wireframes": wireframes,
     "sound_streams": sound_streams,
 }

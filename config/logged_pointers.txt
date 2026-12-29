@@ -1,0 +1,1206 @@
+word 03DE43 03 31 2
+word 03DE83 03 1 0
+word 03DE85 03 1 0
+word 03DE89 03 5 2
+word 03DEA1 03 5 2
+word 03DEAD 03 4 2
+word 03DEB9 03 12 2
+word 03DED9 03 1 0
+word 03DEE1 03 25 2
+word 03DF21 03 18 2
+word 03DF49 03 10 2
+word 03DF61 03 15 2
+word 03DF87 03 9 2
+word 03DF9F 03 40 2
+word 03DFFF 03 82 2
+word 03E0A5 03 22 2
+word 03E0E5 03 1 0
+word 03E0E7 03 1 0
+word 03E125 03 10 2
+word 03E13B 03 6 2
+word 03E149 03 14 2
+word 03E16F 03 24 2
+word 03E1AF 03 13 2
+word 03E1CF 03 8 2
+word 058000 05 7 2
+word 058012 05 3 2
+word 05801A 05 13 2
+word 058040 05 25 2
+word 058074 05 5 2
+word 058084 05 1 0
+word 058086 05 1 0
+word 058090 05 17 2
+word 0580BA 05 11 2
+word 05E755 05 3 4
+word 05E75F 05 4 2
+word 05E76B 05 1 0
+word 05E76D 05 1 0
+word 05E771 05 3 2
+word 05E77B 05 3 2
+word 05E785 05 1 0
+word 05E787 05 1 0
+word 05E78F 05 3 2
+word 05E797 05 11 2
+word 05E7AF 05 3 2
+word 05E7BB 05 10 2
+word 05E7D3 05 9 2
+word 05E7E7 05 1 0
+word 05E7E9 05 1 0
+word 06898D 05 1 0
+word 068991 05 3 2
+word 068999 05 3 4
+word 0689A3 05 1 0
+word 069BD3 05 1 0
+word 069BD5 05 1 0
+word 06B268 05 4 2
+word 06B865 05 1 0
+word 06B86F 05 1 0
+word 06B871 05 1 0
+word 06BBCC 05 1 0
+word 06BBD0 05 1 0
+word 06BC92 05 5 2
+word 068180 06 3 2
+word 068188 06 4 2
+word 068192 06 1 0
+word 068198 06 1 0
+word 06819C 06 4 2
+word 0681A6 06 1 0
+word 0681AC 06 3 2
+word 0681B4 06 1 0
+word 0681BA 06 14 2
+word 0681D8 06 13 2
+word 0681F4 06 4 2
+word 0681FE 06 6 2
+word 06820E 06 3 2
+word 068216 06 6 2
+word 068226 06 1 0
+word 06822A 06 4 2
+word 068240 06 5 2
+word 06824C 06 9 2
+word 068264 06 7 2
+word 068274 06 16 2
+word 068296 06 1 0
+word 068298 06 1 0
+word 06829C 06 4 2
+word 0682AA 06 4 2
+word 0682B4 06 4 2
+word 0682BE 06 1 0
+word 0682C2 06 1 0
+word 0682C4 06 1 0
+word 0682CC 06 1 0
+word 0682D2 06 1 0
+word 0682D6 06 3 2
+word 0682E0 06 5 2
+word 0682EC 06 1 0
+word 0682EE 06 1 0
+word 0682F2 06 1 0
+word 0682F4 06 1 0
+word 0682FE 06 3 2
+word 068316 06 1 0
+word 068338 06 1 0
+word 068344 06 4 2
+word 06834E 06 4 2
+word 068358 06 5 2
+word 068366 06 1 0
+word 06836A 06 4 2
+word 068374 06 1 0
+word 068376 06 1 0
+word 06837A 06 3 2
+word 068D9C 06 1 0
+word 068DA2 06 3 2
+word 068DBA 06 3 2
+word 068DC8 06 28 2
+word 068E02 06 3 8
+word 068E14 06 1 0
+word 068E16 06 1 0
+word 068E2A 06 3 2
+word 0697AD 06 1 0
+word 0697B1 06 1 0
+word 0697BB 06 1 0
+word 0697BF 06 3 2
+word 0697C9 06 1 0
+word 0697D3 06 11 2
+word 0697ED 06 20 2
+word 06983F 06 1 0
+word 06984F 06 1 0
+word 069851 06 1 0
+word 069BE3 06 1 0
+word 069BEB 06 3 2
+word 069CB2 06 9 2
+word 069F70 06 1 0
+word 069F72 06 1 0
+word 06A010 06 8 2
+word 06A024 06 1 0
+word 06A026 06 1 0
+word 06A842 06 1 0
+word 06BE5F 06 4 16
+word 06BE95 06 1 0
+word 06BE9F 06 1 0
+word 06BEA5 06 1 0
+word 06BEAF 06 1 0
+word 06BEC5 06 9 16
+word 06BF85 06 1 0
+word 06BFC5 06 1 0
+word 06C642 06 5 2
+word 06D2EF 06 6 2
+word 06EA35 06 1 0
+word 06EA37 06 1 0
+word 06EF2E 06 1 0
+word 06EF30 06 1 0
+word 06F3C3 06 1 0
+word 06F3C7 06 9 2
+word 06F3DB 06 5 2
+word 06F3E9 06 10 2
+word 06F401 06 1 0
+word 06F403 06 1 0
+word 06F409 06 3 4
+word 06F413 06 1 0
+word 06F419 06 3 2
+word 06F425 06 3 2
+word 06F433 06 3 2
+word 06F43B 06 4 2
+word 06F447 06 1 0
+word 06F453 06 13 2
+word 06F477 06 11 2
+word 06F491 06 1 0
+word 06F493 06 1 0
+word 06F497 06 1 0
+word 06F49D 06 4 2
+word 08E000 08 3 4
+word 08E028 08 1 0
+word 0580D3 0C 10 3
+word 0580F6 0C 10 3
+word 058119 0C 10 3
+word 05813C 0C 15 3
+word 05816E 0C 10 3
+word 058191 0C 4 3
+word 0581A2 0C 8 3
+word 0581BF 0C 4 3
+word 0581E1 0C 4 3
+word 0581F2 0C 4 3
+word 058203 0C 4 3
+word 058214 0C 12 3
+word 05824B 0C 4 3
+word 05826A 0C 4 3
+word 05827B 0C 4 3
+word 05828C 0C 9 3
+word 0582AC 0C 8 3
+word 0582C9 0C 10 3
+word 0582EC 0C 8 3
+word 058309 0C 10 3
+word 05832C 0C 3 3
+word 05833A 0C 8 3
+word 058357 0C 8 3
+word 058374 0C 8 3
+word 058391 0C 8 3
+word 0583AE 0C 9 3
+word 0583CE 0C 8 3
+word 0583EB 0C 8 3
+word 058408 0C 4 3
+word 058419 0C 9 3
+word 058439 0C 4 3
+word 05844A 0C 8 3
+word 058467 0C 3 3
+word 058475 0C 10 3
+word 058498 0C 4 3
+word 0584A9 0C 5 3
+word 0584BD 0C 4 3
+word 0584CE 0C 4 3
+word 0584DF 0C 4 3
+word 0584F0 0C 4 3
+word 058501 0C 4 3
+word 058512 0C 4 3
+word 058523 0C 4 3
+word 058534 0C 4 3
+word 058545 0C 4 3
+word 058556 0C 8 3
+word 058587 0C 3 3
+word 058595 0C 10 3
+word 0585B8 0C 3 3
+word 0585C6 0C 13 3
+word 0585F2 0C 4 3
+word 058603 0C 4 3
+word 05861E 0C 4 3
+word 05862F 0C 4 3
+word 058640 0C 4 3
+word 058651 0C 3 3
+word 05865F 0C 3 3
+word 05867E 0C 12 3
+word 0586A7 0C 12 3
+word 0586D0 0C 4 3
+word 0586E1 0C 4 3
+word 0586F2 0C 1 0
+word 0586F5 0C 1 0
+word 0586FD 0C 8 3
+word 05871A 0C 3 3
+word 058728 0C 6 3
+word 05873F 0C 6 3
+word 058756 0C 6 3
+word 068381 0C 5 5
+word 06839F 0C 1 0
+word 0683A4 0C 1 0
+word 0683AA 0C 1 0
+word 0683BC 0C 1 0
+word 0683C7 0C 1 0
+word 0683CD 0C 3 5
+word 0683DD 0C 1 0
+word 0683EC 0C 4 5
+word 068405 0C 1 0
+word 068410 0C 13 5
+word 068456 0C 4 5
+word 068469 0C 10 5
+word 0684A0 0C 4 5
+word 0684B9 0C 6 5
+word 0684DC 0C 3 5
+word 0684F0 0C 5 5
+word 068513 0C 1 0
+word 06851D 0C 4 5
+word 068533 0C 4 5
+word 068548 0C 4 5
+word 068566 0C 7 5
+word 06858E 0C 3 5
+word 06859C 0C 16 5
+word 0685F1 0C 4 5
+word 068614 0C 4 5
+word 06862D 0C 4 5
+word 068646 0C 1 0
+word 068650 0C 1 0
+word 068655 0C 1 0
+word 068665 0C 1 0
+word 068670 0C 1 0
+word 06867A 0C 3 5
+word 06868F 0C 1 0
+word 068694 0C 1 0
+word 068698 0C 1 0
+word 06869D 0C 1 0
+word 0686A1 0C 1 0
+word 0686A6 0C 1 0
+word 0686AA 0C 3 5
+word 0686B8 0C 1 0
+word 0686BD 0C 1 0
+word 0686C1 0C 1 0
+word 0686C6 0C 1 0
+word 0686CA 0C 1 0
+word 0686D0 0C 1 0
+word 0686D5 0C 1 0
+word 0686DF 0C 1 0
+word 0686E4 0C 1 0
+word 0686ED 0C 3 5
+word 068719 0C 1 0
+word 068751 0C 1 0
+word 068757 0C 3 4
+word 068764 0C 3 5
+word 068778 0C 4 5
+word 068791 0C 5 5
+word 0687B4 0C 1 0
+word 0687BE 0C 4 5
+word 0687D7 0C 1 0
+word 0687DC 0C 1 0
+word 0687E6 0C 3 5
+word 0687FB 0C 1 0
+word 06A20E 0C 3 3
+word 06A219 0C 1 0
+word 06A21C 0C 1 0
+word 06A221 0C 1 0
+word 06A224 0C 1 0
+word 06A229 0C 1 0
+word 06A22C 0C 1 0
+word 06A231 0C 1 0
+word 06A234 0C 1 0
+word 06A239 0C 1 0
+word 06A23C 0C 1 0
+word 06A241 0C 3 3
+word 06A24C 0C 1 0
+word 06A24F 0C 1 0
+word 06A254 0C 8 3
+word 06A26E 0C 1 0
+word 06A273 0C 1 0
+word 06A276 0C 1 0
+word 06A27B 0C 7 3
+word 06A292 0C 3 3
+word 06A29D 0C 1 0
+word 06A2A2 0C 6 3
+word 06A2B6 0C 1 0
+word 06A2BB 0C 7 3
+word 06A2D2 0C 4 5
+word 06A2E4 0C 1 0
+word 06A2E9 0C 3 3
+word 06A2F4 0C 3 3
+word 06A2FF 0C 3 3
+word 06A30A 0C 1 0
+word 06A30D 0C 1 0
+word 06A312 0C 5 3
+word 06A323 0C 1 0
+word 06A328 0C 5 3
+word 06A339 0C 6 3
+word 06A34D 0C 6 3
+word 06A361 0C 5 3
+word 06A372 0C 3 3
+word 06A37D 0C 4 5
+word 06A396 0C 3 3
+word 06A3A1 0C 6 3
+word 06A3B5 0C 6 3
+word 06A3C9 0C 4 3
+word 06A3D7 0C 7 3
+word 06A3EE 0C 3 3
+word 06A3F9 0C 1 0
+word 06A3FC 0C 1 0
+word 06A401 0C 1 0
+word 06A404 0C 3 5
+word 06A411 0C 1 0
+word 06A414 0C 1 0
+word 06A419 0C 1 0
+word 06A41C 0C 1 0
+word 06A421 0C 1 0
+word 06A424 0C 1 0
+word 06A429 0C 1 0
+word 06A42C 0C 1 0
+word 06A439 0C 4 3
+word 06A447 0C 3 3
+word 06A45D 0C 3 3
+word 06A468 0C 1 0
+word 06A46B 0C 1 0
+word 06A475 0C 4 3
+word 06A48E 0C 3 3
+word 06A499 0C 1 0
+word 06A49C 0C 1 0
+word 06A4A1 0C 1 0
+word 39C1BC 39 1 0
+word 39C1C0 39 1 0
+word 39C1CE 39 1 0
+word 39C1D2 39 8 2
+word 39C1E4 39 6 2
+word 39C1F2 39 5 2
+word 39C200 39 1 0
+word 39C202 39 1 0
+word 39C216 39 1 0
+word 39C218 39 1 0
+word 39C21C 39 6 2
+word 39C22A 39 1 0
+word 39C22C 39 1 0
+word 39C230 39 6 2
+word 39C248 39 1 0
+word 39C24C 39 1 0
+word 39C24E 39 1 0
+word 39C25A 39 4 2
+word 39C28E 39 17 2
+word 3CCE4B 3C 9 2
+word 3CCE5F 3C 1 0
+word 3CCE63 3C 3 2
+long 058773 4 6
+long 0587DB 6 6
+long 058843 4 6
+long 058871 11 6
+long 05CF0F 128 6
+long 05D221 46 6
+long 05D395 9 6
+long 05D48B 26 6
+long 05D5C9 6 6
+long 05D794 25 6
+long 05D89C 26 6
+long 05D950 6 6
+long 05D992 19 6
+long 05DAD0 18 6
+long 05DB72 26 6
+long 05DC44 1 0
+long 05DC4A 1 0
+long 05DC51 4 6
+long 05DC96 4 6
+long 05DCAF 11 6
+long 05DD09 1 0
+long 05DD0F 1 0
+long 05DD16 4 6
+long 05DD43 11 6
+long 05DD9E 10 6
+long 05DE07 14 6
+long 05DEEB 12 6
+long 05DF63 12 6
+long 05E045 4 6
+long 05E185 3 6
+long 05E198 38 6
+long 05E526 6 6
+long 05E54B 15 6
+long 05E6A4 10 6
+long 05E6FE 10 6
+long 05F104 6 6
+long 05F177 16 6
+long 05F1F8 4 6
+long 05F299 12 6
+long 05F336 4 6
+long 05F3A3 1 0
+long 05F3A9 1 0
+long 05F3BB 1 0
+long 05F3C1 1 0
+long 05F41E 13 6
+long 05F4C3 11 6
+long 05F55C 14 6
+long 05F607 12 6
+long 05F6FB 8 6
+long 0689B3 9 3
+long 0689D1 1 0
+long 0689D7 1 0
+long 0689DA 1 0
+long 0689E0 1 0
+long 0689E3 1 0
+long 068A22 9 3
+long 068A40 1 0
+long 068A46 1 0
+long 068A49 1 0
+long 068A4F 1 0
+long 068A52 1 0
+long 068A91 9 3
+long 068AAF 1 0
+long 068AB5 1 0
+long 068AB8 1 0
+long 068ABE 1 0
+long 068AC1 1 0
+long 068B00 9 3
+long 068B1E 1 0
+long 068B24 1 0
+long 068B27 1 0
+long 068B2D 1 0
+long 068B30 1 0
+long 068B6F 9 3
+long 068B8D 1 0
+long 068B93 1 0
+long 068B96 1 0
+long 068B9C 1 0
+long 068B9F 1 0
+long 068BDE 9 3
+long 068BFC 1 0
+long 068C02 1 0
+long 068C05 1 0
+long 068C0B 1 0
+long 068C0E 1 0
+long 068C4D 9 3
+long 068C6B 1 0
+long 068C71 1 0
+long 068C74 1 0
+long 068C7A 1 0
+long 068C7D 1 0
+long 068CBC 9 3
+long 068CDA 1 0
+long 068CE0 1 0
+long 068CE3 1 0
+long 068CE9 1 0
+long 068CEC 1 0
+long 068D2B 9 3
+long 068D49 1 0
+long 068D4F 1 0
+long 068D52 1 0
+long 068D58 1 0
+long 068D5B 1 0
+long 069864 1 0
+long 06986B 1 0
+long 069885 1 0
+long 069895 3 8
+long 0698AC 1 0
+long 0698CB 1 0
+long 0698D2 1 0
+long 0698F3 1 0
+long 0698FA 1 0
+long 069902 1 0
+long 069909 1 0
+long 069911 1 0
+long 069918 1 0
+long 069920 1 0
+long 069927 1 0
+long 06992F 1 0
+long 069936 1 0
+long 06993E 1 0
+long 069945 1 0
+long 06994D 1 0
+long 069954 1 0
+long 06995C 1 0
+long 069963 1 0
+long 06996B 1 0
+long 069972 3 8
+long 069989 1 0
+long 069991 6 7
+long 0699BC 1 0
+long 0699C3 1 0
+long 0699CB 4 7
+long 0699E8 1 0
+long 0699EF 1 0
+long 0699F7 3 7
+long 069A0D 3 7
+long 069A23 1 0
+long 069A2A 1 0
+long 069A32 5 7
+long 069A56 1 0
+long 069A5D 1 0
+long 069A65 1 0
+long 069A6C 1 0
+long 069A74 1 0
+long 069A7B 1 0
+long 069A83 1 0
+long 069A8A 1 0
+long 069A92 1 0
+long 069A99 1 0
+long 069AA1 3 7
+long 069AB7 3 7
+long 069ACD 1 0
+long 069AD4 1 0
+long 069ADC 1 0
+long 069AE3 4 8
+long 06A0E5 3 11
+long 06A104 1 0
+long 06A11C 1 0
+long 06A127 1 0
+long 06A160 1 0
+long 06A16B 1 0
+long 06F732 11 5
+long 06F76E 22 5
+long 06F7E1 10 5
+long 06F81D 4 5
+long 06F836 6 5
+long 06F859 5 5
+long 06F87C 1 0
+long 06F881 1 0
+long 06F88B 12 5
+long 06F8CC 6 5
+long 06F8EF 3 5
+long 06F903 5 5
+long 06F926 1 0
+long 06F92B 1 0
+long 06F93F 10 5
+long 06F976 1 0
+long 06F97B 1 0
+long 06F98F 4 5
+long 06F9B2 4 5
+long 06F9D0 1 0
+long 06F9DA 7 5
+long 06FA02 15 5
+long 06FA57 4 5
+long 06FA70 4 5
+long 06FA8E 9 5
+long 06FAE8 4 10
+long 06FB0B 3 5
+long 06FB29 6 5
+long 06FB4C 1 0
+long 06FB5B 3 5
+long 06FB6F 1 0
+long 0D8000 15 3
+long 0D8030 4 3
+long 0D803F 13 3
+long 0D8069 11 3
+long 0D8090 12 3
+long 0D80B7 20 3
+long 0D80F6 18 3
+long 0D812F 4 3
+long 0D813E 8 3
+long 0D8159 1 0
+long 0D8165 11 3
+long 0D818C 3 3
+long 0D8198 3 3
+long 0D81A4 7 3
+long 0D81BC 3 3
+long 0D81C8 1 0
+long 0D81D1 5 3
+long 0D81E9 1 0
+long 0D81F8 1 0
+long 0D81FB 1 0
+long 0D8204 4 3
+long 0D8213 3 6
+long 0D8228 1 0
+long 0D822E 19 3
+long 0D8276 7 3
+long 0D8291 42 3
+long 0D8318 22 3
+long 0D835D 30 3
+long 0D83C9 4 3
+long 0D83DB 24 3
+long 0D842F 6 3
+long 0D844D 22 3
+long 0D84A1 14 3
+long 0D8546 1 0
+long 0D8552 6 3
+long 0D8570 19 3
+long 0D85B5 4 3
+long 0D85D9 1 0
+long 0D85DC 1 0
+long 0D85E8 3 3
+long 0D85F7 3 3
+long 0D8609 1 0
+long 0D861E 1 0
+long 0D8621 1 0
+long 0D862D 83 3
+long 0D8732 3 3
+long 0D87C2 11 3
+long 0D87F2 1 0
+long 0D87F5 1 0
+long 0D87FB 7 3
+long 0D8897 3 3
+long 0D88A9 1 0
+long 0D88B8 1 0
+long 0D88BE 10 3
+long 0D88DF 3 3
+long 0D8900 10 3
+long 0D892D 8 3
+long 0D8954 1 0
+long 0D8957 1 0
+long 0D896F 14 3
+long 0D899C 6 3
+long 0D89B7 1 0
+long 0D89BA 1 0
+long 0D89C3 8 3
+long 0D89E7 4 3
+long 0D8A50 6 3
+long 0D8A68 11 3
+long 0D8A95 22 3
+long 0D8B1C 53 3
+long 0D8BC1 18 3
+long 0D8C06 6 3
+long 0D8C21 1 0
+long 0D8C30 36 3
+long 0D8CA5 20 3
+long 0D8CE4 1 0
+long 0D8CE7 1 0
+long 0D8CF9 7 3
+long 0D8D11 1 0
+long 0D8D14 1 0
+long 0D8D2F 4 3
+long 0D8D56 4 3
+long 0D8D65 1 0
+long 0D8DB6 1 0
+long 0D8DB9 1 0
+long 0D8DD1 21 3
+long 0D8E13 3 3
+long 0D8E1F 14 3
+long 0D8E4C 18 3
+long 0D8E85 1 0
+long 0D8E88 1 0
+long 0D8E8E 3 3
+long 0D8EA9 3 3
+long 0D8EB5 11 3
+long 0D8F78 1 0
+long 0D8F96 9 3
+long 0D8FBA 1 0
+long 0D8FBD 1 0
+long 0D8FE7 19 3
+long 0D9026 1 0
+long 0D9029 1 0
+long 0D9032 116 3
+long 0D9194 1 0
+long 0D91AC 4 3
+long 0D91BB 18 3
+long 0D91F4 1 0
+long 0D91F7 1 0
+long 0D91FD 4 3
+long 0D9212 28 3
+long 0D926C 1 0
+long 0D927B 12 3
+long 0D92AE 1 0
+long 0D92BA 1 0
+long 0D92DB 6 3
+long 0D92FF 1 0
+long 0D9302 1 0
+long 0D9308 11 3
+long 0D9332 1 0
+long 0D9335 1 0
+long 0D933B 3 3
+long 0D9374 13 3
+long 0D93A7 5 3
+long 0D93D1 1 0
+long 0D9404 7 3
+long 0D943A 1 0
+long 0D9461 1 0
+long 0D9494 13 3
+long 0D94C7 3 3
+long 0D94F1 1 0
+long 0D9524 13 3
+long 0D9557 3 3
+long 0D9581 1 0
+long 0D95B4 13 3
+long 0D95E7 3 3
+long 0D9602 26 3
+long 0D9674 1 0
+long 0D967A 1 0
+long 0D96B9 3 3
+long 0D96CB 1 0
+long 0D96CE 1 0
+long 0D97D6 4 3
+long 0D9812 1 0
+long 0D981E 13 3
+long 0D984B 5 3
+long 0D986F 5 3
+long 0D9881 4 3
+long 0D9899 36 3
+long 0D9908 10 3
+long 0D9932 17 3
+long 0D996E 1 0
+long 0D9971 1 0
+long 0D997D 1 0
+long 0D9980 1 0
+long 0D998C 1 0
+long 0D998F 1 0
+long 0D999E 1 0
+long 0D99A4 14 3
+long 0D99E9 7 3
+long 0D9A04 5 3
+long 0D9A19 5 3
+long 0D9A31 5 3
+long 0D9A46 13 3
+long 0D9AB5 21 3
+long 0D9B03 14 3
+long 0D9B42 17 3
+long 0D9B84 7 3
+long 0D9BF6 22 3
+long 0D9C50 26 3
+long 0D9CA1 47 3
+long 0D9D31 9 3
+long 0D9D55 40 3
+long 0D9DE5 1 0
+long 0D9DF1 7 3
+long 0D9E09 28 3
+long 0D9E63 32 3
+long 0D9ECC 12 3
+long 0D9EF3 3 3
+long 0D9EFF 14 3
+long 0D9F32 74 3
+long 0DA019 75 3
+long 0DA100 20 3
+long 0DA145 6 3
+long 0DA15D 1 0
+long 0DA160 1 0
+long 0DA16F 83 3
+long 0DA271 35 3
+long 0DA2DD 5 3
+long 0DA2F8 8 3
+long 0DA322 7 3
+long 0DA343 1 0
+long 0DA346 1 0
+long 0DA35E 5 3
+long 0DA379 26 3
+long 0DA409 68 3
+long 0DA4E7 1 0
+long 0DA4FF 1 0
+long 0DA526 1 0
+long 0DA5AD 1 0
+long 0DA5DD 1 0
+long 0DA5E3 1 0
+long 0DA622 3 3
+long 0DA634 3 3
+long 0DA661 3 3
+long 0DA6C7 1 0
+long 0DA6EE 4 3
+long 0DA6FD 1 0
+long 0DA73C 3 3
+long 0DA74E 3 3
+long 0DA77B 4 3
+long 0DA78A 1 0
+long 0DA7C9 3 3
+long 0DA7DB 3 3
+long 0DA808 4 3
+long 0DA817 1 0
+long 0DA856 3 3
+long 0DA868 46 3
+long 0DA8F5 22 3
+long 0DA943 5 3
+long 0DAA00 11 3
+long 0DAA30 22 3
+long 0DAA84 7 3
+long 0DAAAE 1 0
+long 0DAAB7 12 3
+long 0DAB0E 4 3
+long 0DAB23 4 3
+long 0DAB53 9 3
+long 0DAB7A 27 3
+long 0DABFB 9 3
+long 0DAC19 1 0
+long 0DACA0 19 3
+long 0DACE8 10 3
+long 0DAD09 15 3
+long 0DAD5D 13 3
+long 0DAD93 1 0
+long 0DAD96 1 0
+long 0DADD2 3 3
+long 0DADDE 9 3
+long 0DADFC 8 3
+long 0DAE1D 23 3
+long 0DAE77 5 3
+long 0DAE89 4 3
+long 0DAE98 9 3
+long 0DAEB6 126 3
+long 0DB03C 14 3
+long 0DB06C 3 3
+long 0DB078 4 3
+long 0DB087 1 0
+long 0DB08A 1 0
+long 0DB09F 1 0
+long 0DB0A2 1 0
+long 0DB0B4 1 0
+long 0DB0DE 6 3
+long 0DB10E 5 3
+long 0DB120 6 3
+long 0DB13B 5 3
+long 0DB14D 4 3
+long 0DB165 4 3
+long 0DB17A 13 3
+long 0DB1CE 6 3
+long 0DB1E9 4 3
+long 0DB1FB 1 0
+long 0DB225 16 3
+long 0DB261 25 3
+long 0DB2D3 9 3
+long 0DB312 22 3
+long 0DB399 19 3
+long 0DB4BC 4 3
+long 0DB510 23 3
+long 0DB57F 23 3
+long 0DB5CA 1 0
+long 0DB5D6 3 3
+long 0DB5EB 11 3
+long 0DB612 5 3
+long 0DB624 34 3
+long 0DB693 27 3
+long 0DB74D 1 0
+long 0DB750 1 0
+long 0DB75F 4 3
+long 0DB774 17 3
+long 0DB7B6 10 3
+long 0DB7E9 1 0
+long 0DB7F2 9 3
+long 0DB813 5 3
+long 0DB834 16 3
+long 0DB86A 1 0
+long 0DB882 1 0
+long 0DB885 1 0
+long 0DB8A3 7 3
+long 0DB8BB 1 0
+long 0DB8C1 3 3
+long 0DB8DF 9 3
+long 0DB924 1 0
+long 0DB927 1 0
+long 3F8000 15 3
+long 3F8030 4 3
+long 3F803F 13 3
+long 3F8069 11 3
+long 3F8090 5 3
+long 3F80A8 4 3
+long 3F80B7 20 3
+long 3F80F6 18 3
+long 3F812F 4 3
+long 3F813E 1 0
+long 3F8141 4 12
+long 3F8168 10 3
+long 3F818C 3 3
+long 3F8198 3 3
+long 3F81A4 7 3
+long 3F81BC 3 3
+long 3F81C8 1 0
+long 3F81D1 5 3
+long 3F81E9 1 0
+long 3F81F8 1 0
+long 3F81FB 1 0
+long 3F8204 4 3
+long 3F8213 3 6
+long 3F8228 3 3
+long 3F8276 5 3
+load 008049 06
+load 0095AD 06
+load 0095C0 06
+load 0095CC 06
+load 00A68F 0C
+load 00AF4D 06
+load 00AF59 06
+load 00B2FF 08
+load 00BFF4 06
+load 00C664 06
+load 00F2F5 06
+load 0181A9 0C
+load 0181BF 0C
+load 0188F5 06
+load 018A46 06
+load 018A56 06
+load 018B0F 06
+load 018BB8 39
+load 018BBD 39
+load 018BCB 39
+load 018BD0 39
+load 018DE4 06
+load 018DE9 06
+load 0190FA 06
+load 0191D4 06
+load 0191D9 05
+load 0193DC 06
+load 0193E1 05
+load 0194F0 06
+load 01953E 06
+load 019726 06
+load 01972B 05
+load 019A93 06
+load 019D0D 06
+load 019D12 06
+load 019E9C 06
+load 019EB0 06
+load 019EC3 06
+load 01A0A9 06
+load 01A0AE 05
+load 01A294 06
+load 01A6D3 06
+load 01A788 06
+load 01A861 06
+load 01A8F2 06
+load 01AA71 06
+load 01B26F 06
+load 01B4A5 06
+load 01C03E 06
+load 01C13D 06
+load 01C142 05
+load 01C2B9 06
+load 01C2BE 05
+load 01C8D7 06
+load 01CBD3 06
+load 01CCEA 06
+load 01CE21 06
+load 01D688 06
+load 01D691 06
+load 01DACA 06
+load 01DCBF 06
+load 01DCF5 06
+load 01DFE4 06
+load 01E0A0 06
+load 01E26B 06
+load 01E274 06
+load 01E319 06
+load 01E322 06
+load 01E5F3 06
+load 01E7E6 06
+load 01E812 06
+load 01EA50 06
+load 01EBC0 06
+load 01F2B3 06
+load 02E2D9 06
+load 02E84B 06
+load 02EFC7 06
+load 02FAD0 06
+load 03825D 05
+load 039467 06
+load 0395C2 06
+load 0395FD 06
+load 039616 06
+load 03A1A8 05
+load 03A1AE 06
+load 03A22A 06
+load 03B87A 06
+load 03BAB7 06
+load 03C939 05
+load 03C93E 06
+load 03D002 06
+load 03D00E 06
+load 03D121 05
+load 03D126 06
+load 03D704 06
+load 03DB41 06
+load 03DB4D 06
+load 048C2B 05
+load 04B64B 06
+load 04B650 06
+load 04B65E 06
+load 04B663 06
+load 04E4DA 06
+load 04E53A 06
+load 04E70C 06
+load 04E85C 06
+load 04E8A5 06
+load 04EA9A 06
+load 04EB60 06
+load 04EC54 06
+load 04EDDC 06
+load 04EED5 06
+load 04EF38 06
+load 04F086 06
+load 04F0A6 06
+load 04F28E 06
+load 04F695 06
+load 04FB6B 06
+load 04FBC3 06
+load 04FBFE 06
+load 058B49 06
+load 05942C 06
+load 059A0C 06
+load 059FE5 06
+load 05A4BD 06
+load 05A4C2 05
+load 05ABBC 06
+load 05ABC1 05
+load 05B21A 06
+load 05B3AB 06
+load 05B569 06
+load 05B59E 06
+load 05B64D 06
+load 05B7D6 06
+load 05B97C 06
+load 05BB2E 06
+load 05BC1A 06
+load 05BDEF 06
+load 05C101 06
+load 05C3C6 06
+load 05C3E5 06
+load 05C5B8 06
+load 05C62A 06
+load 05CA6C 06
+load 05CC78 06
+load 05CD8E 06
+load 0785C5 06
+load 0787D3 06
+load 079035 06
+load 0797EB 06
+load 0799A4 06
+load 07A2EC 06
+load 07A601 06
+load 07ABC8 06
+load 07ABE5 06
+load 07AD03 06
+load 07B6CB 06
+load 07B9F6 06
+load 07C09E 06
+load 07C323 06
+load 07C513 06
+load 07C518 06
+load 07C529 06
+load 07C7B3 06
+load 07CB99 06
+load 07CD8E 06
+load 07D051 06
+load 07D453 06
+load 07D880 06
+load 07DC28 06
+load 07DEED 06
+load 07DF08 06
+load 07E416 06
+load 07E69C 06
+load 07E77F 06
+load 07E868 06
+load 07EA38 06
+load 07EEAE 06
+load 07F1EF 06
+load 07F286 06
+load 07F29A 06
+load 07F793 06
+load 07F806 06
+load 07F9CC 06
+load 07FA88 06
+load 07FDE1 06
+load 07FDED 06
+load 089D02 06
+load 089DFF 06
+load 08A127 06
+load 08A15E 06
+load 08A1AB 06
+load 08A2BA 06
+load 08A62E 06
+load 08A64C 06
+load 08A742 06
+load 08A855 06
+load 08A85A 05
+load 08AAF9 06
+load 08AC16 06
+load 08AEFD 06
+load 08AF33 06
+load 08BCCB 06
+load 08BEBD 06
+load 08BEEC 06
+load 08C0B8 06
+load 08C2C3 06
+load 08C78F 06
+load 08CA27 06
+load 08CF3D 06
+load 08CFA2 06
+load 08D3DB 06
+load 08D4DC 06
+load 08D55A 06
+load 08D699 06
+load 08D6C3 06
+load 13C0D3 06
+load 13C0E9 06
+load 13C687 06
+load 13C6FB 06
+load 13C730 06
+load 13C757 06
+load 13C7FE 06
+load 13C80F 06
+load 13CF95 06
+load 13CFA5 06
+load 13D25C 06
+load 13D268 06
+load 13D2D7 06
+load 13D655 06
+load 13D65A 05
+load 13DD7A 05
+load 13DD7F 06
+load 13E56B 05
+load 13E570 06
+load 13EB2B 05
+load 13EB30 06
+load 13F31C 06
+load 13FA36 06
+load 13FA42 06
+load 39929F 06
+load 3992A4 05
+load 39930E 05
+load 399313 06
+load 39AADD 06
+load 39ACA1 06
+load 39AD40 06
+load 39AF34 06
+load 39B009 06
+load 39B0C6 06
+load 39B3BC 06
+load 3AF9C6 06
+load 3CA07C 06
+load 3CA4F5 06
+load 3CA506 06
+load 3CA517 06
+load 3CAA48 06
+load 3CAB8C 06
+load 3CB3A8 06
+load 3CC53A 06
+load 3CC546 05
+load 3CCA63 06
+load 3DFD8C 06
+load 3FE3D2 06
+load 3FE6D3 06
+load 3FECF9 05
+half 0189B6 0189BA 05
+half 0189C4 0189C8 05
+half 019493 019497 05
+half 01B19D 01B1A1 06
+half 01B44B 01B44F 05
+half 01BB00 01BB04 05
+half 01BB9F 01BBA3 06
+half 01BBC9 01BBCD 06
+half 01BEA2 01BEA6 06
+half 01C1A6 01C1AA 05
+half 01CEE4 01CEE8 06
+half 03AD4A 03AD4E 06
+half 03ADF5 03ADF9 06
+half 03BB3D 03BB43 05
+half 03BB4F 03BB55 05
+half 03BB5D 03BB61 06
+half 03BB6C 03BB70 05
+half 03BB7B 03BB7F 05
+half 049B4E 049B52 05
+half 04E3FF 04E403 06
+half 04E44B 04E44F 06
+half 04E49E 04E4A2 06
+half 05B25B 05B25F 06
+half 05B37C 05B380 06
+half 078380 078385 07
+half 078E3E 078E42 06
+half 078E4F 078E53 06
+half 07FBE6 07FBEA 0C
+half 08AD75 08AD79 06
+half 08AD87 08AD8B 06
+half 08B7E1 08B7E5 06
+half 13C156 13C15A 06
+half 13C242 13C246 06
+half 13F77E 13F782 06
+half 399E15 399E19 06
+half 399E21 399E25 06
+half 399E2B 399E2F 06
+half 39AFE0 39AFE4 06
+half 3CBF2A 3CBF2E 06
+half 3DF986 3DF98A 06
+half 3DFC52 3DFC56 06

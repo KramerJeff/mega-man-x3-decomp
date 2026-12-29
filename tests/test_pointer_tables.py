@@ -50,22 +50,22 @@ def test_tile_loads_skip_ram():
 
 def test_palette_script_with_a_loop():
     data = b"\x6E\x02" + b"\x07\xC0\xE3" + b"\x07\xC4\xE3" + b"\x00\xF9\xFF"
-    assert walk(data, form="palette_script") == {0x068003: 5, 0x068006: 5}
+    assert walk(data, form="palette_script") == {0x068003: 0x0C, 0x068006: 0x0C}
 
 
 def test_palette_script_that_jumps_ahead():
     data = b"\x6E\x02" + b"\x07\xC0\xE3" + b"\x00\x04\x00" + b"\xEE\xEE" + b"\x07\xC4\xE3" + b"\x00\xF4\xFF"
-    assert walk(data, form="palette_script") == {0x068003: 5, 0x06800B: 5}
+    assert walk(data, form="palette_script") == {0x068003: 0x0C, 0x06800B: 0x0C}
 
 
 def test_palette_list():
     data = b"\x10\x00\xB1\x80" + b"\x08\x20\xB1\x40" + b"\x00"
-    assert walk(data, form="palette_list") == {0x068001: 5, 0x068005: 5}
+    assert walk(data, form="palette_list") == {0x068001: 0x0C, 0x068005: 0x0C}
 
 
 def test_level_palettes():
     data = b"\x04\x00\x06\x00" + b"\x08\x00\x0A\x00" + b"\xFF\xFF" + b"\x80\xD3\x60" + b"\xFF\xFF"
-    assert walk(data, form="level_palettes") == {0x06800A: 5}
+    assert walk(data, form="level_palettes") == {0x06800A: 0x0C}
 
 
 def test_hint_file(tmp_path):
@@ -135,3 +135,26 @@ def test_sound_streams_are_distances_from_the_bank_start():
     found = walked(data, form="sound_streams")
     assert found.distances == {0x068000: 0x068009, 0x068006: 0x078104}
     assert found.sites == {}
+
+
+def test_level_palettes_skip_a_missing_list():
+    data = b"\x04\x00\x08\x00" + b"\x0A\x00\xFF\xFF" + b"\x0A\x00" + b"\x80\xD3\x60" + b"\xFF\xFF"
+    assert walk(data, form="level_palettes") == {0x06800A: 0x0C}
+
+
+def test_level_tiles():
+    ram = b"\x00\x02\x00\x40\x00\x00\x7F\x0C\x00"
+    tiles = b"\x00\x10\x00\x08\x80\xE5\x3E\x0C\x00"
+    data = b"\x04\x00\x06\x00" + b"\x08\x00\x0A\x00" + b"\x00\x00" + ram + tiles + b"\x00\x00"
+    assert walk(data, form="level_tiles") == {0x068017: None}
+
+
+def test_tile_set_offsets_wrap_back_in_the_bank():
+    record = b"\x10\x00\x80\x01\x00\xE0"
+    rom = make_rom({0x068100: record, 0x068200: b"\x04\x00\x00\xFF" + record}, size=0x180000)
+    assert walk_tables(rom, [PointerTable([0x068200], "tile_sets")]).sites == {0x068101: None, 0x068205: None}
+
+
+def test_a_zero_tile_set_offset_is_empty():
+    data = b"\x00\x00\x04\x00" + b"\x10\x00\x80\x01\x00\xE0"
+    assert walk(data, form="tile_sets") == {0x068005: None}

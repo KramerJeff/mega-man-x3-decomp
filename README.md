@@ -9,9 +9,10 @@ You need your own legally obtained ROM. This repo contains no game code or data.
 
 ## Status
 
-Phases 0 to 4 of 9 done (2026-12-29).
+Phases 0 to 5 of 9 done (2026-12-29).
 
-- The ROM rebuilds byte for byte. 106,980 instructions are traced, including every one seen running except one known quirk (`docs/ROADMAP.md`, Phase 3). The Cx4 chip's program is source too. Graphics and sound are still `db` bytes.
+- The ROM rebuilds byte for byte. 106,975 instructions are traced, including every one seen running except one known quirk (`docs/ROADMAP.md`, Phase 3). The Cx4 chip's program is source too. The packed graphics are 218 asset files, cut from your ROM by the build. Sound is still `db` bytes.
+- Data pointers are labels. With an extra byte in every bank but one, the game plays all 26 short movies the same. The full speedrun is not checked on that ROM yet. Formats: `docs/systems/data_formats.md`.
 - The game runs in our own test emulator, which logs every instruction and pointer it uses.
 - A whole tool-assisted speedrun replays from power-on to the last credits screen: `python -m tools.play_tas tas_1923m`. Authors: `movies/CREDITS.md`.
 

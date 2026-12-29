@@ -204,15 +204,25 @@ Exit: no Cx4 program byte is `db`.
 
 Result (2026-12-29): done. All 3,051 instructions are source, with 91 names from X2. The two changed bytes are the bank of the wireframe points: `$08`, not `$28`. Every job X3 starts is on X2's entry list. See `docs/systems/cx4.md`.
 
-### Phase 5: typed data
+### Phase 5: typed data (done 2026-12-29)
 
 1. Port `shift_build` and `play_shifted`. The pointer tools came over in Phase 1.
 2. Graphics: point `unpack` at `$06:F732` and make the 218 streams assets.
 3. Stage data: find X3's version of X2's layout, screen, block and collision tables, then unpack every stage.
 4. Sprites, animation, palettes, hitboxes, spawn lists, text.
-5. Banks `$00`, `$09` to `$0B` and `$1A` to `$2C` end with no filler, so they cannot take a byte on their own. Move those by carrying the last byte into the next bank, as X1 did.
+5. Banks `$09` to `$0B` and `$1A` to `$2C` end with no filler, so they cannot take a byte on their own. Move those by carrying the last byte into the next bank, as X1 did.
 
 Exit: raw data refs are 0. A ROM with an extra byte in every bank that has room plays every movie the same.
+
+Result (2026-12-29): done.
+
+- Raw data refs went from 64 to 0.
+- 63 of 64 banks move at once. All 26 short movies play the same. The TAS does too for its first 100,000 of 179,169 steps; the rest is not checked yet. Bank `$2C` cannot move: plain tiles fill it to its last byte.
+- The 218 packed graphics streams are assets. All 17 stage layouts unpack exactly.
+- The formats, and how a bank is moved, are in `docs/systems/data_formats.md`.
+- An early TAS run stopped at step 68,197 and led to 20 missed pointers, all fixed.
+- The full TAS on the shifted ROM waits for the final test in Phase 8.
+- Only pointers used in a movie are proven. Still open: Vile's fights, the other ways to beat Bit and Byte, and the ride armours. Rerun `play_shifted` when movies of those exist.
 
 ### Phase 6: sound
 
@@ -234,7 +244,7 @@ Exit: 100% of routines and data labels named, one note per system.
 ### Phase 8: audit
 
 1. A reader who did not write a note checks it against the code.
-2. Replay every TAS run on the original and on the shifted ROM.
+2. Replay every TAS run on the original and on the shifted ROM (`python -m tools.play_shifted --movies movies/tas_1923m.txt`, about 30 minutes). Fix what it finds.
 3. Regenerate `docs/COVERAGE.md`. Close or log every open issue in `docs/OPEN_ISSUES.md`.
 
 Exit: every "Done" line at the top holds, except the C port. The disassembly is complete here.

@@ -37,6 +37,22 @@ plp_flags:
 ram_jumps:
 - $00:8148
 data_banks:
+  $00:852B: 0x06
+  $00:A7B7: 0x06
+  $01:EE60: 0x06
+  $01:EF67: 0x06
+  $03:8BA1: 0x06
+  $03:8C0A: 0x06
+  $04:DAFE: 0x06
+  $04:DB1D: 0x06
+  $04:DB2E: 0x06
+  $04:DB3F: 0x06
+  $04:DB50: 0x06
+  $04:DF41: 0x06
+  $05:88C8: 0x7F
+  $05:8926: 0x7F
+  $05:8AA9: 0x7F
+  $07:FC25: 0x06
   $00:81DA: 0x06
   $00:8675: 0x06
   $00:8687: 0x06
@@ -327,8 +343,8 @@ unused_code:
 - {addr: $00:D77C, m8: true, x8: true}
 - {addr: $03:A6B4, m8: true, x8: true}
 - {addr: $04:9D9A, m8: true, x8: true}
-- {addr: $05:88C1, m8: true, x8: true}
-- {addr: $05:88C2, m8: true, x8: true}
+- {addr: $05:88C8, m8: true, x8: true}
+- {addr: $05:8996, m8: true, x8: true}
 - {addr: $05:8926, m8: true, x8: true}
 - {addr: $08:CA86, m8: true, x8: true}
 - {addr: $03:8E50, m8: true, x8: true}
@@ -359,6 +375,85 @@ cx4_programs:
     $02:9C50, $02:9C58, $02:9C60, $02:9C68, $02:9C70, $02:9C78, $02:9C80, $02:9CA8,
     $02:9CB8, $02:9D12]
 data_pointer_halves:
+- {hi: $01:9823, lo: $01:981F, bank: 0x06}
+- {hi: $01:98CE, lo: $01:98CA, bank: 0x06}
+- {hi: $01:991C, lo: $01:9918, bank: 0x06}
+- {hi: $01:ACB4, lo: $01:ACB0, bank: 0x05}
+- {hi: $01:ACFE, lo: $01:ACFA, bank: 0x06}
+- {hi: $01:B946, lo: $01:B942, bank: 0x05}
+- {hi: $01:BB4D, lo: $01:BB49, bank: 0x06}
+- {hi: $03:B613, lo: $03:B60F, bank: 0x06}
+- {hi: $04:9B5C, lo: $04:9B58, bank: 0x05}
+- {hi: $04:E4AE, lo: $04:E4AA, bank: 0x06}
+- {hi: $04:F807, lo: $04:F803, bank: 0x06}
+- {hi: $04:FA66, lo: $04:FA62, bank: 0x06}
+- {hi: $04:FA74, lo: $04:FA70, bank: 0x06}
+- {hi: $04:FA82, lo: $04:FA7E, bank: 0x06}
+- {hi: $04:FA97, lo: $04:FA93, bank: 0x06}
+- {hi: $05:A332, lo: $05:A32E, bank: 0x06}
+- {hi: $08:9A5E, lo: $08:9A5A, bank: 0x06}
+- {hi: $08:9A82, lo: $08:9A7E, bank: 0x06}
+- {hi: $08:9B7F, lo: $08:9B7B, bank: 0x06}
+- {hi: $08:AF9D, lo: $08:AF99, bank: 0x06}
+- {hi: $08:B49A, lo: $08:B496, bank: 0x06}
+- {hi: $13:F68D, lo: $13:F689, bank: 0x06}
+- {hi: $32:F31B, lo: $32:F317, bank: 0x06}
+- {hi: $32:F379, lo: $32:F375, bank: 0x06}
+- {hi: $39:A5AE, lo: $39:A5AA, bank: 0x06}
+- {hi: $39:A5DE, lo: $39:A5DA, bank: 0x06}
+- {hi: $39:A60E, lo: $39:A60A, bank: 0x06}
+- {hi: $39:AE82, lo: $39:AE7E, bank: 0x06}
 - {hi: $00:80E7, lo: $00:80E2, bank: 0x02}
 pointer_bytes:
 - {lo: $06:A666, hi: $06:A669, bank: 0x02}
+pointer_tables:
+- {at: $0D:8000, form: longs, to: longs}
+- {at: $3F:8000, form: longs}
+- {at: $05:8000, form: words, to: palette_script}
+- {at: $05:88C2, form: words, count: 3}
+- {at: $06:8180, form: words, to: palette_list}
+- {at: $06:A172, form: level_palettes}
+- {at: $06:A085, form: level_tiles}
+- {at: $06:97AD, form: words, to: tile_loads}
+- {at: $06:BC8E, form: words, bank: 0x05, count: 8}
+- {at: $06:9BCB, form: words, bank: 0x05, count: 8}
+- at: [$05:876A, $05:878A, $05:87CA, $05:880A, $05:883A, $05:CE45, $05:D334, $05:D568, $05:D6A8, $05:DB47, $05:DC19, $05:DC75, $05:DCF0, $05:DD2D, $05:DD84, $05:DDE5, $05:DE72, $05:DFDC, $05:E0E4, $05:E485, $05:E5EE, $05:E6E0, $05:F0DD, $05:F128, $05:F1D7, $05:F23C, $05:F2E1, $05:F34E, $05:F3EB, $05:F46C, $05:F505, $05:F5B0, $05:F6EA, $05:D5ED, $05:E076, $05:E2DC, $05:E31D, $05:E5A5, $05:F228, $05:F64F]
+  form: tile_sets
+- {at: [$06:89B3, $06:8A22, $06:8A91, $06:8B00, $06:8B6F, $06:8BDE, $06:8C4D, $06:8CBC, $06:8D2B], form: longs, count: 37}
+- {at: $06:8D9A, form: words}
+- {at: $06:87FB, form: words, bank: 0x0C, count: 3}
+- {at: $06:9F70, form: words, count: 2}
+- {at: $06:A010, form: words}
+- {at: $06:A842, form: words}
+- {at: $06:C642, form: words}
+- {at: $06:D2EF, form: words, count: 9}
+- {at: $06:EA35, form: words, count: 2}
+- {at: $06:EF2E, form: words, count: 2}
+- {at: $06:F06B, form: words, count: 3}
+- {at: $06:F3C3, form: words}
+- {at: $06:9BE3, form: words, count: 8}
+- {at: $06:9CB2, form: words}
+- {at: $03:DE43, form: words, to: words}
+- {at: $39:C1BC, form: words, count: 122}
+- {at: $3C:CE4B, form: words}
+- {at: $05:E755, form: words, count: 75}
+- {at: $08:E000, form: wireframes, count: 11}
+- {at: $09:8000, form: sound_streams}
+record_pointers:
+- {start: $06:F732, stride: 5, offset: 0, count: 221, long: true}
+- {start: $06:BE8F, stride: 16, offset: 6, bank: 0x06, count: 20}
+data_pointers:
+- {at: [$01:8E75, $01:A434, $01:A4D3, $01:A53D, $01:AD3B, $01:B7F8, $01:C000, $01:C9B2, $01:D681, $01:D6F0, $01:DAC3, $01:DCB8], bank: 0x06}
+- {at: [$01:E46D, $01:E877, $01:EA49, $01:EA69, $01:EA90, $01:F131, $01:F2AC, $03:9670, $04:E083, $04:E1B2, $04:F6AB, $04:F94A], bank: 0x06}
+- {at: [$04:FA33, $04:FACC, $05:8EC9, $05:B3ED, $05:C506, $07:86D4, $07:8E62, $07:9501, $07:9EEF, $07:A115, $07:A955, $07:B062], bank: 0x06}
+- {at: [$07:BCF4, $07:BE97, $07:E1EF, $07:E837, $07:F0B1, $07:F219, $07:F766, $07:FE9F, $08:9296, $08:9AD0, $08:9D4C, $08:9DE4], bank: 0x06}
+- {at: [$08:A609, $08:A8FA, $08:A9F0, $08:ACF8, $08:AF5C, $08:B1DB, $08:B248, $08:B3EB, $08:B5E3, $08:B64B, $08:B6D6, $08:BCB4], bank: 0x06}
+- {at: [$08:C0E3, $08:C2E1, $08:CBAD, $08:CBDF, $08:CBF4, $08:CC4D, $08:CC7F, $08:CCB4, $08:CFEA, $08:D237, $08:D3F3, $13:C0A8], bank: 0x06}
+- {at: [$13:C77A, $13:F5EF, $13:F639, $13:F645, $32:F33D, $32:F3AC, $39:9D0E, $39:A301, $39:B1EC, $39:B3E1, $3C:B1E7, $3C:B696], bank: 0x06}
+- {at: [$3D:F8F9, $3D:FD30, $3F:ECD8, $3F:F009], bank: 0x06}
+- {at: [$01:C0D2, $01:C5E3, $01:DE8E, $01:DF2F, $32:F22A], bank: 0x06}
+- {at: [$01:8DF3, $01:8DF8, $01:D6E7, $01:E09B, $01:E79D, $01:E7C3, $01:F375, $03:AC9D, $04:E1AD, $05:C2A8, $07:B2FE, $07:E411], bank: 0x06}
+- {at: [$01:BECD, $03:A230], bank: 0x05}
+- {at: [$07:B30A, $07:B316], bank: 0x07}
+- {at: [$01:8E63, $01:9A98, $01:9CF8, $01:A1BE, $01:A299, $01:A439, $01:A6D8, $01:AA76, $01:B274, $01:B7FD, $04:9D7F, $05:8ECE], bank: 0x05}
+- {at: [$05:A3F4, $07:FE9A], bank: 0x05}

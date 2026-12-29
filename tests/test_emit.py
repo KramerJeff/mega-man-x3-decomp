@@ -624,6 +624,16 @@ def test_asset_written_as_incbin(tmp_path):
     assert assemble(out / "main.asm") == rom
 
 
+def test_a_read_inside_an_asset_counts_from_its_start(tmp_path):
+    rom = make_rom({0x8000: b"\xAF\x18\x80\x01\x60", 0x018010: bytes(range(1, 33))})
+    assets = [Asset("font", 0x018010, 32, "graphics")]
+    out = tmp_path / "asm"
+    extract(rom, assets, str(tmp_path / "assets"))
+    emit(rom, trace(rom, [Entry(0x8000, True, True)], Hints()), Symbols(), out, assets)
+    assert "lda.l data_018010+8" in (out / "bank_00.asm").read_text()
+    assert assemble(out / "main.asm") == rom
+
+
 def test_asset_over_code_refused(tmp_path):
     rom = _asset_rom()
     cm = trace(rom, [Entry(0x018018, True, True)], Hints())

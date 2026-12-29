@@ -1,3 +1,4 @@
+from bisect import bisect_left
 from dataclasses import dataclass
 
 from tools.ram_code import RamBlocks
@@ -57,7 +58,14 @@ def indirect_target(rom, instr, tables, blocks=RamBlocks()):
     return "raw"
 
 
-def plan_data(rom, cm, placed, tables, wanted, written):
+def _start_before(starts, at):
+    found = bisect_left(starts, at)
+    return starts[found - 1] if found else None
+
+
+def plan_data(rom, cm, placed, tables, wanted, written, assets=()):
+    asset_starts = sorted(a.start for a in assets)
+    asset_ends = {a.start: a.end for a in assets}
     table_cover = {}
     for at, (use, sz, _, _) in tables.items.items():
         for b in range(at, at + sz):
@@ -102,6 +110,10 @@ def plan_data(rom, cm, placed, tables, wanted, written):
             targets.add(target - 1)
             direct_targets.add(target - 1)
             plan[instr.addr] = (target, target - 1, mirror)
+        elif (start := _start_before(asset_starts, target)) is not None and target < asset_ends[start]:
+            targets.add(start)
+            direct_targets.add(start)
+            plan[instr.addr] = (target, start, mirror)
         else:
             targets.add(target)
             if not indirect:

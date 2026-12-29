@@ -4,7 +4,7 @@
 
 | Metric | Value |
 | --- | --- |
-| Code bytes | 240700 |
+| Code bytes | 240693 |
 | Inline data bytes | 0 |
 | Stops | 0 |
 | Conflicts | 0 |
@@ -17,9 +17,9 @@
 | Raw Cx4 words | 0 |
 | Sound driver instructions | 0 |
 | Raw sound words | 0 |
-| Raw table words | 0 |
-| Raw data refs | 64 |
-| Tables skipped | 0 |
+| Raw table words | 6 |
+| Raw data refs | 0 |
+| Tables skipped | 6 |
 | Unused hints | 0 |
 | Waiting for callers | 0 |
 | Auto jump tables | 899 |
@@ -35,7 +35,7 @@
 | $02 | 11230 |
 | $03 | 24409 |
 | $04 | 30953 |
-| $05 | 17875 |
+| $05 | 17868 |
 | $06 | 12 |
 | $07 | 31619 |
 | $08 | 18553 |

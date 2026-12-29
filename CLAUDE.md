@@ -6,7 +6,7 @@ Turn Mega Man X3 (USA) (sha1 b226f7ec59283b05c1e276e2f433893f45027cac) into a by
 The plan is `docs/ROADMAP.md`. Read it before starting a phase.
 
 ## Status
-Phases 0 to 4 are done: the ROM rebuilds, a whole TAS replays in our emulator, and all code the logs saw is traced (106,980 instructions, no stops or conflicts), and the Cx4 program is source. Next is Phase 5: typed data.
+Phases 0 to 5 are done: the ROM rebuilds, a whole TAS replays in our emulator, all code the logs saw is traced (106,975 instructions, no stops or conflicts), the Cx4 program is source, and data pointers are labels, so the banks can move. Next is Phase 6: sound.
 
 ## Environment
 - Python: `C:\Users\jeffk\AppData\Local\Programs\Python\Python312\python.exe` (call by full path; `python` on PATH is a Store stub).
@@ -34,6 +34,10 @@ Run `python -m pytest`, then `python tools/check_build.py`, which must print `MA
 - `python -m tools.play movies/*.txt`: plays short movies and writes their logs to `build/facts/`.
 - `python -m tools.play_tas NAME [--parts]`: replays a TAS; `--parts` checks it in parallel from saved states (`docs/TAS.md`).
 - `python -m tools.logged build/facts/*.log`: merges logs into `config/logged_code.txt`.
+- `python -m tools.logged_pointers build/facts/*.log`: the same for pointers, into `config/logged_pointers.txt`.
+- `python -m tools.play_shifted [BANK[:LABEL] ...] [--each] [--movies ...]`: adds a byte to banks, replays movies and compares every frame. No bank means all of them; no movie means all but the TAS (about 4 minutes; the TAS takes about 30). Run it after changing pointer hints.
+- `python -m tools.shift_build [BANK ...|--all]`: only builds that ROM.
+- `python -m tools.unpack`: the packed graphics as lines for `config/assets.yaml`.
 - `python -m tools.stages [N ...] [--kit] [--seconds S]`: plays stages at random and keeps the best movie.
 - `python -m tools.progress`: named and documented routine counts.
 

@@ -830,7 +830,7 @@ def _plan(rom, cm, symbols, assets, mark, structs=None, routines=None):
     written.code_pointer_halves_labelled = len(half_sites)
     vectors = _select_vectors(rom, placed, tables, cm.ram_blocks)
     wanted.update(vectors.values())
-    data_plan, data_targets, indirect_only = plan_data(rom, cm, placed, tables, wanted, written)
+    data_plan, data_targets, indirect_only = plan_data(rom, cm, placed, tables, wanted, written, assets)
     pointer_plan, pointer_labels = plan_data_pointers(rom, cm, placed, tables, assets, wanted)
     written.data_pointer_immediates = len(pointer_plan)
     names = {a: _label(symbols, a) for a in wanted}
