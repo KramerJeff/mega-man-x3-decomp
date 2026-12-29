@@ -1,0 +1,11 @@
+EXPORTS
+    shadow_new
+    shadow_free
+    shadow_skip
+    shadow_ram
+    shadow_covered
+    shadow_try
+    shadow_current
+    shadow_frame
+    shadow_tally
+    shadow_ram_code

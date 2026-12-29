@@ -1,4 +1,4 @@
-from tools.progress import progress, table
+from tools.progress import ported, progress, table
 from tools.symbols import Symbols
 from tools.trace import CodeMap
 from types import SimpleNamespace
@@ -29,7 +29,7 @@ def test_progress_counts(tmp_path):
 
 
 def test_table_labels_code_share_and_has_no_label_percentages():
-    result = dict.fromkeys(("rom_bytes", "code_bytes", "labels", "ram_names", "routines", "named_routines", "documented_routines"), 100)
+    result = dict.fromkeys(("rom_bytes", "code_bytes", "labels", "ram_names", "routines", "named_routines", "documented_routines", "port_routines", "routines_in_c"), 100)
     text = table(result)
     assert "| Share of ROM that is code (bytes) | 100 | 100.0% |" in text
     assert "Named labels" not in text
@@ -47,3 +47,14 @@ def test_progress_counts_routines(tmp_path):
     sym = Symbols(rom={0x8000: "routine_a"})
     result = progress(bytearray(10), cm, sym, str(tmp_path / "docs"))
     assert (result["routines"], result["named_routines"], result["documented_routines"]) == (3, 1, 1)
+
+
+def test_ported_counts_routines_that_have_c(tmp_path):
+    (tmp_path / "game.c").write_text("ROUTINE(first) { (void)g; }\nROUTINE(stranger) { (void)g; }\n")
+    routines = [SimpleNamespace(name="first"), SimpleNamespace(name="second")]
+    assert ported(routines, [tmp_path / "game.c"]) == {"port_routines": 2, "routines_in_c": 1}
+
+
+def test_table_shows_the_share_in_c():
+    result = dict.fromkeys(("rom_bytes", "code_bytes", "labels", "ram_names", "routines", "named_routines", "documented_routines", "port_routines"), 4)
+    assert "| Entry points in C | 3 | 75.0% |" in table({**result, "routines_in_c": 3})

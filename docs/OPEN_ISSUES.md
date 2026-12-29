@@ -60,6 +60,17 @@ No picture was looked at by the audits.
 - The second TAS versions 3241M and 3247M need BizHawk, which we do not run.
 - `$02:F81E` is the one logged address that is not shown as code: see `quirks.md`.
 
+## C port
+
+What the checks do not prove (`systems/c_port.md`, "Known gaps", has the rest):
+
+- 33 routines never ran, in a movie or in `check_port`. Their C was compared with the assembly by eye (2026-12-29). Among them: the stepped doors, the stage teleporter, the Cross Shot after a hit, the breakable floor for ride armours when it is caught, the debug map editor.
+- `check_port` last ran with few random states (up to 6 tries, not 60) and reached 95,287 of 115,157 instructions. A longer run may find more.
+- `latched_bomb_push_enemy` and `gravity_well_drop_debris` leave another high byte in Y. No reader was found.
+- `cx4_build_sprites` differs from the chip in 2 of 16,874 checks. The case shown is a made-up state. Not explained.
+- `cx4_draw_wireframe` (2 of 2,006) and `cx4_clear_and_draw_wireframe` (3 of 2,468) also differ. In the cases shown a made-up address points at data that is no wireframe model, likely the cause.
+- Routines that draw changed blocks (`sliding_wall_block_draw_blocks`, `hamma_hamma_explode_with_floor`, `press_disposer_defeat_begin` and others) differ when the checker borrows a state from another stage. The block list is then likely not one of theirs.
+
 ## Other
 
 - `init_new_game` clears `wram_ride_armours_and_chips` twice; the second was likely meant for another byte.

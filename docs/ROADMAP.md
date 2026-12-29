@@ -255,7 +255,7 @@ Exit: every "Done" line at the top holds, except the C port. The disassembly is 
 
 Result (2026-12-29): done. Fresh readers checked all 14 notes on the game against the code: about 1,800 statements, with some 180 corrections. The largest was the touch damage of all eight Mavericks. About 50 names changed, and 10 tasks in bank `$00` that only had local labels got names. The whole TAS (170,000 frames) and all 26 short movies play the same on the moved ROM. What is still open is in `docs/OPEN_ISSUES.md`.
 
-### Phase 9: C port
+### Phase 9: C port (done 2026-12-29)
 
 A C port cannot match bytes. It is proved by playing in step with the ROM.
 
@@ -267,6 +267,8 @@ A C port cannot match bytes. It is proved by playing in step with the ROM.
 Rules: no inline assembly, no code that exists only to pass a check, and original bugs are kept only when the disassembly shows them, listed in `docs/systems/bugs.md`.
 
 Exit: every routine is in C, and every TAS run matches the ROM on every frame.
+
+Result (2026-12-29): done. 6,500 entry points are in C, along with the Cx4 program and the sound driver. The four left out are never called from C (`docs/systems/c_port.md`, "Known gaps"). The whole game in C matches the ROM on every frame of all 26 short movies and on all 179,169 steps of the TAS, from power-on to the credits. About 690 routines came from X2, some 5,700 were drafted from the disassembly by `tools/draft_port.py`, and the rest was written by hand. The TAS found four bugs that the short movies did not. What no check proves is in `docs/OPEN_ISSUES.md`.
 
 ## Open questions
 

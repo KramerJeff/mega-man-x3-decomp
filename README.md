@@ -9,8 +9,9 @@ You need your own legally obtained ROM. This repo contains no game code or data.
 
 ## Status
 
-Phases 0 to 8 of 9 done (2026-12-29).
+All 9 phases done (2026-12-29).
 
+- The whole game runs in C. It matches the ROM on every frame of all 26 short movies and on every step of a full speedrun: [`docs/systems/c_port.md`](docs/systems/c_port.md). To play it, run `python -m tools.play_port --build`, then `build/port/play/mmx3.exe` with the path of your ROM.
 - The ROM rebuilds byte for byte. 106,975 instructions are traced, including every one seen running except one known quirk (`docs/ROADMAP.md`, Phase 3). The Cx4 chip's program is source too. The packed graphics are 218 asset files, cut from your ROM by the build. The sound driver, songs, effects and samples are source: `docs/systems/sound.md`.
 - All 6,485 routines have a name, in 359 files by system and object. Start with `docs/systems/source_map.md`. Every note was checked by a second reader; what is still open is in `docs/OPEN_ISSUES.md`.
 - Data pointers are labels. With an extra byte in every bank but one, the game plays the full speedrun and all 26 short movies the same. Formats: `docs/systems/data_formats.md`.

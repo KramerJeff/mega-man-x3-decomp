@@ -35,6 +35,7 @@ No row was checked against a recorded play, so every effect here is what the cod
 | `kaiser_sigma_missiles_fire_all` `$05:9D13` | One way in does not set the timer `$39` | Set it to 20 | `kaiser_sigma_missiles_wait` then counts from 0, which is 256 frames |
 | `spawn_boss_intro_effect` `$01:8156`, `spawn_boss_intro_pieces` `$01:8129` | Do not check whether a slot was found | Test Z after the finder | With a full list they write over a wrong address. All slots full is needed |
 | `find_enemy_slot` `$02:D8A7` | Returns with 16-bit X and Y, also when it fails. So do the other finders. Several callers take the failure branch and then misread their next instruction | `sep #$10` before going on | Only when all slots are full |
+| `mosquitus_spiked_ball_chase` `$08:B295` | Calls `check_overlap` with 8-bit index registers, so only the low byte of each hitbox pointer is read, and never sets X to the player | 16-bit registers, X on the player | The ball does not turn back when it touches the player, only at a wall or when its time is up (likely). By chance it can turn back early |
 
 ## Bugs without effect
 

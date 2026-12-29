@@ -1,0 +1,6 @@
+EXPORTS
+    chip_new
+    chip_free
+    chip_work_ram
+    chip_frame
+    chip_tally

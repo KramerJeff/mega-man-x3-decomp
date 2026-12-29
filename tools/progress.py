@@ -4,6 +4,7 @@ import re
 import sys
 
 from tools.name_queue import routine_starts
+from tools.port import PORT, find_ported, source_files
 
 
 def read_all(pattern):
@@ -33,6 +34,11 @@ def progress(rom, cm, symbols, docs_dir):
     }
 
 
+def ported(routines, files):
+    found = set(find_ported(files))
+    return {"port_routines": len(routines), "routines_in_c": sum(1 for routine in routines if routine.name in found)}
+
+
 def table(result):
     total = result["rom_bytes"]
     rows = [
@@ -43,6 +49,7 @@ def table(result):
         ("Routines", result["routines"], None),
         ("Named routines", result["named_routines"], result["routines"]),
         ("Documented routines", result["documented_routines"], result["routines"]),
+        ("Entry points in C", result["routines_in_c"], result["port_routines"]),
     ]
     lines = ["| Metric | Value | Percent |", "| --- | --- | --- |"]
     for name, value, base in rows:
@@ -52,6 +59,7 @@ def table(result):
 
 
 def main():
+    from tools.port_project import load_project
     from tools.rom import ROOT, load_rom, rom_path
     from tools.symbols import load_symbols
     from tools.trace import trace_project
@@ -60,7 +68,8 @@ def main():
     rom = load_rom(rom_path())
     cm = trace_project(rom, root)
     symbols = load_symbols(os.path.join(root, "symbols"))
-    print(table(progress(rom, cm, symbols, os.path.join(root, "docs"))))
+    in_c = ported(load_project().routines, [*source_files(PORT / "src"), PORT / "play" / "tasks.c"])
+    print(table({**progress(rom, cm, symbols, os.path.join(root, "docs")), **in_c}))
     return 0
 
 

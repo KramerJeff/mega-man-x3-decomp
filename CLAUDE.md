@@ -6,7 +6,7 @@ Turn Mega Man X3 (USA) (sha1 b226f7ec59283b05c1e276e2f433893f45027cac) into a by
 The plan is `docs/ROADMAP.md`. Read it before starting a phase.
 
 ## Status
-Phases 0 to 8 are done: the ROM rebuilds, a whole TAS replays in our emulator, all code the logs saw is traced (106,975 instructions, no stops or conflicts), the Cx4 program is source, and data pointers are labels, so the banks can move, the sound driver and data are source, every routine is named, filed and covered by a note, and every note was checked by a second reader. Next is Phase 9: the C port.
+Phases 0 to 9 are done: the ROM rebuilds, a whole TAS replays in our emulator, all code the logs saw is traced (106,975 instructions, no stops or conflicts), the Cx4 program is source, and data pointers are labels, so the banks can move, the sound driver and data are source, every routine is named, filed and covered by a note, and every note was checked by a second reader. The whole game also runs in C (`port/`) and matches the ROM on every frame of the short movies and the TAS. What is not proved is in `docs/OPEN_ISSUES.md`.
 
 ## Environment
 - Python: `C:\Users\jeffk\AppData\Local\Programs\Python\Python312\python.exe` (call by full path; `python` on PATH is a Store stub).
@@ -41,12 +41,18 @@ Run `python -m pytest`, then `python tools/check_build.py`, which must print `MA
 - `python -m tools.shift_build [BANK ...|--all]`: only builds that ROM.
 - `python -m tools.unpack`: the packed graphics as lines for `config/assets.yaml`.
 - `python -m tools.stages [N ...] [--kit] [--seconds S]`: plays stages at random and keeps the best movie.
-- `python -m tools.progress`: named and documented routine counts.
+- `python -m tools.progress`: named, documented and ported routine counts.
+- `python -m tools.draft_port NAME ... [--write]`: writes readable C for a routine from its assembly (`docs/systems/drafter.md`).
+- `python -m tools.check_port [FILES ...] [--movies NAME ...]`: runs C routines beside the original ones, in movies and random states.
+- `python -m tools.port_chip [FILES ...]`: the same for the Cx4 program. `python -m tools.port_sound`: the same for the sound driver.
+- `python -m tools.play_port [--movies NAME ...]`: the whole game in C beside the ROM, compared every frame. About 10 minutes for the short movies and 45 for the TAS.
+- `python -m tools.play_port --build`: makes `build/port/play/mmx3.exe`; run it with the ROM's path (`--verify` compares it with the ROM).
 
 ## Layout
 - `docs/systems/`: one note per system. `source_map.md` says which note covers which folder of `asm/`.
 - `config/layout.yaml`: which routines go in which file. `config/structs.yaml`: object fields.
 - `symbols/rom.txt`, `symbols/ram.txt`: one `name = $BB:AAAA ; 0xSIZE` per line. Data without a name there is named after its reader.
+- `port/`: the game in C. `src/` mirrors `asm/`, `cx4/` and `sound/` are the two other programs, the rest checks or plays it. See `docs/systems/c_port.md`; how to add a routine: `docs/systems/porting_guide.md`.
 - `asm/`, `assets/`, `build/`: generated, ignored by git.
 
 ## Rules

@@ -1,0 +1,14 @@
+EXPORTS
+    sc_new
+    sc_free
+    sc_watch
+    sc_work_ram
+    sc_frame
+    sc_load
+    sc_poke
+    sc_peek
+    sc_start
+    sc_tick
+    sc_command
+    sc_tally
+    sc_covered
