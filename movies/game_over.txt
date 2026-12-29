@@ -1,0 +1,33 @@
+wait 420
+press start 5
+wait 55
+press start 5
+wait 55
+press start 5
+wait 55
+press start 5
+wait 55
+press start 5
+wait 55
+press start 5
+wait 55
+press start 5
+wait 55
+press start 5
+wait 34
+poke 1FAE 07
+wait 1007
+hold 09FF 10
+wait 211
+release
+wait 60
+poke 1FD3 01
+poke 1FB4 00
+poke 09FF 00
+wait 700
+press start 5
+wait 200
+press down 5
+wait 30
+press start 5
+wait 900

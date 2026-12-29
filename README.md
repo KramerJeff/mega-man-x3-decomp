@@ -9,7 +9,11 @@ You need your own legally obtained ROM. This repo contains no game code or data.
 
 ## Status
 
-Phases 0 and 1 of 9 done (2026-12-28). The tools work and the ROM rebuilds byte for byte, but only the code reached straight from reset is traced: 198 instructions. The rest is still `db` bytes.
+Phases 0 to 2 of 9 done (2026-12-28).
+
+- The ROM rebuilds byte for byte. Only the code reached straight from reset is traced so far (198 instructions); the rest is still `db` bytes.
+- The game runs in our own test emulator, which logs every instruction and pointer it uses.
+- A whole tool-assisted speedrun replays from power-on to the last credits screen: `python -m tools.play_tas tas_1923m`. Authors: `movies/CREDITS.md`.
 
 ## Setup
 
@@ -17,4 +21,5 @@ Phases 0 and 1 of 9 done (2026-12-28). The tools work and the ROM rebuilds byte 
 2. Put `Mega Man X3 (USA).sfc` (sha1 `b226f7ec59283b05c1e276e2f433893f45027cac`) in the repo root, or set env `MMX3_ROM` to its path.
 3. Download asar 1.91 from https://github.com/RPGHacker/asar/releases and put `asar.exe` in `tools/bin/`.
 4. Run `pip install -r requirements.txt`.
-5. Run `python -m pytest`, then `python tools/check_build.py`. The last line must be `MATCH b226f7ec59283b05c1e276e2f433893f45027cac`.
+5. Install LLVM (for `clang`) and Visual Studio's C++ tools. Put the source of LakeSnes (https://github.com/elzo-d/LakeSnes, commit `9db90b86e46a377609305e298dd92d71cd1d4c8a`) in `build/lakesnes_src/`. The tests build our test emulator from it.
+6. Run `python -m pytest`, then `python tools/check_build.py`. The last line must be `MATCH b226f7ec59283b05c1e276e2f433893f45027cac`.

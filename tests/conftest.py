@@ -6,6 +6,8 @@ from types import SimpleNamespace
 
 import pytest
 
+from tools.host import LIBRARY, build, inputs, needs_build
+
 SHARED_TIMEOUT = 900
 
 
@@ -91,3 +93,8 @@ def pytest_collection_modifyitems(config, items):
     for item in items:
         if {"rom", "real_check"} & set(item.fixturenames):
             item.add_marker(pytest.mark.real_rom)
+
+
+def pytest_configure(config):
+    if not hasattr(config, "workerinput") and needs_build(LIBRARY, inputs()):
+        build()

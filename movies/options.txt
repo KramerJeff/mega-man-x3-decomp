@@ -1,0 +1,52 @@
+wait 420
+press start 5
+wait 55
+press start 5
+wait 55
+press start 5
+wait 55
+press start 5
+wait 55
+press start 5
+wait 55
+wait 90
+press down 5
+wait 30
+press down 5
+wait 30
+press start 5
+wait 150
+press right 5
+wait 30
+press down 5
+wait 30
+press a 5
+wait 30
+press down 5
+wait 30
+press x 5
+wait 30
+press down 5
+wait 30
+press l 5
+wait 30
+press down 5
+wait 30
+press r 5
+wait 30
+press down 5
+wait 30
+press select 5
+wait 30
+press down 5
+wait 30
+press right 5
+wait 60
+press left 5
+wait 60
+press down 5
+wait 30
+press start 5
+wait 200
+press start 5
+wait 600

@@ -1,0 +1,172 @@
+wait 420
+press start 5
+wait 55
+press start 5
+wait 55
+press start 5
+wait 55
+press start 5
+wait 55
+press start 5
+wait 55
+press start 5
+wait 55
+press start 5
+wait 55
+press start 5
+wait 34
+poke 1FAE 09
+wait 117
+poke 1FD2 20
+poke 1FD1 FF
+poke 1FD3 01
+poke 1FD7 0F
+poke 1FB7 82
+hold 1FBC 5C
+hold 1FBE 5C
+hold 1FC0 5C
+hold 1FC2 5C
+hold 1FC4 5C
+hold 1FC6 5C
+hold 1FC8 5C
+hold 1FCA 5C
+hold 09FF 20
+wait 198
+press b+y+left 2
+press b+left 2
+press b+y+left 2
+press b+left 2
+press b+y+left 2
+press left 2
+press y+left 2
+press left 2
+press y+left 2
+press left 2
+press y+left 2
+press left 2
+press y+left 2
+press left 2
+press y+left 2
+press left 2
+press y+left 2
+press left 2
+press y+left 2
+press left 2
+press y+left 2
+press left 2
+press y+left 2
+press left 2
+press y+left 1
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 1
+press b+y+right 2
+press b+right 2
+press b+y+right 2
+press b+right 2
+press b+y+right 2
+press b+right 2
+press b+y+right 2
+press b+right 2
+press b+y+right 1
+press y+right 1
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press b+y+right 2
+press b+right 2
+press b+y+right 2
+press b+right 2
+press b+y+right 2
+press b+right 2
+press b+y+right 1
+press y+right 1
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press up+left+a 4
+press b+up+left+a 28
+press b+right 9
+press right 5
+press b+right 9
+press right 5
+press b+right 9
+press right 5
+press up+right+a 4
+press b+up+right+a 35
+press r 3
+wait 3
+press y+up+right 2
+press up+right 2
+press y+up+right 2
+press up+right 1
+press y+up+right 52
+press up+right 1
+press b+right 9
+press right 5
+press b+right 9
+press right 5
+press b+right 9
+press right 5
+press b+right 9
+press right 5
+press b+y 2
+press b 2
+press b+y 2
+press b 2
+press b+y 2
+press b 2
+press b+y 2
+press b 2
+press b+y 2
+press b 2
+press b+y 2
+press b 2
+press y 2
+wait 2
+press y 2
+wait 2
+press y 2
+wait 2
+press y 2
+wait 2
+press y 2
+wait 2
+press y 2
+wait 2
+press y 2
+wait 2
+press y 2
+wait 2

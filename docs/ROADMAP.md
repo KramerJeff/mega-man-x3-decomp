@@ -85,7 +85,7 @@ Every phase ends with the gate passing and gets its own branch.
 | --- | --- | --- |
 | 0 | Roadmap and rules | done |
 | 1 | Tools; ROM rebuilds | done |
-| 2 | Emulator logs, TAS runs and movies | 3 to 4 h |
+| 2 | Emulator logs, TAS runs and movies | done |
 | 3 | All code traced | 2 to 3 h |
 | 4 | Cx4 source | 30 min |
 | 5 | Typed data, banks can move | 1.5 to 2 h |
@@ -114,7 +114,30 @@ Known X2-only values: the ROM size `0x180000` in `tools/rom.py`, `tools/port.py`
 
 Exit: `check_build` prints `MATCH` from a trace of the reset vector alone.
 
-### Phase 2: ground truth from play
+### Phase 2: ground truth from play (done 2026-12-28)
+
+Result: the 1923M TAS replays from power-on to the last credits screen. All 179,169 steps match Snes9x on random seed, stage, mode and player position. With 11 short movies and a random explorer in all 15 stages, 74,697 instructions are logged in `config/logged_code.txt`. How to import and replay a run: `docs/TAS.md`.
+
+Still open, to close in Phase 3 once the trace shows which code never ran:
+
+- the Vile fights, and every way to beat Bit and Byte except the one the TAS uses;
+- the ride armours;
+- the two BizHawk runs, 3241M and 3247M;
+- exploring deeper: 60 seconds a stage on a busy computer found only 21 to 75 places.
+
+Learned: X3 sets the stage to `$0F` while it shows the boss card, so a movie must poke `$1FAE` once, not hold it.
+
+| Address | Meaning |
+| --- | --- |
+| `$1FAE` | stage (`$0F` boss card, `$10` weapon get and logos) |
+| `$1FAF` | fortress progress; `05` at a stage clear starts the ending |
+| `$1FB2` | bit `$40` Zero is lost; bit `$80` probably his saber |
+| `$1FB4`, `$1FB7` | lives; bosses beaten, with `$80` set |
+| `$1FBC` | weapon energy, 8 words |
+| `$1FD1`, `$1FD2`, `$1FD3` | armour; most health; opening done |
+| `$1FD7` | ride armours (low half), chips (high half) |
+| `$1FD8` | beaten: Bit `$03`, Byte `$0C`, Vile `$30` |
+| `$1FDA` | bosses beaten again in the fortress |
 
 1. Port `host/` (LakeSnes with our Cx4 core), `play`, `movie`, `logged`, `facts`, `explore`, `stages`.
 2. Pass the game's own Cx4 self-test, if X3 has one, and reach the title screen.

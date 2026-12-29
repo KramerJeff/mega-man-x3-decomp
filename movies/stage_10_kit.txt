@@ -1,0 +1,126 @@
+wait 420
+press start 5
+wait 55
+press start 5
+wait 55
+press start 5
+wait 55
+press start 5
+wait 55
+press start 5
+wait 55
+press start 5
+wait 55
+press start 5
+wait 55
+press start 5
+wait 34
+poke 1FAE 0A
+wait 130
+poke 1FD2 20
+poke 1FD1 FF
+poke 1FD3 01
+poke 1FD7 0F
+poke 1FB7 82
+hold 1FBC 5C
+hold 1FBE 5C
+hold 1FC0 5C
+hold 1FC2 5C
+hold 1FC4 5C
+hold 1FC6 5C
+hold 1FC8 5C
+hold 1FCA 5C
+hold 09FF 20
+wait 219
+press y+up+right 106
+press up+right 1
+press b+y+right 2
+press b+right 2
+press b+y+right 2
+press b+right 2
+press b+y+right 2
+press b+right 2
+press b+y+right 2
+press b+right 2
+press b+y+right 2
+press b+right 2
+press b+y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press b+y+right 2
+press b+right 2
+press b+y+right 1
+press y+right 1
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 1
+press b+y+up+right 2
+press b+up+right 2
+press b+y+up+right 2
+press b+up+right 1
+press up+right 1
+press y+up+right 2
+press up+right 2
+press y+up+right 2
+press up+right 2
+press y+up+right 2
+press up+right 2
+press y+up+right 1
+press y+up+left 2
+press up+left 2
+press y+up+left 1
+press a 4
+press b+a 10
+press up+a 4
+press b+up+a 30
+press b+y+right 2
+press b+right 2
+press b+y+right 2
+press b+right 2
+press b+y+right 2
+press b+right 2
+press b+y+right 2
+press b+right 2
+press b+y+right 2
+press b+right 2
+press b+y+right 1
+press y+right 1
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 2
+press right 2
+press y+right 1
+press left+a 4
+press b+left+a 10

@@ -6,7 +6,7 @@ Turn Mega Man X3 (USA) (sha1 b226f7ec59283b05c1e276e2f433893f45027cac) into a by
 The plan is `docs/ROADMAP.md`. Read it before starting a phase.
 
 ## Status
-Phases 0 and 1 are done: the tools work and the ROM rebuilds from a trace of the reset vector alone (198 instructions). Next is Phase 2.
+Phases 0 to 2 are done: the ROM rebuilds, a whole TAS replays in our emulator, and 74,697 instructions are logged. The trace itself still covers only the reset vector (198 instructions). Next is Phase 3: trace the logged code.
 
 ## Environment
 - Python: `C:\Users\jeffk\AppData\Local\Programs\Python\Python312\python.exe` (call by full path; `python` on PATH is a Store stub).
@@ -29,6 +29,10 @@ Run `python -m pytest`, then `python tools/check_build.py`, which must print `MA
 - `python -m tools.rename_symbols old=new [--dry-run]`: the only way to rename a symbol.
 - `python -m tools.symbols export`: Mesen and bsnes label files in `build/`.
 - `python -m tools.report`: regenerates `docs/COVERAGE.md`.
+- `python -m tools.play movies/*.txt`: plays short movies and writes their logs to `build/facts/`.
+- `python -m tools.play_tas NAME [--parts]`: replays a TAS; `--parts` checks it in parallel from saved states (`docs/TAS.md`).
+- `python -m tools.logged build/facts/*.log`: merges logs into `config/logged_code.txt`.
+- `python -m tools.stages [N ...] [--kit] [--seconds S]`: plays stages at random and keeps the best movie.
 - `python -m tools.progress`: named and documented routine counts.
 
 ## Rules
