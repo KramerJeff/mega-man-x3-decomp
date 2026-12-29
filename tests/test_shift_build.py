@@ -1,7 +1,7 @@
 import pytest
 
 from tests.helpers import assemble
-from tools.shift_build import ShiftError, default_inserts, load_chains, load_points, shift_build, shift_lines
+from tools.shift_build import ShiftError, default_inserts, load_chains, load_points, shift_build, shift_chain, shift_lines
 
 PAD = "db " + ",".join(["$FF"] * 16)
 
@@ -146,3 +146,20 @@ def test_chains_share_the_points_file(tmp_path):
     path.write_text("09 data_098100 0C\n1A - 2B\n27 data_2780EA\n")
     assert load_points(path) == {0x09: "data_098100", 0x1A: None, 0x27: "data_2780EA"}
     assert load_chains(path) == {0x09: 0x0C, 0x1A: 0x2B}
+
+
+@pytest.mark.parametrize("line,kept,carried", [
+    ("db $01,$02", ["db $01"], "db $02"),
+    ("db spc_be(a+1)&$FF", [], "db spc_be(a+1)&$FF"),
+    ("dw $1234,spc_be(a+1)", ["dw $1234", "db (spc_be(a+1))&$FF"], "db (spc_be(a+1))>>8"),
+])
+def test_sound_data_gives_up_its_last_byte(line, kept, carried):
+    first = ["org $018000", "base $0DD0", "nop", line, "base off"]
+    moved = shift_chain([first, ["org $028000", "base $0DD5", "db $03", "base off", PAD]], None, None)
+    assert moved[0] == ["org $018000", "db $00", "base $0DD0", "nop", *kept, "base off"]
+    assert moved[1][:4] == ["org $028000", carried, "base $0DD5", "db $03"]
+
+
+def test_a_label_on_the_last_byte_cannot_be_split_from_it():
+    with pytest.raises(ShiftError, match="label"):
+        shift_chain([["org $018000", "db $01", "end:"], ["org $028000", PAD]], None, None)

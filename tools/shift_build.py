@@ -84,14 +84,24 @@ def shift_lines(lines, label=None):
 
 
 def _give_last(lines, assets):
-    if lines[-1].startswith("db "):
-        return _drop_last(lines, len(lines) - 1), int(BYTE.findall(lines[-1])[-1], 16)
-    found = ASSET.match(lines[-1])
+    at = len(lines) - 1
+    while lines[at] == "base off":
+        at -= 1
+    kind, _, values = lines[at].partition(" ")
+    before, after = lines[:at], lines[at + 1:]
+    if kind in ("db", "dw"):
+        *left, last = values.split(",")
+        kept = [f"{kind} {','.join(left)}"] if left else []
+        if kind == "dw":
+            return before + kept + [f"db ({last})&$FF"] + after, f"({last})>>8"
+        return before + kept + after, last
+    found = ASSET.match(lines[at])
     if not found:
-        raise ShiftError(f"bank ${lines[0][5:7]} ends with {lines[-1]}, which cannot give up a byte")
+        what = "label" if lines[at].endswith(":") else "line"
+        raise ShiftError(f"bank ${lines[0][5:7]} ends with the {what} {lines[at]}, which cannot give up a byte")
     data = (Path(assets) / found.group(1)).read_bytes()
     kept = [f'incbin "../assets/{found.group(1)}":0-{len(data) - 1:X}'] if len(data) > 1 else []
-    return lines[:-1] + kept, data[-1]
+    return before + kept + after, f"${data[-1]:02X}"
 
 
 def shift_chain(banks, label, assets):
@@ -100,7 +110,7 @@ def shift_chain(banks, label, assets):
     for following in banks[1:]:
         kept, last = _give_last(longer, assets)
         moved.append(kept)
-        longer = following[:1] + [f"db ${last:02X}"] + following[1:]
+        longer = following[:1] + [f"db {last}"] + following[1:]
     free = _free_line(longer, 2)
     if free is None:
         free = _filler_line(longer)

@@ -224,12 +224,14 @@ Result (2026-12-29): done.
 - The full TAS on the shifted ROM waits for the final test in Phase 8.
 - Only pointers used in a movie are proven. Still open: Vile's fights, the other ways to beat Bit and Byte, and the ride armours. Rerun `play_shifted` when movies of those exist.
 
-### Phase 6: sound
+### Phase 6: sound (done 2026-12-29)
 
 1. Declare the uploads with X2's `sound` hint. The tools came over in Phase 1.
 2. Read the upload table at `$09:8000`. Type every song, effect set and sample.
 
 Exit: the driver is source and every track pointer is a label.
+
+Result (2026-12-29): done. The driver and the shared samples are X2's, byte for byte, so X2's `sound` hint fits. All 84 uploads are source, with 0 raw sound words. Six jumps in the original go to a wrong address; two are labels plus an offset, and four can only be numbers. See `docs/systems/sound.md`. All 26 short movies still play the same with the banks moved. The movies compare pictures, not sound.
 
 ### Phase 7: names, files and notes
 

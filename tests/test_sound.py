@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 import pytest
 
 from tests.helpers import make_rom
@@ -61,6 +63,46 @@ def test_music_pointers_and_loops_are_labels():
         "base off",
         "dw $0000,$0000",
     ]
+
+
+def test_a_jump_into_the_middle_of_an_opcode_counts_from_the_label_before_it():
+    tracks = b"\x09\x04\x08\x1C\x30\x17" + b"\x16\x0D\xE1"
+    pointers = b"\x0D\xE0" * 7 + b"\x0D\xE6"
+    lines, raw = lines_of(block(0x0DD0, pointers + tracks) + END)
+    text = lines[0x008100][1]
+    assert raw == 0
+    assert "dw spc_be(spc_01_track_0DE0+1)" in text
+
+
+def test_a_jump_into_an_effects_own_pointers_counts_from_its_start():
+    sequence = b"\x10" + b"\x18\x85" * 7 + b"\x18\x86"
+    lines, raw = lines_of(block(0x1870, b"\x01\x6C\x18\x74" + sequence + b"\x17" + b"\x16\x18\x82") + END)
+    text = lines[0x008100][1]
+    assert raw == 0
+    assert "dw spc_be(spc_01_sequence_1874+14)" in text
+
+
+def test_extra_effects_may_come_without_their_own_pointer_list():
+    sequence = b"\x10" + b"\x34\x17" * 8 + b"\x17"
+    layout = replace(LAYOUT, effects=(0x3400,))
+    lines, raw = lines_of(block(0x1952, b"\x34\x06") + block(0x3400, b"\x01\x6C" + b"\x00" * 4 + sequence) + END, layout=layout)
+    text = lines[0x008100][1]
+    assert raw == 0
+    assert "dw $0000,$0000" in text
+    assert "dw spc_be(spc_01_sequence_3406)" in text
+
+
+def test_a_stray_jump_stays_a_number():
+    payload = block(0x0DD0, b"\x0D\xE0" * 8 + b"\x16\xC3\xF0") + END
+    lines, raw = lines_of(payload, layout=replace(LAYOUT, strays=(0xC3F0,)))
+    assert "dw spc_be($C3F0)" in lines[0x008100][1]
+    assert raw == 0
+
+
+def test_a_stray_no_track_uses_is_refused():
+    payload = block(0x0DD0, b"\x0D\xE0" * 8 + b"\x17") + END
+    with pytest.raises(ValueError, match="C3F0"):
+        lines_of(payload, layout=replace(LAYOUT, strays=(0xC3F0,)))
 
 
 def test_effects_hold_a_header_pointers_and_sequences():
@@ -159,8 +201,8 @@ def test_the_hint_describes_the_sound_data(tmp_path):
     from tools.sound import Driver
 
     path = tmp_path / "hints.yaml"
-    path.write_text(HINT)
-    assert load_hints(str(path)).sound == [SoundMap(0x018000, Driver(0x0400, (0x0400,), ((0x0403, 1),), (0x0405,)), music=(0x0DD0,))]
+    path.write_text(HINT.replace("[0x0DD0]\n", "[0x0DD0]\n  strays: [0xC3F0]\n"))
+    assert load_hints(str(path)).sound == [SoundMap(0x018000, Driver(0x0400, (0x0400,), ((0x0403, 1),), (0x0405,)), music=(0x0DD0,), strays=(0xC3F0,))]
 
 
 def test_the_sound_data_assembles_back_across_a_bank(tmp_path):

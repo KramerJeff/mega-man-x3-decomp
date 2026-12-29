@@ -32,6 +32,7 @@ class SoundMap:
     instruments: tuple = ()
     samples: tuple = ()
     plain: tuple = ()
+    strays: tuple = ()
 
     def kind_of(self, aram):
         if self.driver and aram == self.driver.at:
@@ -71,6 +72,8 @@ class _Plan:
     names: dict = field(default_factory=dict)
     rows: list = field(default_factory=list)
     raw: int = 0
+    inner: dict = field(default_factory=dict)
+    strays: set = field(default_factory=set)
 
     def name(self, what, at):
         return self.names.setdefault(at, f"{self.prefix}_{what}_{at:04X}")
@@ -116,8 +119,9 @@ def _inside(block, at):
     return block.aram <= at < block.aram + len(block.data)
 
 
-def _pointer_run(block, at, count=None):
+def _pointer_run(block, at, count=None, known=()):
     end = block.aram + len(block.data) if count is None else at + 2 * count
+    end = min([end] + [t for t in known if _inside(block, t)])
     found = {}
     while at < end:
         target = _word(block.data, at - block.aram, "big")
@@ -128,24 +132,26 @@ def _pointer_run(block, at, count=None):
     return found
 
 
-def _pointers(plan, kind, block):
+def _pointers(kind, block, known):
     if kind == "music":
         return block.aram, _pointer_run(block, block.aram, MUSIC_POINTERS)
     if kind == "effects":
-        return block.aram + 2, _pointer_run(block, block.aram + 2)
+        return block.aram + 2, _pointer_run(block, block.aram + 2, known=known)
     return block.aram, _pointer_run(block, block.aram)
 
 
 def _swapped(plan, target):
     if not target:
         return (2, "$0000")
+    if target in plan.inner:
+        return (2, f"spc_be({plan.inner[target]})")
     if target not in plan.names:
         plan.raw += 1
         return (2, f"spc_be(${target:04X})")
     return (2, f"spc_be({plan.names[target]})")
 
 
-def _name_tracks(plan, block, starts, sequences):
+def _name_tracks(plan, block, starts, sequences, strays):
     refs = {}
     for head in sequences:
         plan.name("sequence", head)
@@ -154,12 +160,16 @@ def _name_tracks(plan, block, starts, sequences):
             starts.add(target)
     for at in sorted(starts):
         plan.name("track", at)
-    sizes, jumps = walk_tracks(block.data, block.aram, sorted(starts))
-    for head in sequences:
-        if any(at in sizes for at in range(head, head + SEQUENCE_BYTES)):
-            raise ValueError(f"sound sequence at ${head:04X} overlaps a track")
+    lists = {at for head in sequences for at in range(head, head + SEQUENCE_BYTES)}
+    sizes, jumps = walk_tracks(block.data, block.aram, sorted(starts), lists, strays)
     for target in sorted(jumps.values()):
-        plan.name("loop", target)
+        if target in sizes:
+            plan.name("loop", target)
+    plan.strays |= set(jumps.values()) & set(strays)
+    plan.inner.update({at: f"${at:04X}" for at in plan.strays})
+    for target in sorted(set(jumps.values()) - set(sizes) - set(strays)):
+        before = max(at for at in plan.names if block.aram <= at < target)
+        plan.inner[target] = f"{plan.names[before]}+{target - before}"
     return {**refs, **jumps}, sizes
 
 
@@ -264,16 +274,17 @@ def _plan_upload(sound, upload):
         elif kind in ("music", "effects", "effect_pointers"):
             if kind == "effects":
                 plan.name("header", block.aram)
-            at, runs[block.aram] = _pointers(plan, kind, block)
+            known = {t for found in runs.values() for t in found.values() if t}
+            at, runs[block.aram] = _pointers(kind, block, known)
             plan.name("pointers", at)
     targets = {t for found in runs.values() for t in found.values() if t}
     starts = {int.from_bytes(b.data[i:i + 2], "little") for k, b in kinds if k == "directories" for i in range(0, len(b.data), 4)}
     for kind, block in kinds:
         here = {t for t in targets if _inside(block, t)}
         if kind == "music":
-            tracks[block.aram] = (*_name_tracks(plan, block, here, ()), ())
+            tracks[block.aram] = (*_name_tracks(plan, block, here, (), layout.strays), ())
         elif kind == "effects":
-            tracks[block.aram] = (*_name_tracks(plan, block, set(), sorted(here)), here)
+            tracks[block.aram] = (*_name_tracks(plan, block, set(), sorted(here), layout.strays), here)
         elif kind == "samples":
             found = sorted(s for s in starts if _inside(block, s))
             ends.update(_sample_ends(block, found))
@@ -395,14 +406,18 @@ def _write_upload(sound, upload):
     entry = plan.names.get(upload.entry, f"${upload.entry:04X}")
     out.row([(2, "$0000"), (2, entry)])
     out.finish()
-    return out.done, plan.raw
+    return out.done, plan
 
 
 def sound_lines(rom, sound):
     lines = {}
     raw = 0
+    unused = set(sound.layout.strays)
     for upload in sound.uploads:
-        found, missing = _write_upload(sound, upload)
+        found, plan = _write_upload(sound, upload)
         lines.update(found)
-        raw += missing
+        raw += plan.raw
+        unused -= plan.strays
+    if unused:
+        raise ValueError(f"sound: no track uses the stray address ${min(unused):04X}")
     return lines, raw

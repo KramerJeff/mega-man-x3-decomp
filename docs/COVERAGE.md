@@ -15,7 +15,7 @@
 | Raw indirect jumps | 0 |
 | Cx4 instructions | 3051 |
 | Raw Cx4 words | 0 |
-| Sound driver instructions | 0 |
+| Sound driver instructions | 1275 |
 | Raw sound words | 0 |
 | Raw table words | 6 |
 | Raw data refs | 0 |

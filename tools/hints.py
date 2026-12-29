@@ -245,7 +245,7 @@ ITEM_KEYS = {
     "object_tables": ("table", "struct"),
 }
 OPTIONAL_KEYS = {
-    "sound": ("driver", *KINDS),
+    "sound": ("driver", *KINDS, "strays"),
     "offset_tables": ("form",),
     "pointer_tables": ("to", "bank", "count"),
     "code_tables": ("stride", "long"),
@@ -444,7 +444,7 @@ def _sound(where, item):
             raise ValueError(f"{where}: driver needs at and entries, and may have code_tables and data")
         tables = tuple((_addr(where, "code_tables", t["at"]), _positive(where, t, "count")) for t in raw.get("code_tables", []))
         driver = Driver(_addr(where, "at", raw["at"]), listed("entries", raw["entries"]), tables, listed("data", raw.get("data", [])))
-    kinds = {kind: listed(kind, item[kind]) for kind in KINDS if kind in item}
+    kinds = {kind: listed(kind, item[kind]) for kind in (*KINDS, "strays") if kind in item}
     _check_unique("sound", [a for found in kinds.values() for a in found])
     return SoundMap(canonical(_addr(where, "table", item["table"])), driver, **kinds)
 
