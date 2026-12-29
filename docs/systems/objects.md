@@ -37,7 +37,7 @@ A finder returns with Z set and X at the slot. `find_enemy_shot_slot` also sets 
 
 `stage_play` calls it, then `spawn_on_scroll`, `check_pause` and `draw_all_sprites`.
 
-Each list has its own code table in bank 0, indexed by `OBJ_TYPE`. The object's slot is the direct page. The runner saves the last position for shots, enemy shots, items and enemies, so `OBJ_X - OBJ_LAST_X` is this frame's movement. The ride armour saves its own; the other lists do not.
+Each list has its own code table in bank 0, indexed by `OBJ_TYPE`. The object's slot is the direct page. The runner saves the last position for shots, enemy shots, items and enemies, so `OBJ_X - OBJ_LAST_X` is this frame's movement. The ride armour saves its own. `update_objects` saves the player's, unless `wram_freeze_camera` is set. The other lists do not.
 
 A `wram_freeze_*` byte that is not zero stops its list: the slots are drawn but not run, except small objects, which are not drawn either. A slot whose `OBJ_ACTIVE` has bit 7 set still runs.
 
@@ -136,7 +136,7 @@ New in X3: when `wram_copy_sprites` is set, the finished sprite table is copied 
 
 `damage_player` takes the enemy's `OBJ_DAMAGE`; 0 or a negative value does nothing. X's upgrades change it, Zero has none:
 
-- Arm chip: 64 for each point is added to `wram_hyper_energy`, up to `$1C00`.
+- Buster chip: 64 for each point is added to `wram_hyper_energy`, up to `$1C00`.
 - Body armour: `armour_reduce_damage` halves it, then takes off one or two more while the field that a hit raises is up. At least one is always left. The field bits are in `wram_player_flags`.
 
 A hit on the ride armour takes the full damage from `wram_vehicle_health`.
@@ -166,13 +166,13 @@ In state 6 the object calls `run_gravity_well_catch`. The bits of `$33`:
 
 | Kind | Routine | What happens |
 | --- | --- | --- |
-| 1 | `gravity_well_pull` | Slowly, then faster to the well. Flickers and dies |
+| 1 | `gravity_well_pull` | Slowly, then faster to the well, losing pieces. Flickers and dies |
 | 2 | `gravity_well_shake` | Shakes on the spot, loses pieces, dies |
 | 3 | `gravity_well_tremble` | Shakes until the well ends, then goes on |
 | 4 | `gravity_well_lift` | Shakes, then falls upwards off the screen |
 | 5 | `gravity_well_ignore` | Nothing. State 8 when the well ends |
 
-`check_gravity_well_active` looks only at the first shot slot. If the well ends early, kinds 1 to 4 also go to state 8. Anything more than 64 pixels off the screen is removed.
+`check_gravity_well_active` looks only at the first shot slot. If the well ends early, kinds 1 to 4 also go to state 8, but not in their last step: an object that is already pulled in, flickering or rising goes on to its end. Anything more than 64 pixels off the screen is removed.
 
 **Hit pause.** In state `$0A` the object calls `run_enemy_stun`, which draws it, or `run_enemy_stun_undrawn`, which leaves drawing to the object. Both give back the enemy's own palette. What they do next depends on the weapon the player holds now, not on the shot that hit:
 

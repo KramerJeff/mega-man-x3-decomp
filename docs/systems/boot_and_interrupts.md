@@ -33,7 +33,7 @@ The IRQ target is changed by writing `$1FF8-$1FF9`:
 5. The list at `$06:8000` sets the hardware registers. Each entry is a byte, a 16-bit address, then the values. The byte is the number of registers times two. If its low bit is set, each register gets two values in a row. A zero byte ends the list.
 6. `$0000-$1FE1` and `$1FFE-$1FFF` are cleared. Each task slot gets its stack from the seven words at `$06:8067`.
 7. `wram_random_seed` is set to `$0D37`.
-8. The boot task (`task_boot`, `$00:81F5`) is started in slot 0, NMI is turned on, and the scheduler runs.
+8. The boot task (`task_boot`, `$00:81DA`) is started in slot 0, NMI is turned on, and the scheduler runs.
 
 ## Boot task
 
@@ -43,7 +43,7 @@ The IRQ target is changed by writing `$1FF8-$1FF9`:
 4. Sends the sound program with `sound_upload`.
 5. Checks the saved settings (below).
 6. Plays song `$11` and shows the logo. `check_logo_skip` lets a button end it.
-7. `clear_objects` runs, then a loop runs the mode in `wram_game_mode` once a frame: 0 `run_attract_mode`, 2 `run_title_menu`, 4 `run_title_screen`.
+7. Jumps to `clear_objects_loop_2`, the loop that stands after `clear_objects` (which itself does not run). It clears `wram_game_mode`, then runs the mode once a frame: 0 `run_attract_mode`, 2 `run_title_menu`, 4 `run_title_screen`.
 
 The settings at `$7E:FFC0-$7E:FFDA` survive a reset: `wram_pad_config`, `wram_next_demo`, `wram_sound_mode` and `wram_saved_password`. They are kept only when all of these hold. If not, 27 default bytes are copied from `$06:E0E3`.
 
@@ -115,7 +115,7 @@ A lag frame is one where the tasks have not finished: `$09CE` or `wram_nmi_skip`
 
 | `$09D1` | Mode |
 | --- | --- |
-| 0, 2 | `nmi_mode_normal`, `nmi_mode_same_as_normal`: video updates, HDMA on from `wram_hdma_enable`, and, when that is not 0, a copy of `$50` bytes from `$0952` to `$0902`. All of it is skipped on a lag frame |
+| 0, 2 | `nmi_mode_normal`, `nmi_mode_same_as_normal`: video updates, HDMA on from `wram_hdma_enable`, and, when that is not 0, a copy of `$50` bytes from `$0952` to `$0902`. All of it is skipped on a lag frame, but brightness and the main and sub screen registers are still written |
 | 4 | `nmi_mode_split`: video updates even on a lag frame, only BG3 shown, all scrolls zero, `$80` in `wram_irq_split`, and an IRQ set for line `$47` |
 
 `$09D5` would force mode 4. No write to it was found. Nothing sets `$09D1` to 4 either: the game only clears it, or puts back a value saved before the pause menu.
@@ -182,4 +182,4 @@ Pad 1 is left alone while `wram_pad1_off` is not zero. The light capsule uses th
 - commands `$F0` to `$FD` also clear `APUIO2` and put the parameter in `APUIO3`;
 - commands `$FE` and `$FF` clear `APUIO2` and put 2 in `APUIO3`; `APUIO1` keeps the parameter.
 
-`sound_queue_at_object_long` works out the parameter from how far the object is from the player: half of `OBJ_X - wram_player_x`, held between -127 and 127. `sound_queue_centred_long` uses 0. `sound_play_song` and the sample loaders do not use the queue: `sound_upload` waits for the sound chip itself.
+`sound_queue_at_object_long` works out the parameter from how far the object is from the player: half of `OBJ_X - wram_player_x`, held between -127 and 127. `sound_queue_centred_long` uses 0. `sound_play_song` and the sample loaders send most things without the queue: `sound_upload` waits for the sound chip itself. But `sound_play_song` queues `$FB` when the song is already loaded and needs no samples, and `sound_load_samples_fade_in` queues `$F5`.

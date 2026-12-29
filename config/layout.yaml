@@ -125,8 +125,8 @@ files:
   - {path: objects/slots.asm, start: find_slot_by_kind, end: spawn_debris}
   - {path: objects/shared_helpers.asm, start: spawn_debris, end: run_gravity_well_catch}
   - {path: objects/caught_and_stunned.asm, start: run_gravity_well_catch, end: spawn_blast_at_offset}
-  - {path: objects/boss_helpers.asm, start: spawn_blast_at_offset, end: update_hold_player_after_load}
-  - {path: enemies/hold_player_after_load.asm, start: update_hold_player_after_load, end: turn_toward_direction}
+  - {path: objects/boss_helpers.asm, start: spawn_blast_at_offset, end: update_hold_player_while_loading}
+  - {path: enemies/hold_player_while_loading.asm, start: update_hold_player_while_loading, end: turn_toward_direction}
   - {path: objects/turn_and_init.asm, start: turn_toward_direction, end: update_rolling_boulder}
   - {path: enemies/rolling_boulder.asm, start: update_rolling_boulder, end: update_hornet_wings}
   - {path: effects/hornet_wings.asm, start: update_hornet_wings, end: update_maoh}
@@ -144,8 +144,8 @@ files:
   - {path: effects/launched_ring.asm, start: update_launched_ring, end: update_tossed_debris}
   - {path: effects/tossed_debris.asm, start: update_tossed_debris, end: update_drifting_puff}
   - {path: effects/drifting_puff.asm, start: update_drifting_puff, end: update_stage_select_marker}
-  - {path: effects/stage_select_marker.asm, start: update_stage_select_marker, end: update_wall_spike_ball_part}
-  - {path: effects/wall_spike_ball_part.asm, start: update_wall_spike_ball_part, end: update_message_window}
+  - {path: effects/stage_select_marker.asm, start: update_stage_select_marker, end: update_caterkiller_part}
+  - {path: effects/caterkiller_part.asm, start: update_caterkiller_part, end: update_message_window}
   - {path: effects/message_window.asm, start: update_message_window, end: update_shot_debris}
   - {path: effects/shot_debris.asm, start: update_shot_debris, end: update_debris}
   - {path: effects/debris.asm, start: update_debris, end: update_acid_splash}
@@ -221,8 +221,8 @@ files:
   - {path: bosses/press_disposer_chain_link.asm, start: update_press_disposer_chain_link, end: update_doppler_shot}
   - {path: enemy_shots/doppler_shot.asm, start: update_doppler_shot, end: update_byte_shot}
   - {path: enemy_shots/byte_shot.asm, start: update_byte_shot, end: update_goliath_shot}
-  - {path: enemy_shots/goliath_shot.asm, start: update_goliath_shot, end: update_wall_slider}
-  - {path: enemies/wall_slider.asm, start: update_wall_slider, end: update_genjibo}
+  - {path: enemy_shots/goliath_shot.asm, start: update_goliath_shot, end: update_escanail}
+  - {path: enemies/escanail.asm, start: update_escanail, end: update_genjibo}
   - {path: enemies/genjibo.asm, start: update_genjibo, end: update_pole_spark}
   - {path: enemies/pole_spark.asm, start: update_pole_spark, end: update_sliding_wall_block}
   - {path: enemies/sliding_wall_block.asm, start: update_sliding_wall_block, end: update_swivel_gun}

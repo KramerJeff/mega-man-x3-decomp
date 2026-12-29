@@ -1330,8 +1330,8 @@
 | objects/slots.asm | $02 | find_slot_by_kind ($02:D832) | spawn_debris ($02:D940) | 270 |
 | objects/shared_helpers.asm | $02 | spawn_debris ($02:D940) | run_gravity_well_catch ($02:DB3F) | 511 |
 | objects/caught_and_stunned.asm | $02 | run_gravity_well_catch ($02:DB3F) | spawn_blast_at_offset ($02:DED5) | 918 |
-| objects/boss_helpers.asm | $02 | spawn_blast_at_offset ($02:DED5) | update_hold_player_after_load ($02:E10E) | 569 |
-| enemies/hold_player_after_load.asm | $02 | update_hold_player_after_load ($02:E10E) | turn_toward_direction ($02:E11F) | 17 |
+| objects/boss_helpers.asm | $02 | spawn_blast_at_offset ($02:DED5) | update_hold_player_while_loading ($02:E10E) | 569 |
+| enemies/hold_player_while_loading.asm | $02 | update_hold_player_while_loading ($02:E10E) | turn_toward_direction ($02:E11F) | 17 |
 | objects/turn_and_init.asm | $02 | turn_toward_direction ($02:E11F) | update_rolling_boulder ($02:E28B) | 364 |
 | enemies/rolling_boulder.asm | $02 | update_rolling_boulder ($02:E28B) | update_hornet_wings ($02:E76F) | 1252 |
 | effects/hornet_wings.asm | $02 | update_hornet_wings ($02:E76F) | update_maoh ($02:E7DE) | 111 |
@@ -1349,8 +1349,8 @@
 | effects/launched_ring.asm | $02 | update_launched_ring ($02:F7C7) | update_tossed_debris ($02:F825) | 94 |
 | effects/tossed_debris.asm | $02 | update_tossed_debris ($02:F825) | update_drifting_puff ($02:F873) | 78 |
 | effects/drifting_puff.asm | $02 | update_drifting_puff ($02:F873) | update_stage_select_marker ($02:F8B9) | 70 |
-| effects/stage_select_marker.asm | $02 | update_stage_select_marker ($02:F8B9) | update_wall_spike_ball_part ($02:F938) | 127 |
-| effects/wall_spike_ball_part.asm | $02 | update_wall_spike_ball_part ($02:F938) | update_message_window ($02:F9E3) | 171 |
+| effects/stage_select_marker.asm | $02 | update_stage_select_marker ($02:F8B9) | update_caterkiller_part ($02:F938) | 127 |
+| effects/caterkiller_part.asm | $02 | update_caterkiller_part ($02:F938) | update_message_window ($02:F9E3) | 171 |
 | effects/message_window.asm | $02 | update_message_window ($02:F9E3) | update_shot_debris ($02:FD23) | 832 |
 | effects/shot_debris.asm | $02 | update_shot_debris ($02:FD23) | update_debris ($02:FD2B) | 8 |
 | effects/debris.asm | $02 | update_debris ($02:FD2B) | update_acid_splash ($02:FDF3) | 200 |
@@ -1426,8 +1426,8 @@
 | bosses/press_disposer_chain_link.asm | $05 | update_press_disposer_chain_link ($05:B159) | update_doppler_shot ($05:B1DB) | 130 |
 | enemy_shots/doppler_shot.asm | $05 | update_doppler_shot ($05:B1DB) | update_byte_shot ($05:B333) | 344 |
 | enemy_shots/byte_shot.asm | $05 | update_byte_shot ($05:B333) | update_goliath_shot ($05:B523) | 496 |
-| enemy_shots/goliath_shot.asm | $05 | update_goliath_shot ($05:B523) | update_wall_slider ($05:B7AC) | 649 |
-| enemies/wall_slider.asm | $05 | update_wall_slider ($05:B7AC) | update_genjibo ($05:B9CA) | 542 |
+| enemy_shots/goliath_shot.asm | $05 | update_goliath_shot ($05:B523) | update_escanail ($05:B7AC) | 649 |
+| enemies/escanail.asm | $05 | update_escanail ($05:B7AC) | update_genjibo ($05:B9CA) | 542 |
 | enemies/genjibo.asm | $05 | update_genjibo ($05:B9CA) | update_pole_spark ($05:BB08) | 318 |
 | enemies/pole_spark.asm | $05 | update_pole_spark ($05:BB08) | update_sliding_wall_block ($05:BBE6) | 222 |
 | enemies/sliding_wall_block.asm | $05 | update_sliding_wall_block ($05:BBE6) | update_swivel_gun ($05:BDBF) | 473 |

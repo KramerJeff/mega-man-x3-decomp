@@ -34,7 +34,7 @@ Shots, weapons and energy are in `weapons.md`. Touching, object damage and the i
 4. Adds the buttons that scenes press.
 5. Switches weapon. `hold_fire_for_parasitic_bomb` and `hold_fire_for_tornado_fang` then look at the fire button.
 6. Runs `player_start` once, and `player_run` after that.
-7. Adds slope and ice speed. X skips this while `PLAYER_SCENE_HOLD` is set, or in states `$6E`, `$70` and `$72`.
+7. Adds slope and ice speed. The player skips this while `PLAYER_SCENE_HOLD` is set, or in states `$6E`, `$70` and `$72`.
 8. Makes bubbles and loads the tiles of the frame.
 
 `player_run`:
@@ -82,7 +82,7 @@ Walking is `$0178` (`$0198` or `$01C8` on slopes), a dash `$0375`, a jump `$0553
 
 - **Dash.** The dash button, or two taps the same way within 12 frames, from states `$00`, `$02`, `$04` and `$0A`.
 - **Air dash.** X with the leg upgrade, from `$06` or `$08`. Two taps up, or up and the dash button, give the dash straight up.
-- **Second air dash.** One more, or one after a dash jump, needs the leg chip and `PLAYER_AIR_DASH_READY`. Standing, landing and touching a wall set that byte.
+- **Second air dash.** One more, or one after a dash jump, needs the leg chip and `PLAYER_AIR_DASH_READY`. Standing, landing, a wall kick, a wall slide and a jump from the water surface set that byte.
 - **Ice and water.** `PLAYER_ICE_SPEED` carries the player on after letting go, and drops by `$10` a frame. Gravity is `$20` below the water level. In water tiles it is `$21`, and the fall is at most `$02C0`.
 
 ## Upgrades
@@ -114,11 +114,19 @@ All four chips give the gold palette. No other effect of the full set was found 
 | `$02` | `charge_start` | | Nothing extra |
 | `$04` | `charge_first_level` | 20 | Shot level 2 |
 | `$06` | `charge_second_level` | 80 | Shot level 8. X with the sabre but no buster upgrade gets the sabre too |
-| `$08` | `charge_third_level` | 140 | Two strong shots |
-| `$0A` | `charge_full` | 200 | Two strong shots and the sabre |
+| `$08` | `charge_third_level` | 140 | Two strong shots. Another weapon fires its charged shot |
+| `$0A` | `charge_full` | 200 | The same, and the sabre for Zero, or for X with the buster and bit 7 of `wram_progress_flags` |
 | `$0C` | `charge_wait_for_sabre` | | Waits until the sabre is used |
 
-`PLAYER_FIRST_SHOT_READY`, `PLAYER_SECOND_SHOT_READY` and `PLAYER_SABRE_READY` are used in that order, one for each press. On a wall the strong shots leave as normal shots.
+`PLAYER_FIRST_SHOT_READY`, `PLAYER_SECOND_SHOT_READY` and `PLAYER_SABRE_READY` are used in that order. The first strong shot leaves when fire is let go. The second, and then the sabre, take one press each.
+
+| Charge | X's shots | Zero's shots |
+| --- | --- | --- |
+| Level 8, frame 80 | `$03` | `$03` |
+| Frame 140 | `$1D`, then `$01` | `$01`, then `$03` |
+| Frame 200 | `$1D`, then `$03` | `$03`, then `$03` |
+
+The types come from `choose_shot_type`, `fire_first_shot_type` and `fire_second_shot_type`, and are listed in `weapons.md`. On a wall the strong shots leave without a state of their own: `$1D` first for X, then `$01` or `$03`.
 
 `PLAYER_SHOT_CONTROL`: `$01` hyper shot fired, `$02` hyper energy full, `$04` aura shown, `$08` this shot is free, `$10` knocked down, `$20` no normal shot this frame, `$40` a scene ended while scene flag `$10` was set, `$80` hyper charge on.
 
@@ -148,7 +156,9 @@ A collision byte is a kind, with bit 6 set for a moving tile and bit 7 for a sli
 | `$0D`, `$0E` | Water | `$37`, `$38` | Conveyor to the left, to the right |
 | `$11` | Quicksand | `$3C` | Broken by the helmet |
 | `$12`, `$13` | Ladder and its top | `$3E` | Spikes, 2 damage |
-| `$30`, `$31` | Splashes only; likely shallow and falling water | `$3F` | Deadly, 127 damage |
+| `$30`, `$31` | Empty, but they splash; see below | `$3F` | Deadly, 127 damage |
+
+`$30` is tested 8 pixels below the player's centre (`splash_at_feet`), and also stops the dust of a dash. `$31` is tested 8 pixels above it (`splash_on_head`). It splashes on entering and on leaving, and stops the dust of a wall slide.
 
 ## Original bugs
 
@@ -157,4 +167,4 @@ A collision byte is a kind, with bit 6 set for a moving tile and bit 7 for a sli
 
 ## Leftovers
 
-Nothing calls `force_scene_walk`, `force_new_power`, `force_flame_dash`, `force_flame_air_dash`, `player_set_flame_dash`, `spawn_bike_parts` or `player_freeze`.
+Nothing calls `force_scene_walk`, `force_new_power`, `force_flame_dash`, `force_flame_air_dash`, `player_set_flame_dash`, `player_start_fall`, `keep_sabre`, `spawn_bike_parts` or `player_freeze`.

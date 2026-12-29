@@ -55,7 +55,7 @@ Format: a flag byte covers 8 items, top bit first. A clear bit is one plain byte
 
 The section tables are looked up by stage, then by section number. All offsets count from the base.
 
-`upload_sprite_tiles` cuts a sprite file into the pieces listed at `$06:D7C9` and waits when too much is queued. It also fills `wram_sprite_set_tile` and the loader fills `wram_sprite_set_attr`; `init_object` reads both to give an object its first tile and palette.
+`upload_sprite_tiles` cuts a sprite file into the pieces listed at `$08:D7C9` and waits when too much is queued. It also fills `wram_sprite_set_tile` and the loader fills `wram_sprite_set_attr`; `init_object` reads both to give an object its first tile and palette.
 
 Bit 2 of `wram_scene_vars+10` is set while section tiles load. `$40` and `$50` are not 0 while the two tasks run.
 
@@ -63,7 +63,7 @@ Bit 2 of `wram_scene_vars+10` is set while section tiles load. `$40` and `$50` a
 
 ## Section lines
 
-Small objects `$15` to `$1A`, `$1C` and `$1D` are lines that load a section when the player crosses them (`update_section_line`). The low four bits of `OBJ_PARAM` are the section on the left or top side, the high four the other side.
+Small objects `$15` to `$1A`, `$1C` and `$1D` are lines that load a section when the player crosses them (`update_section_line`). The low four bits of `OBJ_PARAM` are the section on the right or lower side, the high four the one on the left or upper side.
 
 | Type | Loads | Compares |
 | --- | --- | --- |
@@ -80,7 +80,7 @@ New in X3. With the helmet, X looks at a map of the stage's items on arrival.
 
 1. `player_finish_arrival` checks `wram_armour` bit 0 and that bit 1 of `wram_stage_flags` is clear. That bit is set after the map was shown, so a death does not show it again.
 2. `load_item_map` takes the stage's graphics set from `$06:8934` (sets `$4D` to `$54` for stages 1 to 8), loads it as task 1, and loads palette set `$AB`. It refuses when the first section number is not 0 or the stage has no map.
-3. `player_radar` loads sets `$4C` and `$67`, opens the panel, darkens the screen, shows the map on layer 3, and waits for the fire button. `radar_spawn_blips` marks the items not yet taken.
+3. `player_radar` loads sets `$4C` and `$67`, opens two panels (effect `$10`, params 8 and 7) for 48 frames, darkens the screen and hides the health bar. After 60 frames it adds panel 9 and layer 3, brightens the lines, and `radar_spawn_blips` marks the items not yet taken. The colours flicker until the fire button is pressed. Then the lines darken, layer 3 goes off and the screen gets light again.
 4. `radar_restore_graphics` puts back the stage's own set from `$06:8943`.
 
 The helmet capsule calls `light_capsule_show_item_map`. It sets bit 4 of `$1F5F`, which skips the check of the section number and stage.
@@ -127,7 +127,7 @@ Three stages can use another map. The layout, screens and 32 pixel blocks change
 - `change_blocks_at` (`$02:C411`): A is a patch number for the stage, `$002C`/`$002E` the origin in pixels. `change_blocks` (`$02:C400`) uses origin 0.
 - Patch lists start at `$05:E739`, one per stage. A patch writes 16 pixel blocks to `wram_block_map`, and the ones near the screen are also sent to VRAM through the long queue.
 - Bit 0 of a patch's first byte picks the layer: set is front, clear is back. Each run then holds a byte, x, y and an offset to the block numbers. In the byte, bit 0 set means down and clear means across, bits 1 to 6 are the length, bit 7 is sent on to the VRAM mode. Length 0 ends the patch.
-- `spawn_map_part_writer` makes a small object that applies the patch on its next run. Bit 7 of the number in `$0000` means origin 0; the patch number is in `$0001`.
+- `spawn_map_part_writer`, which nothing calls, makes a small object that applies the patch on its next run. Bit 7 of the number in `$0000` means origin 0; the patch number is in `$0001`.
 - `update_rival_gate` opens a wall in stage 10 with two patches once Bit and Byte are both beaten.
 
 ## Palettes and helpers
@@ -135,7 +135,7 @@ Three stages can use another map. The layout, screens and 32 pixel blocks change
 - `load_palette_set` (Y = set number times 2) and `load_palette_set_at` (X = colours to add to each target) read a list at `$06:8180`: colour count, source address in bank `$0C`, first colour; a count of 0 ends it.
 - `write_ram_list` copies bytes to fixed RAM addresses from a list at `$06:A842`: run count, run length, address, bytes. Only `start_camera` calls it. Every checkpoint record gives list 0, which is empty, so in X3 it does nothing.
 - `place_shot_at_muzzle` puts a shot at the player's gun, by the player's frame. X and Zero have their own tables in bank `$39`.
-- `spawn_debris` makes effect `$2B` at the object. Y is the kind. `spawn_own_debris` uses the pieces listed for the enemy type at `$06:A69F`, four for each.
+- `spawn_debris` makes effect `$2B` at the object. Y is the kind. Nothing calls it. `spawn_own_debris` uses the pieces listed for the enemy type at `$06:A69F`, four for each.
 
 ## Going back from the pause menu
 
@@ -150,8 +150,10 @@ Three stages can use another map. The layout, screens and 32 pixel blocks change
 
 ## Palette zone (effect `$33`)
 
-`update_palette_zone` loads a palette while the player is in a box: left, right, top, bottom, 8 bytes at `$06:DBE1`, by param. In stage 2, params below `$11` work until Volt Catfish is beaten, and `$11` to `$1F` after that, like the map.
+`update_palette_zone` loads a palette while the player is in a box: left, right, top, bottom, 8 bytes at `$06:DBE1`, by param. In stage 2, params below `$11` work only until Volt Catfish is beaten, and `$11` to `$1F` and from `$58` up only after that, like the map. `$20` to `$57` always work.
 
 ## Water (small objects 7 and 8)
 
-`update_water_box` replaces X2's water surface effect. The param picks a box at `$06:DFF3`: right, left, bottom, top. While the camera is near the box, an HDMA table shows layer 3 over the part of the screen that lies in it, blended with the picture. It loads tile sections 1 and 2 itself, and holds `wram_message_state` at `$80`. `wram_water_level` is read by the player and the splashes, but nothing was found that writes it.
+`update_water_box` replaces X2's water surface effect. The param picks a box at `$06:DFF3`: right, left, bottom, top. While the camera is near the box, an HDMA table shows layer 3 over the part of the screen that lies in it, blended with the picture. It loads tile sections 1 and 2 itself, and holds `wram_message_state` at `$80`. A negative param is only a tint zone, x `$0400` to `$07F0` (`water_tint_*`). Param 0 drains when the camera passes x `$1200` (`water_box_drain`). In stage 4, past x `$1000`, the water is off while the player is above y `$02C0` (`water_box_check_stage_4_top`).
+
+`wram_water_level` is read by the player and the splashes, but nothing was found that writes it.

@@ -86,12 +86,12 @@ Every phase ends with the gate passing and gets its own branch.
 | 0 | Roadmap and rules | done |
 | 1 | Tools; ROM rebuilds | done |
 | 2 | Emulator logs, TAS runs and movies | done |
-| 3 | All code traced | 2 to 3 h |
-| 4 | Cx4 source | 30 min |
-| 5 | Typed data, banks can move | 1.5 to 2 h |
-| 6 | Sound source | 30 min |
+| 3 | All code traced | done |
+| 4 | Cx4 source | done |
+| 5 | Typed data, banks can move | done |
+| 6 | Sound source | done |
 | 7 | Names, files, notes | done |
-| 8 | Audit | 1 h |
+| 8 | Audit | done |
 | 9 | C port | 10 to 14 h |
 
 ### Phase 0: roadmap (2026-12-28)
@@ -245,13 +245,15 @@ Result (2026-12-29): done. All 6,485 routines, 393 places in RAM and every data 
 
 Exit: 100% of routines and data labels named, one note per system.
 
-### Phase 8: audit
+### Phase 8: audit (done 2026-12-29)
 
 1. A reader who did not write a note checks it against the code.
 2. Replay every TAS run on the original and on the shifted ROM (`python -m tools.play_shifted --movies movies/tas_1923m.txt`, about 30 minutes). Fix what it finds.
 3. Regenerate `docs/COVERAGE.md`. Close or log every open issue in `docs/OPEN_ISSUES.md`.
 
 Exit: every "Done" line at the top holds, except the C port. The disassembly is complete here.
+
+Result (2026-12-29): done. Fresh readers checked all 14 notes on the game against the code: about 1,800 statements, with some 180 corrections. The largest was the touch damage of all eight Mavericks. About 50 names changed, and 10 tasks in bank `$00` that only had local labels got names. The whole TAS (170,000 frames) and all 26 short movies play the same on the moved ROM. What is still open is in `docs/OPEN_ISSUES.md`.
 
 ### Phase 9: C port
 

@@ -57,7 +57,7 @@ Many enemies look up the killing shot in `drop_group_overrides` first. Frost Shi
 | 03 | `update_blady` | Blady | 3 | 9, 2, 6; starts at `$10` | 2* | |
 | 06 | `update_spycopter` | Spycopter (likely) | 0, 3, 4, 5 | 5, 2, 3 | | 03 ring, 04 jets |
 | 08 | `update_notor_banger` | Notor Banger | 0 to 4, 8, 9, `$0E` | 9, 2, 3 | 2* | 02 ball |
-| 09 | `update_wall_slider` | Escanail (likely) | `$0B`, `$0E` | `$3F`, 1, 2 | | |
+| 09 | `update_escanail` | Escanail (likely) | `$0B`, `$0E` | `$3F`, 1, 2 | | |
 | 0A | `update_cargo_flyer` | Name not known | 1, made by 0F | `$12`, 2, 2 | 2, cargo 0 | 0C cargo |
 | 0B | `update_caterkiller` | Caterkiller (likely) | 0, 4, 5, 8, `$0A` to `$0C` | 5, 2, 5 | `$0A` | 05 spikes |
 | 0C | `update_drill_waying` | Drill Waying | 7 | `$12`, 4, 2 | 4* | 07: 0 drill, 2 bomb |
@@ -93,8 +93,8 @@ Sub states: 0 hover within `$30` of its start, 2 swoop, 4 fall, 6 chase. It swoo
 ### Notor Banger (08)
 Sub states: 0 wait, 2 aim, 4 fire three balls, 6 lower the cannon, 8 jump at the player. `$36` picks the high or low aim: whether the player is within `$40` in x. Param bit 0 adds the jump after each volley.
 
-### Wall slider (09)
-Sub states: 0 wait 120 frames, 2 slide down fast, 4 wait, 6 climb. Param `$40` puts it on the other wall. `wall_slider_check_shell` looks at its health after a hit. At 56 or more it loses its shell: it then hurts nobody, cannot be hurt, and the player can ride on it. A hit that takes it below 56 leaves the shell on, and it can be killed.
+### Escanail (09)
+Sub states: 0 wait 120 frames, 2 slide down fast, 4 wait, 6 climb. Param `$40` puts it on the other wall. `escanail_check_shell` looks at its health after a hit. At 56 or more it loses its shell: it then hurts nobody, cannot be hurt, and the player can ride on it. A hit that takes it below 56 leaves the shell on, and it can be killed.
 
 ### Cargo ambush (0F) and cargo flyer (0A)
 Never seen in play. The ambush stands at `$1390,$0580` in stage 1 and removes itself when Gravity Beetle is beaten.

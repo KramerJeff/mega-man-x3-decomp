@@ -17,7 +17,7 @@ The missiles and torpedoes share `RIDE_MISSILE_COUNT`, at most 6. The shots are 
 
 ## Fields
 
-Offsets from `$0CC8`. The common object fields hold up to `$32`, except `$0B` to `$0D` and `$10`.
+Offsets from `$0CC8`. The common object fields hold up to `$32`, except those in the table.
 
 | Offset | Field | Use |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ The Frog can stroke again within 16 frames of starting to sink, up to 5 times.
 
 ## Riding
 
-- An empty armour takes the player on touch. It refuses Zero, a player without health, and anyone during a swap, a scene or the end of a stage.
+- An empty armour takes the player on touch. It refuses Zero, a player without health or with `wram_player_contact_immune` set, and anyone during a swap, a scene or the end of a stage.
 - The player goes to state `$2C`, and the health bar shows the armour's health.
 - Up and jump together get out.
 - A hit takes the full damage from `RIDE_HEALTH`. The push is at most 7.
@@ -103,7 +103,7 @@ The Frog can stroke again within 16 frames of starting to sink, up to 5 times.
 4. The old armour goes, graphics set `$68` + kind is loaded, and after 120 frames the new one starts in sub-state `$2A`.
 5. The pad works again after X has moved away.
 
-The Chimera must be found first. `holding_pod_start` (enemy `$4C`) puts it in sub-state `$2C`. When the pod breaks, `ride_armour_first_chimera_free` sets its bit. The other three are items, `update_ride_armour_item`.
+The Chimera must be found first. `holding_pod_start` (enemy `$4C`) puts it in sub-state `$2C`, but only with param 0 and while X does not own it. When the pod breaks, `ride_armour_first_chimera_free` sets its bit. The other three are items, `update_ride_armour_item`.
 
 # Story actors
 
@@ -113,7 +113,7 @@ Code: `$03:A822-$03:BB97`, `update_zero_scene`. The actor is Zero, or X while th
 
 | Scene | Started by | What happens | Message |
 | --- | --- | --- | --- |
-| `$00` | `intro_shoot_from_ship` | Opening stage. Zero rides the ship X hangs from, leaps off, shoots, lands, beams out | `$30` |
+| `$00` | `intro_shoot_from_ship` | Opening stage. Zero rides the ship X hangs from, leaps off, slashes, lands, beams out | `$30` |
 | `$02` | `mac_scene_shoot_player` | Mac catches X. The player becomes Zero, with 28 health | `$31` |
 | `$04` | `captive_x_make_x_actor` | X is freed. Actor and player change places, X's health is filled, Zero beams out | `$3B` |
 | `$06` | `maoh_defeat_end` | End of the opening stage. Zero beams in, talks, and ends the stage | `$3C` |
@@ -121,7 +121,7 @@ Code: `$03:A822-$03:BB97`, `update_zero_scene`. The actor is Zero, or X while th
 | `$0A` | `dr_cain_briefing_start` | The base, with all eight weapons. Not shown if Zero is lost | `$3D` |
 | `$0C` | `rex_start_fight` | REX-2000. Zero goes to hold the ceiling for 1800 frames, or until the boss is gone. Skipped if Zero is lost | `$48`, `$49` |
 | `$0E` | `mosquitus_defeat_crash_into_zero` | Mosquitus crashes into Zero, who is lost. X beams in and gets the sabre | `$4D` |
-| `$10` | `sigma_stage_trigger_zero` | Last stage. Zero runs ahead and opens the wall | `$4F` |
+| `$10` | `sigma_stage_trigger_zero` | Last stage. Zero runs ahead and cuts the wall open with the sabre | `$4F` |
 | `$12` | `sigma_virus_end_call_rescuer` | The end of Sigma. Zero strikes, or Doppler if Zero is lost. A white box fills the screen | `$00`, `$01` |
 | `$14` | `ending_lab_load` | Zero stands beside X in the ending | |
 | `$16` | `ending_cast_load` | Zero runs beside X in the cast | |
@@ -140,4 +140,5 @@ Fields of an actor: `$0C` partner object, `$1E` owner, `$3C` timer, `$43` animat
 # Leftovers
 
 - `ride_armour_dash_punch_unused` is a copy of the dash punch with another animation. Nothing calls it.
+- Nothing calls `ride_armour_check_forward_held`, `spawn_ride_armour_step_spark`, `x_freed_nothing` or `zero_splits_up_unused_reset`.
 - `spawn_ride_armour_hawk_jet` does nothing for the other kinds, yet the Kangaroo's drill calls it.

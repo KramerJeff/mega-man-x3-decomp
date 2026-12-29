@@ -4,11 +4,11 @@ Shots are the nine slots of `$40` at `$10D8`, code `$01:88D2-$01:CB9F`. Their he
 
 ## Weapon numbers
 
-`PLAYER_WEAPON` is always even. `wram_weapon_energy` starts with weapon 2, two bytes for each. In the high byte, bit 6 means owned, bit 7 asks for the bar to be drawn again, and the low bits are the energy, at most `$1C`.
+`PLAYER_WEAPON` is always even. `wram_weapon_energy` is the high byte of weapon 2. Each weapon has two bytes, and the byte before each high byte is the fraction. In the high byte, bit 6 means owned, bit 7 asks for the bar to be drawn again, and the low bits are the energy, at most `$1C`.
 
 | Number | Weapon | Shot | Charged | Most at once |
 | --- | --- | --- | --- | --- |
-| `$00` | Buster | see below | | 3 |
+| `$00` | Buster | see below | | 3; 5 for the second strong shot on a wall |
 | `$02` | Acid Burst | `$07` | `$10` | 2 |
 | `$04` | Parasitic Bomb | `$08` | `$11`, four of them | 1 |
 | `$06` | Triad Thunder | `$09` | `$12` | 1 |
@@ -17,11 +17,11 @@ Shots are the nine slots of `$40` at `$10D8`, code `$01:88D2-$01:CB9F`. Their he
 | `$0C` | Gravity Well | `$0C` | `$15` | 1 |
 | `$0E` | Frost Shield | `$0D` | `$16` | 2 |
 | `$10` | Tornado Fang | `$0E` | `$17` | 3 |
-| `$12` | Hyper Charge | as the buster | | 3; 5 for a strong shot on a wall |
+| `$12` | Hyper Charge | as the buster | | the same |
 
 - `choose_shot` picks the type from `$06:B38B`: 11 bytes for normal shots, then the same for charged ones.
-- Charged `$04` and `$10` do not go through it. `hold_fire_for_parasitic_bomb` and `hold_fire_for_tornado_fang` make them as soon as the charge is full, while fire is still held.
-- `wram_player_big_shot_count` stops other shots while a strong one lives.
+- Charged `$04` and `$10` do not go through it. `hold_fire_for_parasitic_bomb` and `hold_fire_for_tornado_fang` make them at the third charge level, frame 140, while fire is still held.
+- While a strong shot lives, `wram_player_big_shot_count` stops charging, special weapons and Hyper Charge shots. Plain buster shots still leave.
 
 ## Energy
 
@@ -31,9 +31,9 @@ Shots are the nine slots of `$40` at `$10D8`, code `$01:88D2-$01:CB9F`. Their he
 - A charged shot costs extra: Acid Burst 1, Ray Splasher 1.5, Triad Thunder, Spinning Blade, Frost Shield and Tornado Fang 2, Parasitic Bomb and Gravity Well nothing.
 - X's helmet halves the extra cost. Helmet and body armour together also halve the base cost.
 
-`refill_weapons` fills every owned weapon. Only `stage_intro_load` calls it, so a death does not refill them. Hyper Charge is not refilled.
+`refill_weapons` fills every owned weapon. Only `stage_intro_load` calls it, so a death does not refill them. Hyper Charge is topped up only when it is already full.
 
-**Hyper Charge.** `update_hyper_charge` waits until `wram_hyper_energy` is full. Hits on X fill it, by the buster chip. Then every press gives both strong shots, and the sabre if X has it, until the energy is gone or X takes another weapon.
+**Hyper Charge.** `update_hyper_charge` waits until `wram_hyper_energy` is full. Hits on X fill it, by the buster chip. Until then fire does nothing with it selected (`hyper_charge_start`). Then pressing or holding fire gives both strong shots, and the sabre if X has it, again and again until the energy is gone or X takes another weapon.
 
 ## Shot types
 
@@ -70,13 +70,13 @@ Shots are the nine slots of `$40` at `$10D8`, code `$01:88D2-$01:CB9F`. Their he
 
 `OBJ_INVULNERABLE` not zero means the shot hits nothing. `$33` and `$35` hold the point of the hit, `$38` often the enemy.
 
-`claim_shot_buffer` gives a bit of `wram_shot_buffers_used` and a block of 128 bytes from `$7F:B800`. Rays and cross shots keep their last 32 positions there for the trail. The bomb, its sights and the torpedo use the same RAM as a list of targets.
+`claim_shot_buffer` gives a bit of `wram_shot_buffers_used` and a block of 128 bytes from `$7F:B800`. Rays and cross shots keep their last 32 positions there for the trail. Cross shots and the small spiral shots do not claim a block: each uses a fixed one, by its param. The bomb, its sights and the torpedo use the same RAM as a list of targets.
 
 ## Buster and sabre
 
-**Spiral and cross.** `$1D` starts at `$0080` for 16 frames, then speeds up to `$0500`. If X's second shot, type `$03`, catches it, `spiral_shot_check_meets_big_shot` stops `$1D` there and throws `$03` off the screen. One `$1F` and four `$20` leave from that point. If `$1D` hits something first, two of its small shots spread up and down.
+**Spiral and cross.** The cross needs a second shot of type `$03`, so a charge of 200 frames or Hyper Charge. `$1D` starts at `$0080` for 16 frames, then speeds up to `$0500`. If X's second shot, type `$03`, catches it, `spiral_shot_check_meets_big_shot` stops `$1D` there and throws `$03` off the screen. One `$1F` and four `$20` leave from that point. If `$1D` hits something first, two of its small shots spread up and down.
 
-**Sabre.** The slash follows the player and lives only in states `$5C` and `$5E`. With the buster upgrade it also throws the wave. When the wave hits an enemy that lives, it waits 14 frames and cuts four times. Each cut sets bit 6 of the enemy's health, and `run_enemy_stun` takes the damage kept in the enemy's `$33`.
+**Sabre.** The slash follows the player and lives only in states `$5C` and `$5E`. With the buster upgrade it also throws the wave. `sabre_slash_run` tests only `wram_armour`, so this goes for Zero and the actor too. When the wave hits an enemy that lives, it waits 14 frames and cuts four times. Each cut sets bit 6 of the enemy's health, and `run_enemy_stun` takes the damage kept in the enemy's `$33`.
 
 ## The eight weapons
 
@@ -98,11 +98,11 @@ The enemy dies at the end. Charged: four sights stay round X while fire is held.
 
 **Ray Splasher.** One ray every 8 frames for 60 frames, in 8 directions near straight ahead. Charged: a ball rises above X and fires for 180 frames in 16 directions.
 
-**Gravity Well.** Flies out 64 pixels, opens for 180 frames, then comes back. Charged: everything it can move is lifted off the screen for 300 frames, or longer until the last caught object is out of sight. It then clears bit 3 of `wram_player_flags`, which lets X go.
+**Gravity Well.** Flies out 64 pixels, opens for 180 frames, then comes back. Charged: everything it can move is lifted off the screen for 300 frames. It lasts longer while a caught object is off the screen but not yet removed (`check_lifted_objects_in_list`). It then clears bit 3 of `wram_player_flags`, which lets X go.
 
 **Frost Shield.** Ice grows round a missile. Up and down steer it. When it shatters the core drops and grows spikes for 240 frames. In water it is larger and slower. Charged: a shield on the arm for 360 frames that removes enemy shots, then drops and slides. In flood water it becomes a raft for 240 frames.
 
-**Tornado Fang.** The drill waits 60 frames, then flies at `$0300`, or `$0400` in water. A second press while it waits sends two more. It hits an enemy up to seven times, 16 frames apart. Charged: the drill stays on the arm while fire is held and costs energy every 64 frames. It digs into a wall and holds X there.
+**Tornado Fang.** The drill waits 60 frames, then flies at `$0300`, or `$0400` in water. A second press while it waits, or in its first 60 frames of flight, sends two more. It hits an enemy up to seven times, 16 frames apart. Charged: the drill stays on the arm while fire is held and costs energy every 64 frames. It digs into a wall and holds X there.
 
 **Ride armours.** The drill goes out 56 pixels and stays 28 frames. Missiles fly at `$0600`. Torpedoes turn towards an enemy every 4 frames, only in water.
 
@@ -112,14 +112,16 @@ The enemy dies at the end. Charged: four sights stay round X while fire is held.
 
 | Row | Boss | Weak to | Normal, charged |
 | --- | --- | --- | --- |
-| `$12` | Blast Hornet (likely) | Gravity Well | 3, 3 |
+| `$12` | Blast Hornet | Gravity Well | 3, 3 |
 | `$13` | Blizzard Buffalo | Parasitic Bomb | 3, 3 |
 | `$14` | Gravity Beetle | Ray Splasher | 2, 5 |
 | `$15` | Toxic Seahorse | Frost Shield | 3, 5 |
 | `$16` | Volt Catfish | Tornado Fang | 2, 3 |
-| `$17` | Crush Crawfish (likely) | Triad Thunder | 3, 3 |
+| `$17` | Crush Crawfish | Triad Thunder | 3, 3 |
 | `$18` | Tunnel Rhino | Acid Burst | 3, 5 |
 | `$19` | Neon Tiger | Spinning Blade | 2, 4 |
+
+Row `$12` also takes 3 from the charged Spinning Blade, and row `$17` 3 from the sparks of the charged Triad Thunder (`$0F`).
 
 All eight take 1 from a small or charged shot, 2 from a strong shot or the spiral, 3 and 2 from the cross, `$10` from the sabre, and 8 from the wave, then 4 for each cut.
 
@@ -129,7 +131,7 @@ All eight take 1 from a small or charged shot, 2 from a strong shot or the spira
 - `parasitic_bomb_deflected` runs 16-bit code with an 8-bit A, so it does not turn the bomb back. The bomb flies on, harmless.
 - `charged_tornado_fang_check_solid_enemy` steps Y but reads through X, so it tests only the first enemy slot. The drill clings to a solid object only when it is there.
 - `frog_torpedo_start` sets 300 frames of aiming as a word. `frog_torpedo_run` counts only the low byte, so aiming stops after 44.
-- `blade_cord_swing` compares with `$A2` where `$17` was meant, and loads the tiles again every frame.
+- `blade_cord_swing` compares with `$A2` where `$17` was meant. An `ora #$80` before the branch also spoils the result, so the tiles are loaded again every frame whatever the address.
 
 ## Leftovers
 

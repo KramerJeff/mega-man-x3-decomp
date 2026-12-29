@@ -25,6 +25,7 @@ The cursor is a byte offset into ten records of 9 bytes at `$06:9C04`: cursor x 
 
 - Below eight weapons the cursor jumps over the lab.
 - With eight weapons and `wram_final_stage` 0, the lab appears with a shake and explosions. Bit 5 of `wram_progress_flags` makes it happen once.
+- With eight weapons the cursor starts on the lab, and song `$23` plays in place of `$1D` (`stage_select_load`).
 - B, Y or Start chooses. The lab gives stage `$0A` + `wram_final_stage`. Stage `$0B` becomes `$0E` while bit 4 of `wram_rivals_beaten` is clear.
 - `wram_stage_select_cursor` keeps the square for the next time.
 - `stage_select_portrait` shows the boss. The Cx4 scales it as it flies from the map to its frame.
@@ -66,7 +67,7 @@ The cursor is a byte offset into ten records of 9 bytes at `$06:9C04`: cursor x 
 Items are the weapon number, `$16` to `$1C` for sub tanks, `$1E` for the exit. Start closes the menu.
 
 - **Weapon.** `apply_menu_weapon` runs on closing. A new weapon removes all shots and the charge, and `release_parasitic_bomb_targets` and `release_caught_enemies` let go of what the shots held. Hyper Charge ends.
-- **Sub tank.** The fire button uses one. Each step of two frames gives 1 health. A full tank holds 14 and gives 28; any other gives what it holds. `level_sub_tanks` then packs what is left into the first tanks. Zero cannot use them.
+- **Sub tank.** The fire button uses one. Each step of two frames gives 1 health. A full tank holds 14 and gives 28; any other gives what it holds. The tank is used up even if health is full before it is empty. `level_sub_tanks` then packs what is left into the first tanks. Zero cannot use them.
 - **Exit.** `check_exit_allowed` wants stages 1 to 8 with that stage's weapon owned.
 
 **Calling Zero or X.** R opens the second pane, L closes it. Start calls, and the two change places when the menu closes (state `$76`, see `player.md`).
@@ -77,9 +78,9 @@ Items are the weapon number, `$16` to `$1C` for sub tanks, `$1E` for the exit. S
 | 2 | Zero can call X |
 | 4 | Not possible: stages 0, 9, `$0C` and `$0D`; in a ride armour or a swap; Zero is lost or was called in this stage; bit 7 of `$1F5D` |
 
-`$1F5D` is `wram_scene_vars+10`. A boss door sets bit 7. The line before a door (`update_zero_call_line`) sets bit 5 when Zero comes to it. The menu then opens by itself on the call pane with message `$2F`, and X comes back.
+`$1F5D` is `wram_scene_vars+10`. A boss door sets bit 7, and so do other boss scenes. The line before a door (`update_zero_call_line`) sets bit 5 when Zero comes to it. The menu then opens by itself on the call pane with message `$2F`, and X comes back.
 
-The menu saves what it overwrites: palettes at `$7F:BC00`, HDMA at `$7F:B600`, the first seven effects at `$7F:C840`, the front tile map at `$7F:A400`. The way back is in `loading_and_maps.md`.
+The menu saves what it overwrites: palettes at `$7F:BC00`, HDMA at `$7F:B600`, the first seven effects at `$7F:C840`, the back tile map (VRAM `$5800`) at `$7F:A400`. The front layer is drawn again. The way back is in `loading_and_maps.md`.
 
 ## Passwords
 
@@ -134,13 +135,12 @@ A byte below `$80` is a letter. `$C0` and up set the palette with the low three 
 | `$85` | `message_marked_letter_47` | `$8C` | `message_plain_letter` |
 | `$86` | `message_scroll` | | |
 
-`wram_message_running` is set until the end. `wram_message_cue` tells scenes who speaks or when to go on: 1 Zero, 2 the player, 3 Doppler. `wram_message_paused` is set while no letters come. A held button speeds the text up.
+`wram_message_running` is set until the end. `wram_message_cue` tells scenes who speaks or when to go on: 1 Zero, or Mac or Doppler as a boss; 2 the player; 3 Dr Cain, or Doppler after the fight with Sigma. The other bosses talk while it is 0. `wram_message_paused` is set while no letters come. A held button speeds the text up.
 
 `open_message_window` makes effect `$2A`, `update_message_window`: it grows a window, starts the message, waits and shrinks. `open_message_window_at` takes centre x and y, half width, half height and message from `$0000-$0008`. While it is up, bit 7 of `wram_message_state` is set, and pausing and weapon switching are off. Bits 2 and 3 of `$1F5F` keep it open between two messages.
 
 ## Original bugs
 
-- Before any stage is beaten, `stage_select_load` puts the cursor on the lab, which cannot be chosen. `stage_select_choose` moves it to Crush Crawfish. It is harmless.
 - `stage_select_scroll_start` always asks for `stage_select_scroll_hold`. The states that move the map between its two halves never run.
 
 ## Leftovers

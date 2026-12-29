@@ -14,7 +14,7 @@ State numbers step by two. The mode bytes nest:
 
 ## Attract mode
 
-`run_attract_mode` goes round: opening, title logo, wireframe logo, one demo, and again. Start goes to the title menu from any step but the first.
+`run_attract_mode` goes round: opening, title logo, wireframe logo, one demo, and again. Start goes to the title menu from any step.
 
 | `wram_game_step` | Routine | What it does |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ The opening uses the maps of stage 0:
 
 ## Title menu
 
-`run_title_menu`: load, choose, shoot. The row is in `$3C`: new game, password, options. The player's slot shows X beside the rows. After 240 frames without a move, attract mode starts again.
+`run_title_menu`: load, choose, shoot. The row is in `$3C`: new game, password, options. The player's slot shows X beside the rows. After 240 frames without a move (255 the first time), attract mode starts again.
 
 Start makes X fire a charged shot. After 60 frames, or Start again, the row runs: `title_menu_new_game`, `title_menu_password` or `title_menu_options`.
 
@@ -67,14 +67,14 @@ Start makes X fire a charged shot. After 60 frames, or Start again, the row runs
 | 8 | `stage_clear_wait` | 480 frames, or until `wram_stage_end` is negative |
 | `$0A` | `run_stage_exit` | Weapon, story scenes, password |
 | `$0C` | `play_nothing` | |
-| `$0E` | `run_section_change` | Loads again at a new checkpoint. Keeps health, weapon and ready shots |
+| `$0E` | `run_section_change` | Loads again at a new checkpoint. Keeps health and weapon, and the ready shots only while Hyper Charge runs |
 | `$10` | `run_zero_lost_scene` | After Zero's death |
 
 What a frame of play runs is in `objects.md`. `wram_stage_end` tells it to go on: positive ends the stage, negative is a section change.
 
 **Death.**
 
-- With no lives left it is game over. Otherwise one life goes and the stage loads at the last checkpoint. In stage `$0C` it is checkpoint 1.
+- With no lives left it is game over. Otherwise one life goes and the stage loads at the last checkpoint. In stage `$0C` it is checkpoint 1, if the player got past checkpoint 0.
 - When Zero dies (bit 7 of `wram_death_done`), no life is lost, but bit 6 of `wram_progress_flags` is set and Zero is gone for good. The scene at the base plays (stage 0, checkpoint 3), and X continues from the stage's checkpoint. In stage 0 it is game over.
 - `wram_stage_flags` and `wram_stage_kept_flags` last until the stage is left.
 
@@ -98,7 +98,7 @@ Bits 6 and 7 of `wram_story_scenes` keep 3 and 4 from playing again.
 
 ## Ending
 
-1. `ending_burning_lab`: stage 0, checkpoint 4. White and red fades, X and Zero look on, message `$52`.
+1. `ending_burning_lab`: stage 0, checkpoint 4. White and red fades, X looks on, with Zero if not lost, message `$52`.
 2. `ending_cast`: X runs, with Zero if not lost. Enemy names scroll by, message `$12`, then the bosses with messages `$69` to `$79`.
 3. `ending_logo`: three texts, `$48` to `$4A`. It then waits for ever.
 
@@ -139,6 +139,6 @@ Bits 6 and 7 of `wram_story_scenes` keep 3 and 4 from playing again.
 
 ## Leftovers
 
-- `show_stage_exit_text` and `stage_exit_load_unused_scene`: nothing starts them, so states 4 to `$0A` and `$12` to `$16` of the stage exit never run.
+- `show_stage_exit_text` and `stage_exit_load_unused_scene`: nothing starts them, so states 4 to `$0A` and `$12` to `$16` of the stage exit never run. States `$1E` to `$22` never run either.
 - `weapon_get_wipe` is skipped by `weapon_get_skip_wipe`.
 - `load_demo_from_sram` and the `wireframe_logo_old_spin` group are not reached.
