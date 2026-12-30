@@ -22,7 +22,7 @@ ROUTINE(sabre_slash_start) {
         set_obj8(g, OBJ_TILE_BASE, 0u);
     }
     set_obj8(g, OBJ_TILE_SET, rom8(g, SABRE_SLASH_START_DATA + (obj8(g, OBJ_PARAM) & 0x0Fu)));
-    set_obj8(g, OBJ_TILE_SET + 1u, rom8(g, SABRE_SLASH_START_DATA_2 + (obj8(g, OBJ_PARAM) & 0x0Fu)));
+    set_obj8(g, OBJ_TILE_SET + 1u, rom8(g, SABRE_SLASH_START_DATA + 1u + (obj8(g, OBJ_PARAM) & 0x0Fu)));
     set_obj8(g, OBJ_SPRITE_SET, ((obj8(g, OBJ_PARAM) & 0x0Fu) >> 1) + 0x4Fu);
     start_anim(g, obj8(g, 0x3Cu));
     load_frame_tiles(g);

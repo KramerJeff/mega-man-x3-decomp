@@ -1,7 +1,9 @@
+import re
+
 import pytest
 
 from tests.test_console import tiny_rom
-from tools.port import Routine, build_port, find_ported, generate, return_kinds, run_checks
+from tools.port import PORT, Routine, build_port, find_ported, generate, return_kinds, run_checks
 from tools.hints import Hints
 from tools.trace import Entry, trace
 
@@ -665,3 +667,9 @@ def test_hardware_registers_have_names(tmp_path):
     generate(tmp_path, [], {"OBJ_X": 5}, {})
     text = (tmp_path / "names.h").read_text()
     assert "#define VMAIN 0x2115u\n" in text and "#define OBJ_X 0x5u\n" in text
+
+
+def test_every_copy_waits_until_it_starts():
+    starts = re.compile(r"reg_write8\(g, (MDMAEN\w*|0x420Bu), 1u\)")
+    early = [path.name for path in (PORT / "src").rglob("*.[ch]") if starts.search(path.read_text()) and path.name != "hardware.h"]
+    assert early == []

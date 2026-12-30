@@ -68,6 +68,16 @@ Four more differences do not count, because they come from the check and not fro
 
 If the C waits far longer than the original did, the check stops it and says `it never stops waiting`.
 
+Some impossible states still get through. Each was seen once or twice in 60 tries. The causes come from reading the original beside the values that differed:
+
+- `queue_map_row` with a data bank for the block table that no stage has. The original writes the queue size through that bank, so it misses `$00A6`.
+- `load_frame_tiles_ram` with a target that likely copies tiles over the stack: the original comes back with another data bank.
+- `floor_quicksand` with a pointer in `$2C` that points at itself.
+
+Check a folder in parts of about 14 files, one to nine minutes each. A routine that waits inside one from another part then says `it calls a routine that waits and is not in C`. Run those again without files and with `--only NAME ...`, which builds all the C.
+
+A copy to video RAM starts two bus accesses after the write to `$420B`. C code must use `start_dma`, which waits for it. Without that, the next write to a video register reaches the copy that is just starting. The whole-game check does not see this, because there copies start at once.
+
 `not reached` lists instructions that no run got to. The C for them was read, not proved.
 
 ## Routines that wait
@@ -108,7 +118,7 @@ The original empties its stack when the player skips the intro or goes back to t
 
 `python -m tools.play_port [--movies ...]` checks this. It runs the C game and the ROM beside each other, and compares after every interrupt and every frame: work RAM, video RAM, colours, sprites, Cx4 RAM, the direct page and the data bank. Three things differ from a real console:
 
-- Game logic takes no time, on both sides. So the slowdown of the real game does not happen, except in `movies/tas_1923m.txt`: it stores where the game lagged, and both sides repeat it (`docs/TAS.md`). The other movies do not reach the same places as on the normal emulator. Stage movies hold the stage number from the first frame, or the game would load the stage before the movie picks it.
+- Game logic takes no time, on both sides. So the slowdown of the real game does not happen, except in the two TAS movies: they store where the game lagged, and both sides repeat it (`docs/TAS.md`). The other movies do not reach the same places as on the normal emulator. Stage movies hold the stage number from the first frame, or the game would load the stage before the movie picks it.
 - Both sides run the original sound driver, for the same number of cycles. The C driver has its own check.
 - Not compared: `$0000-$001F`, the stacks, the saved stack pointers, and the parameter of a queued sound command that has none. The original leaves a stray value there.
 

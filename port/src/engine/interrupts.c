@@ -159,42 +159,42 @@ ROUTINE(nmi_upload_vram) {
         if ((tilemap_dirty_3 & 1u) != 0u) {
             reg_write16(g, VMADDL, 0x5000u);
             reg_write16(g, DAS0L, 0x1000u);
-            reg_write8(g, MDMAEN, 1u);
+            start_dma(g);
         }
         uint8_t tilemap_dirty_4 = ram8(g, WRAM_TILEMAP_DIRTY);
         set_ram8(g, WRAM_TILEMAP_DIRTY, tilemap_dirty_4 >> 1);
         if ((tilemap_dirty_4 & 1u) != 0u) {
             reg_write16(g, VMADDL, 0x5800u);
             reg_write16(g, DAS0L, 0x1000u);
-            reg_write8(g, MDMAEN, 1u);
+            start_dma(g);
         }
         uint8_t tilemap_dirty_5 = ram8(g, WRAM_TILEMAP_DIRTY);
         set_ram8(g, WRAM_TILEMAP_DIRTY, tilemap_dirty_5 >> 1);
         if ((tilemap_dirty_5 & 1u) != 0u) {
             reg_write16(g, VMADDL, 0x0800u);
             reg_write16(g, DAS0L, 0x1000u);
-            reg_write8(g, MDMAEN, 1u);
+            start_dma(g);
         }
         uint8_t tilemap_dirty_6 = ram8(g, WRAM_TILEMAP_DIRTY);
         set_ram8(g, WRAM_TILEMAP_DIRTY, tilemap_dirty_6 >> 1);
         if ((tilemap_dirty_6 & 1u) != 0u) {
             reg_write16(g, VMADDL, 0x6000u);
             reg_write16(g, DAS0L, 0x0400u);
-            reg_write8(g, MDMAEN, 1u);
+            start_dma(g);
         }
         uint8_t tilemap_dirty = ram8(g, WRAM_TILEMAP_DIRTY);
         set_ram8(g, WRAM_TILEMAP_DIRTY, tilemap_dirty >> 1);
         if ((tilemap_dirty & 1u) != 0u) {
             reg_write16(g, VMADDL, 0x5A60u);
             reg_write16(g, DAS0L, 0x0300u);
-            reg_write8(g, MDMAEN, 1u);
+            start_dma(g);
         }
         uint8_t tilemap_dirty_2 = ram8(g, WRAM_TILEMAP_DIRTY);
         set_ram8(g, WRAM_TILEMAP_DIRTY, tilemap_dirty_2 >> 1);
         if ((tilemap_dirty_2 & 1u) != 0u) {
             reg_write16(g, VMADDL, 0x5E60u);
             reg_write16(g, DAS0L, 0x0300u);
-            reg_write8(g, MDMAEN, 1u);
+            start_dma(g);
         }
     }
     nmi_unused_hook(g);
@@ -208,7 +208,7 @@ ROUTINE(nmi_upload_vram) {
             reg_write16(g, DAS0L, ram16(g, WRAM_VRAM_QUEUE + 3u + index));
             reg_write16(g, A1T0L, ram16(g, WRAM_VRAM_QUEUE + 5u + index));
             reg_write8(g, A1B0, ram8(g, WRAM_VRAM_QUEUE + 7u + index));
-            reg_write8(g, MDMAEN, 1u);
+            start_dma(g);
             while (index >= 0xF8u) {
                 wait_a_little(g);
             }
@@ -231,7 +231,7 @@ ROUTINE(nmi_upload_vram) {
             reg_write8(g, A1T0L, index_2 + 4u);
             reg_write8(g, A1T0H, 6u);
             reg_write8(g, A1B0, 0u);
-            reg_write8(g, MDMAEN, 1u);
+            start_dma(g);
             uint8_t value = ((index_2 + 4u) + ram8(g, 0x05FFu + (uint8_t)(index_2 + 4u))) + (flag ? 1u : 0u);
             while ((uint32_t)(uint8_t)(index_2 + 4u) + ram8(g, 0x05FFu + (uint8_t)(index_2 + 4u)) + (flag ? 1u : 0u) > 0xFFu) {
                 wait_a_little(g);
@@ -254,7 +254,7 @@ ROUTINE(nmi_upload_vram) {
             reg_write16(g, DAS0L, ram8(g, 0xF003u + index_3));
             reg_write16(g, A1T0L, index_3 + 0xF004u);
             reg_write8(g, A1B0, 0x7Eu);
-            reg_write8(g, MDMAEN, 1u);
+            start_dma(g);
             while ((uint16_t)(((index_3 + 4u) + ram8(g, 0xF003u + index_3)) + (((uint16_t)(index_3 + 4u) >= 0x1000u) ? 1u : 0u)) >= 0x0800u) {
                 wait_a_little(g);
             }

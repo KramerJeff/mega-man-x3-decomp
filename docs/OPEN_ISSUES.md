@@ -34,18 +34,19 @@ Still from reading only:
 
 ## Not checked by play
 
-- Vile's fights, the other ways to beat Bit and Byte, the ride armours and the cargo ambush are played by the scene movies (`config/scenes.yaml`), which set RAM to get there. They prove what the code does, not that play can reach it.
-- The second TAS versions 3241M and 3247M need BizHawk, which we do not run.
+- The second TAS, `movies/tas_3241m.txt` (100% items), plays Vile in his factory, the fusion of Bit and Byte, Godkarmachine, Volt Kurageil, the saber's waves and the stage teleporter from power-on, with no RAM set.
+- Still only in scene movies (`config/scenes.yaml`), which set RAM to get there: Vile in the lab, Press Disposer, the four ride armours and the cargo ambush. They prove what the code does, not that play can reach it.
+- The TAS 3247M (few upgrades) is not imported. The steps are in `docs/TAS.md`, but it would likely add little.
 - `$02:F81E` is the one logged address that is not shown as code: see `quirks.md`.
 
 ## C port
 
 What the checks do not prove (`systems/c_port.md`, "Known gaps", has the rest):
 
-- 33 routines never ran, in a movie or in `check_port`. Their C was compared with the assembly by eye (2026-12-29). Among them: the stepped doors, the stage teleporter, the Cross Shot after a hit, the breakable floor for ride armours when it is caught, the debug map editor.
-- `check_port` last ran with few random states (up to 6 tries, not 60) and reached 95,287 of 115,157 instructions. A longer run may find more.
+- 20 routines never ran, in a movie or in `check_port`. Their C was compared with the assembly by eye (2026-12-30): `acid_burst_throw`, `byte_resume`, `cargo_ambush_raise_platform`, `cargo_ambush_wait_for_player`, `crawfish_caught`, `crawfish_resume`, `crawfish_stunned`, `doppler_resume`, `doppler_stunned`, `goliath_resume`, `item_capsule_clear_blocks`, `mosquitus_set_drink_palette`, `neon_tiger_caught`, `neon_tiger_stunned`, `press_disposer_note_second_junk_unused`, `release_next_caught_enemy`, `run_debug_map_editor`, `sliding_block_reset_draw_blocks`, `update_map_part_writer`, `updraft_fan_clear_blocks`.
+- `check_port` ran over all the C with 60 tries (2026-12-30). It found one fault, now fixed: video copies were started without waiting for them. It reached about 104,000 of 115,000 instructions. The rest was read, not proved.
+- `palette_add_long`, `palette_subtract_long`, `upload_sprite_tiles_long` and `load_section_palettes_changed` still differ in made-up states. The game never calls them, so there is no real state to try.
 - `latched_bomb_push_enemy` and `gravity_well_drop_debris` leave another high byte in Y. No reader was found.
-- Routines that draw changed blocks (`sliding_wall_block_draw_blocks`, `hamma_hamma_explode_with_floor`, `press_disposer_defeat_begin` and others) differ when the checker borrows a state from another stage. The block list is then likely not one of theirs.
 
 ## Other
 

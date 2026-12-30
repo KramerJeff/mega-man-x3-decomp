@@ -1,4 +1,5 @@
 #include "game/common.h"
+#include "engine/hardware.h"
 
 #define MODE 0x01u
 #define SELECTED 0x38u
@@ -33,7 +34,6 @@
 #define VMDATAL_ADDRESS 0x2118u
 #define VMDATAH_ADDRESS 0x2119u
 #define VMDATAHREAD_ADDRESS 0x213Au
-#define MDMAEN_ADDRESS 0x420Bu
 #define HDMAEN_ADDRESS 0x420Cu
 #define DMAP0_ADDRESS 0x4300u
 #define BBAD0_ADDRESS 0x4301u
@@ -65,13 +65,6 @@ static const Kept KEPT_DISPLAY[] = {
     {0x0B16u, SAVED_VISIBLE_2},
     {0x0B36u, SAVED_VISIBLE_3},
 };
-
-static void copy_ram(Game *g, uint32_t to, uint32_t from, uint32_t size) {
-    uint32_t i;
-    for (i = 0u; i < size; i++) {
-        set_ram8(g, to + i, ram8(g, from + i));
-    }
-}
 
 static void menu_sound(Game *g, uint8_t number) {
     set_a8(g, number);
@@ -1759,7 +1752,7 @@ static void tilemap_transfer(Game *g, uint8_t mode, uint8_t target) {
 
 static void run_transfer(Game *g) {
     set_a8(g, 1u);
-    reg_write8(g, MDMAEN_ADDRESS, 1u);
+    start_dma(g);
     nmi_on(g);
 }
 

@@ -1,6 +1,6 @@
 # Replaying a tool-assisted speedrun
 
-A TAS file holds only button presses, and they only work if the same frames lag. Our emulator does not lag like Snes9x, so the movie also stores the timing.
+A TAS file holds only button presses, and they only work if the same frames lag. Our emulator does not lag like Snes9x or BizHawk, so the movie also stores the timing.
 
 ## Import a Snes9x run
 
@@ -10,6 +10,25 @@ A TAS file holds only button presses, and they only work if the same frames lag.
 4. Cut the log just after the last screen appears (mode `02 06 02 04`).
 5. `python -m tools.import_tas tas_log.txt movies/NAME.txt`.
 6. Add the authors to `movies/CREDITS.md`.
+
+## Import a BizHawk run
+
+1. Unpack BizHawk 1.11.7 into an empty folder. Add the ROM, the `.bk2` and `tools/bizhawk/tas_log.lua`.
+2. Put the Cx4's table in `Firmware/cx4.rom` (below).
+3. Start BizHawk once and close it, so it writes `config.ini`. There, set `SNES_InSnes9x` to false (the BSNES core), give `RecentLua` the script's path in `recentlist`, and set `AutoLoad` to true both there and under `CommonToolSettings`, `BizHawk.Client.EmuHawk.LuaConsole`. This version has no `--lua` option.
+4. Start `EmuHawk.exe --movie=RUN.bk2 ROM.sfc`. The script opens with it, logs from the first frame, and shows the same lines as the Snes9x one.
+5. Go on as in steps 3 to 6 above. 175,000 steps take 3 to 5 hours.
+
+`cx4.rom` is 1,024 numbers of 3 bytes, low byte first, with SHA-1 `A002F4EFBA42775A31185D443F3ED1790B0E949A`. It needs no download, because the numbers are formulas. Each is rounded down after adding 0.000001, and is at most `$FFFFFF`. `i` counts from 0:
+
+| Entries | Number |
+| --- | --- |
+| 256 | `$800000 / i`, and `$FFFFFF` for the first |
+| 256 | `$100000 * sqrt(i)` |
+| 128 | `$1000000 * sin(i / 128 * 90 degrees)` |
+| 128 | `$800000 * asin(i / 128) / 90 degrees` |
+| 128 | `$10000 * tan(i / 128 * 90 degrees)` |
+| 128 | `$1000000 * cos(i / 128 * 90 degrees)` |
 
 ## Replay it
 

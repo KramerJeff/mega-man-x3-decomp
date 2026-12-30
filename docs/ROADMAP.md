@@ -92,7 +92,8 @@ Every phase ends with the gate passing and gets its own branch.
 | 6 | Sound source | done |
 | 7 | Names, files, notes | done |
 | 8 | Audit | done |
-| 9 | C port | 10 to 14 h |
+| 9 | C port | done |
+| 10 | Open issues closed | done |
 
 ### Phase 0: roadmap (2026-12-28)
 
@@ -122,7 +123,7 @@ Still open. The trace now shows which code never ran, so these can be aimed at i
 
 - the Vile fights, and every way to beat Bit and Byte except the one the TAS uses;
 - the ride armours;
-- the two BizHawk runs, 3241M and 3247M;
+- the BizHawk run 3247M (3241M came in Phase 10);
 - exploring deeper: 60 seconds a stage on a busy computer found only 21 to 75 places.
 
 Learned: X3 sets the stage to `$0F` while it shows the boss card, so a movie must poke `$1FAE` once, not hold it.
@@ -270,7 +271,16 @@ Exit: every routine is in C, and every TAS run matches the ROM on every frame.
 
 Result (2026-12-29): done. 6,500 entry points are in C, along with the Cx4 program and the sound driver. The four left out are never called from C (`docs/systems/c_port.md`, "Known gaps"). The whole game in C matches the ROM on every frame of all 26 short movies and on all 179,169 steps of the TAS, from power-on to the credits. About 690 routines came from X2, some 5,700 were drafted from the disassembly by `tools/draft_port.py`, and the rest was written by hand. The TAS found four bugs that the short movies did not. What no check proves is in `docs/OPEN_ISSUES.md`.
 
-### Phase 10: close the open issues
+### Phase 10: close the open issues (done 2026-12-30)
+
+Result: every row of `docs/OPEN_ISSUES.md` has an answer or a reason why there is none.
+
+- The 100% TAS 3241M was logged in BizHawk and replays from power-on to the last credits screen: all 175,075 steps match. It runs 6,174 instructions no real play had shown. The trace had them all already.
+- `check_port` with 60 tries found one fault in the C: 14 video copies did not wait until they began. `start_dma` fixes it, and a test keeps it so.
+- 20 scene movies play what no TAS does. They and the moved ROM found 10 plain-number pointers of Volt Kurageil, now labels.
+- `tools.makers` shows which object types and states nothing makes.
+
+Learned: a checker that plays the whole game can hide a fault that a check of single routines sees, and the other way round. Both are needed.
 
 Every row of `docs/OPEN_ISSUES.md` ends as proved, proved unused, or cannot be known, with the reason.
 
