@@ -276,7 +276,7 @@ Result (2026-12-29): done. 6,500 entry points are in C, along with the Cx4 progr
 Result: every row of `docs/OPEN_ISSUES.md` has an answer or a reason why there is none.
 
 - The 100% TAS 3241M was logged in BizHawk and replays from power-on to the last credits screen: all 175,075 steps match. It runs 6,174 instructions no real play had shown. The trace had them all already.
-- `check_port` with 60 tries found one fault in the C: 14 video copies did not wait until they began. `start_dma` fixes it, and a test keeps it so.
+- `check_port` with 60 tries found one fault in the C: 10 video copies did not wait until they began. `start_dma` fixes it, and a test keeps it so.
 - 20 scene movies play what no TAS does. They and the moved ROM found 10 plain-number pointers of Volt Kurageil, now labels.
 - `tools.makers` shows which object types and states nothing makes.
 
