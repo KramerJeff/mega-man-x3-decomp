@@ -6,6 +6,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from tools.console import Console
+from tools.explore import CAMERA_BOUNDS, CAMERA_X, CAMERA_Y
 from tools.movie import Recorder, load_movie
 from tools.picture import HEIGHT, WIDTH, screen, write_image
 from tools.rom import ROOT, load_rom, rom_path, snes_to_pc
@@ -24,9 +25,7 @@ LISTS = {
     "items": (0x1518, 0x30, 16),
     "effects": (0x1818, 0x20, 40),
 }
-CAMERA_X, CAMERA_Y = 0x1E5D, 0x1E60
 PLAYER_X, PLAYER_Y = 0x09DD, 0x09E0
-BOUNDS = ((0x1E66, 0), (0x1E68, 0x1F00), (0x1E6A, 0), (0x1E6C, 0x1F00), (0x1E6E, 0), (0x1E70, 0x1F00), (0x1E78, 0), (0x1E7E, 0x1F00))
 SPAWN_LISTS = 0x3CCE4B
 SPAWN_KINDS = ("items", "effects", "small_objects", "enemies")
 RUN_UP, SPEED, STAY = 0x300, 4, 300
@@ -169,7 +168,7 @@ def fly(console, sheet, held, x, y):
         for address, value in held:
             ram[address] = value
         left = min(start + frame * SPEED, max(0, x - 0xA0))
-        for address, value in BOUNDS + ((PLAYER_X, left + 0x80), (PLAYER_Y, y)):
+        for address, value in CAMERA_BOUNDS + ((PLAYER_X, left + 0x80), (PLAYER_Y, y)):
             struct.pack_into("<H", ram, address, value)
         if frame == 0:
             struct.pack_into("<H", ram, CAMERA_X, left)

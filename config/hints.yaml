@@ -426,6 +426,7 @@ pointer_tables:
 - {at: $06:A010, form: words}
 - {at: $06:A842, form: words}
 - {at: $06:C642, form: words}
+- {at: $06:C984, form: words, count: 10}
 - {at: $06:D2EF, form: words, count: 9}
 - {at: $06:EA35, form: words, count: 2}
 - {at: $06:EF2E, form: words, count: 2}

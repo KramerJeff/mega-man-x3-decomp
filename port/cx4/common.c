@@ -5,7 +5,6 @@
 #define HALF_PI 1.57079632679489661923
 #define ROUNDING_GUARD 1e-6
 #define FOLDED_RAM 0x400u
-#define MIRRORED_ROM 0x80000u
 #define QUARTER 0x80u
 
 static uint32_t whole(double value) {
@@ -74,10 +73,10 @@ uint8_t bus8(const Chip *c, uint32_t address) {
     if ((address & 0x40E000u) == 0x6000u) {
         return chip_ram8(c, address);
     }
-    if ((address & 0x8000u) == 0u || place >= CHIP_ROM_BYTES + MIRRORED_ROM) {
+    if ((address & 0x8000u) == 0u || place >= CHIP_ROM_BYTES) {
         return 0u;
     }
-    return c->rom[place < CHIP_ROM_BYTES ? place : place - MIRRORED_ROM];
+    return c->rom[place];
 }
 
 Turn turn_from_step(uint32_t step, uint32_t dropped_bits) {

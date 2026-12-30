@@ -1,0 +1,58 @@
+wait 420
+press start 5
+wait 55
+press start 5
+wait 55
+press start 5
+wait 55
+press start 5
+wait 55
+press start 5
+wait 55
+press start 5
+wait 55
+press start 5
+wait 55
+press start 5
+wait 34
+poke 1FAE 06
+hold 1FB5 01
+wait 998
+release
+poke 1FB5 01
+poke 1FD2 20
+poke 1FD1 FF
+poke 1FD3 01
+poke 1FD7 0F
+hold 1FBC 5C
+hold 1FBE 5C
+hold 1FC0 5C
+hold 1FC2 5C
+hold 1FC4 5C
+hold 1FC6 5C
+hold 1FC8 5C
+hold 1FCA 5C
+hold 09FF 20
+wait 208
+wait 60
+press right 120
+wait 120
+press right+a 12
+press b 8
+press y+right 11
+press y+right 32
+press b+right 28
+press y+right 10
+press y+left 5
+press right+a 31
+press x 4
+press b 32
+press right+a 18
+press y 10
+press left 5
+press up 5
+press left 38
+press up 28
+press y+left 17
+press left+a 5
+press y+right 1

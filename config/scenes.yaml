@@ -1,0 +1,190 @@
+- name: volt_kurageil
+  stage: 0x0B
+  checkpoint: 2
+  steps:
+  - fight: 1500
+  - weak
+  - fight: 900
+- name: rival_fusion
+  stage: 0x0A
+  checkpoint: 2
+  steps:
+  - fight: 2400
+  - armed: 3000
+  - weak
+  - armed: 1200
+- name: press_disposer
+  stage: 0x0A
+  checkpoint: 3
+  poke: {0x1FD8: 0x0F}
+  steps:
+  - fight: 1500
+  - weak
+  - fight: 900
+- name: maverick_1
+  stage: 1
+  checkpoint: 2
+  seed: 1
+  steps:
+  - armed: 3000
+  - weak
+  - armed: 1200
+- name: maverick_2
+  stage: 2
+  checkpoint: 2
+  seed: 2
+  steps:
+  - armed: 3000
+  - weak
+  - armed: 1200
+- name: maverick_3
+  stage: 3
+  checkpoint: 2
+  seed: 3
+  steps:
+  - armed: 3000
+  - weak
+  - armed: 1200
+- name: maverick_4
+  stage: 4
+  checkpoint: 2
+  seed: 4
+  steps:
+  - armed: 3000
+  - weak
+  - armed: 1200
+- name: maverick_5
+  stage: 5
+  checkpoint: 2
+  seed: 5
+  steps:
+  - armed: 3000
+  - weak
+  - armed: 1200
+- name: maverick_6
+  stage: 6
+  checkpoint: 2
+  seed: 6
+  steps:
+  - armed: 3000
+  - weak
+  - armed: 1200
+- name: maverick_7
+  stage: 7
+  checkpoint: 2
+  seed: 7
+  steps:
+  - armed: 3000
+  - weak
+  - armed: 1200
+- name: maverick_8
+  stage: 8
+  checkpoint: 2
+  seed: 8
+  steps:
+  - armed: 3000
+  - weak
+  - armed: 1200
+- name: vile
+  stage: 9
+  checkpoint: 0
+  steps:
+  - go: [0x840, 0x280]
+  - armed: 2400
+  - weak
+  - armed: 1200
+  - weak
+  - armed: 1500
+- name: lab_2_vile
+  stage: 0x0E
+  checkpoint: 2
+  steps:
+  - armed: 3000
+  - weak
+  - armed: 1200
+- name: lab_2_start
+  stage: 0x0B
+  checkpoint: 1
+  poke: {0x1FD8: 0x3F}
+  steps:
+  - armed: 3000
+  - weak
+  - armed: 1200
+- name: ride_chimera
+  stage: 1
+  checkpoint: 1
+  seed: 20
+  steps:
+  - ride: 0
+  - press: b
+    for: 12
+  - wait: 60
+  - fight: 1500
+  - ride: 0
+  - press: b
+    for: 12
+  - wait: 60
+  - fight: 1000
+- name: ride_kangaroo
+  stage: 1
+  checkpoint: 1
+  seed: 21
+  steps:
+  - ride: 1
+  - press: b
+    for: 12
+  - wait: 60
+  - fight: 1500
+  - ride: 1
+  - press: b
+    for: 12
+  - wait: 60
+  - fight: 1000
+- name: ride_hawk
+  stage: 1
+  checkpoint: 1
+  seed: 22
+  steps:
+  - ride: 2
+  - press: b
+    for: 12
+  - wait: 60
+  - fight: 1500
+  - ride: 2
+  - press: b
+    for: 12
+  - wait: 60
+  - fight: 1000
+- name: ride_frog
+  stage: 2
+  checkpoint: 1
+  seed: 23
+  steps:
+  - ride: 3
+  - press: b
+    for: 12
+  - wait: 60
+  - fight: 1500
+  - ride: 3
+  - press: b
+    for: 12
+  - wait: 60
+  - fight: 1000
+- name: cargo_ambush
+  stage: 1
+  checkpoint: 1
+  weapons: false
+  steps:
+  - go: [0x13F0, 0x580]
+  - spawn: 0x0F
+    dx: 0x10
+  - wait: 600
+  - fight: 1500
+- name: factory_cover
+  stage: 6
+  checkpoint: 1
+  steps:
+  - press: right
+    for: 120
+  - wait: 120
+  - fight: 300

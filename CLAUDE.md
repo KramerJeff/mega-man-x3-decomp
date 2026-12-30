@@ -41,6 +41,8 @@ Run `python -m pytest`, then `python tools/check_build.py`, which must print `MA
 - `python -m tools.shift_build [BANK ...|--all]`: only builds that ROM.
 - `python -m tools.unpack`: the packed graphics as lines for `config/assets.yaml`.
 - `python -m tools.stages [N ...] [--kit] [--seconds S]`: plays stages at random and keeps the best movie.
+- `python -m tools.scenes [NAMES] [--jobs N]`: records `movies/scene_NAME.txt` from `config/scenes.yaml`. The scenes set RAM, so their logs never go into `config/logged_code.txt`.
+- `python -m tools.makers [--field HEX]`: every place that makes an object or sets a state, with every number it can write.
 - `python -m tools.progress`: named, documented and ported routine counts.
 - `python -m tools.draft_port NAME ... [--write]`: writes readable C for a routine from its assembly (`docs/systems/drafter.md`).
 - `python -m tools.check_port [FILES ...] [--movies NAME ...]`: runs C routines beside the original ones, in movies and random states.

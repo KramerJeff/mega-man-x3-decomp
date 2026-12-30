@@ -183,7 +183,7 @@ structs:
     - {name: PLAYER_NEXT_ACTION, offset: 0xB8, size: 1}
     - {name: PLAYER_STRUGGLE_TIMER, offset: 0xB9, size: 1}
     - {name: PLAYER_STRUGGLE_SIDE, offset: 0xBA, size: 1}
-    - {name: PLAYER_RADAR_PANEL_ON, offset: 0xBB, size: 1}
+    - {name: PLAYER_RADAR_RAYS_ON, offset: 0xBB, size: 1}
     - {name: PLAYER_RADAR_INTRO_ON, offset: 0xBC, size: 1}
     - {name: PLAYER_X_HEALTH, offset: 0xBD, size: 1}
     - {name: PLAYER_HYPER_STEP, offset: 0xBE, size: 1}

@@ -97,7 +97,7 @@ Sub states: 0 wait, 2 aim, 4 fire three balls, 6 lower the cannon, 8 jump at the
 Sub states: 0 wait 120 frames, 2 slide down fast, 4 wait, 6 climb. Param `$40` puts it on the other wall. `escanail_check_shell` looks at its health after a hit. At 56 or more it loses its shell: it then hurts nobody, cannot be hurt, and the player can ride on it. A hit that takes it below 56 leaves the shell on, and it can be killed.
 
 ### Cargo ambush (0F) and cargo flyer (0A)
-Never seen in play. The ambush stands at `$1390,$0580` in stage 1 and removes itself when Gravity Beetle is beaten.
+Seen only in a scene movie (`scene_cargo_ambush`). The ambush stands at `$1390,$0580` in stage 1 and removes itself when Gravity Beetle is beaten.
 
 1. At camera x `$1380` it locks the camera, walks the player to `$1430`, opens a window from the middle of the screen and lowers a platform.
 2. For 2,400 frames it sends enemies. Bits 0 and 1 of `$1F54` are the two cargo places, bit 2 a Meta Capsule with param 3. A free place gets a flyer. When both are full it sends one Meta Capsule.

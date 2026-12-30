@@ -1,6 +1,7 @@
 import pytest
 
 from tests.test_console import tiny_rom
+from tools.port import PORT
 from tools.port_chip import ChipJob, build_chip, find_jobs, run_chip_checks
 
 PROGRAM = 0x10000
@@ -70,4 +71,16 @@ def test_a_job_the_game_never_starts_runs_from_a_borrowed_state(tmp_path):
     found = run_chip_checks(library, tiny_rom(START, [(PROGRAM, DOUBLE), (PROGRAM + 0x210, other)]), [(0, ())] * 3, tries=40)[0]
     assert found.hits == 0
     assert found.same == 40
+    assert found.different == 0
+
+
+def test_past_the_end_of_the_rom_the_chip_reads_nothing(tmp_path):
+    source = tmp_path / "jobs.c"
+    header = (PORT / "cx4" / "common.h").as_posix()
+    source.write_text(f'#include "{header}"\n' + RIGHT.replace("* 2u)", "* 2u + bus8(c, 0x408000u))"))
+    library = build_chip(tmp_path / "out", [source, PORT / "cx4" / "common.c"], JOBS)
+    rom = bytearray(tiny_rom(START, [(PROGRAM, DOUBLE)]).ljust(0x200000, b"\0"))
+    rom[0x180000] = 1
+    found = run_chip_checks(library, bytes(rom), [(0, ())] * 3)[0]
+    assert found.same > 5
     assert found.different == 0

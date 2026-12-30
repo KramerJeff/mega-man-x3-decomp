@@ -1370,7 +1370,7 @@ ROUTINE(player_hurt_step) {
     }
     set_a8(g, 0u);
     g->x = index;
-    spawn_after_image(g);
+    spawn_player_state_flash(g);
 }
 
 ROUTINE(player_knocked_down) {
@@ -2007,7 +2007,7 @@ ROUTINE(player_dash) {
                 } else {
                     set_a8(g, 1u);
                     g->x = index_5;
-                    spawn_after_image(g);
+                    spawn_player_state_flash(g);
                     index_7 = (uint8_t)g->x;
                     index_8 = (uint8_t)g->y;
                 }
@@ -2091,7 +2091,7 @@ ROUTINE(player_air_dash) {
                 } else {
                     set_a8(g, 2u);
                     g->x = index_3;
-                    spawn_after_image(g);
+                    spawn_player_state_flash(g);
                     index_5 = (uint8_t)g->x;
                     index_6 = (uint8_t)g->y;
                 }
@@ -2319,7 +2319,7 @@ ROUTINE(player_up_dash) {
                     play_sound_centred(g, 0x0Au);
                     set_a8(g, 3u);
                     g->x = value;
-                    spawn_after_image(g);
+                    spawn_player_state_flash(g);
                     index_4 = (uint8_t)g->x;
                     index_5 = (uint8_t)g->y;
                 }
@@ -2613,7 +2613,7 @@ ROUTINE(player_radar) {
     case 0x14u:
     case 0x20u: radar_wait(g); break;
     case 4u: radar_load_map(g); break;
-    case 8u: radar_load_panel(g); break;
+    case 8u: radar_load_rays(g); break;
     case 0x0Cu: radar_open(g); break;
     case 0x10u: radar_darken_screen(g); break;
     case 0x12u: radar_pause(g); break;
@@ -2640,7 +2640,7 @@ ROUTINE(radar_begin) {
     g->y = 0x0130u;
     load_palette_set(g);
     set_ram16(g, WRAM_BG3_Y, 0u);
-    set_obj16(g, PLAYER_RADAR_PANEL_ON, 0x0101u);
+    set_obj16(g, PLAYER_RADAR_RAYS_ON, 0x0101u);
     set_obj16(g, PLAYER_RADAR_COLOUR, ram16(g, WRAM_PALETTE + 2u));
     set_obj16(g, PLAYER_SCENE_TIMER, ram16(g, WRAM_PALETTE + 2u) >> 1);
     set_ram16(g, WRAM_PALETTE + 2u, 0u);
@@ -2670,7 +2670,7 @@ ROUTINE(radar_load_map) {
     g->dp = own_page;
 }
 
-ROUTINE(radar_load_panel) {
+ROUTINE(radar_load_rays) {
     set_obj8(g, PLAYER_TIMER, 0x14u);
     add_obj8(g, PLAYER_STEP, 1);
     add_obj8(g, PLAYER_STEP, 1);
@@ -2684,10 +2684,10 @@ ROUTINE(radar_load_panel) {
 ROUTINE(radar_open) {
     set_a8(g, 8u);
     g->y = 0x0A93u;
-    radar_spawn_panel(g);
+    radar_spawn_ray(g);
     set_a8(g, 7u);
     g->y = 0x0A94u;
-    radar_spawn_panel(g);
+    radar_spawn_ray(g);
     set_obj8(g, PLAYER_TIMER, 0x30u);
     add_obj8(g, PLAYER_STEP, 1);
     add_obj8(g, PLAYER_STEP, 1);
@@ -2716,7 +2716,7 @@ ROUTINE(radar_pause) {
 ROUTINE(radar_show_map) {
     set_a8(g, 9u);
     g->y = 0x0A93u;
-    radar_spawn_panel(g);
+    radar_spawn_ray(g);
     set_ram8(g, WRAM_MAIN_LAYERS, ram8(g, WRAM_MAIN_LAYERS) | 4u);
     add_obj8(g, PLAYER_STEP, 1);
     add_obj8(g, PLAYER_STEP, 1);
@@ -2761,7 +2761,7 @@ ROUTINE(radar_close) {
     set_ram8(g, WRAM_PALETTE + 3u, obj8(g, PLAYER_RADAR_COLOUR + 1u));
     add_obj8(g, PLAYER_STEP, 1);
     add_obj8(g, PLAYER_STEP, 1);
-    set_obj8(g, PLAYER_RADAR_PANEL_ON, 0u);
+    set_obj8(g, PLAYER_RADAR_RAYS_ON, 0u);
     radar_hide_lines(g);
 }
 
@@ -2846,7 +2846,7 @@ ROUTINE(radar_spawn_blips) {
     g->y = (uint8_t)index_2;
 }
 
-ROUTINE(radar_spawn_panel) {
+ROUTINE(radar_spawn_ray) {
     uint16_t second = g->y;
     set_ram16(g, 2u, second);
     set_ram8(g, 0u, (uint8_t)g->a);

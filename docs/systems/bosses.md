@@ -246,5 +246,5 @@ The shield deflects shots, in his hand or thrown. Its path is longer below 8 hea
 Enemy 44 is his arms and body, effect 38 his mouth. The order is fixed: `kaiser_sigma_move` to the left, four homing missiles, move to the right, beam. `$3C` is 1 on the left. The beam goes high or low by the player's height on the screen (`$60`). It drains one health every 8 frames, or 16 with the body armour. A drifting shot, 1 health, also comes every 128 frames.
 
 ### Sigma Virus (60, 64)
-- `update_sigma_virus_chase`: a Cx4 wireframe face that follows the player up the shaft, one pixel a frame. It cannot be hurt. A touch holds the player, and nothing was found that lets go. It shrinks as it goes, and leaves at camera y `$0680`. The rising lava is small object 20.
+- `update_sigma_virus_chase`: a Cx4 wireframe face that follows the player up the shaft, one pixel a frame. It cannot be hurt. A touch holds the player (state `$1E`). The next hit, in the shaft the lava's, puts him in the hurt state and so frees him. It does not go below the middle of the screen. It shrinks as it goes, and leaves at camera y `$0680`. The rising lava is small object 20.
 - `update_sigma_virus_end`: the last scene. Message `$50`, then `$18`, then scene `$12`: Zero strikes the face, or Doppler if Zero is lost.

@@ -142,6 +142,13 @@ def rename(pairs, root, dry_run=False):
         replaced = _rename_in_doc(text, word, mapping)
         if replaced != text:
             new_texts[path] = replaced
+    both = mapping | {old.upper(): new.upper() for old, new in mapping.items()}
+    spelled = re.compile(r"(?<![A-Za-z0-9_])(" + "|".join(re.escape(o) for o in both) + r")(?![A-Za-z0-9_])")
+    for path in sorted(glob.glob(os.path.join(root, "port", "**", "*.[ch]"), recursive=True)):
+        text = read(path)
+        replaced = spelled.sub(lambda m: both[m.group(1)], text)
+        if replaced != text:
+            new_texts[path] = replaced
     changed = []
     for path, text in new_texts.items():
         if os.path.exists(path) and read(path) == text:

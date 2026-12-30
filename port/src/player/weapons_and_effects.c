@@ -559,7 +559,7 @@ ROUTINE(check_dust_floor) {
     }
 }
 
-ROUTINE(spawn_after_image) {
+ROUTINE(spawn_player_state_flash) {
     uint8_t character = obj8(g, PLAYER_CHARACTER);
     uint8_t index = 0u;
     if (character != 0u) {

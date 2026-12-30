@@ -270,6 +270,20 @@ Exit: every routine is in C, and every TAS run matches the ROM on every frame.
 
 Result (2026-12-29): done. 6,500 entry points are in C, along with the Cx4 program and the sound driver. The four left out are never called from C (`docs/systems/c_port.md`, "Known gaps"). The whole game in C matches the ROM on every frame of all 26 short movies and on all 179,169 steps of the TAS, from power-on to the credits. About 690 routines came from X2, some 5,700 were drafted from the disassembly by `tools/draft_port.py`, and the rest was written by hand. The TAS found four bugs that the short movies did not. What no check proves is in `docs/OPEN_ISSUES.md`.
 
+### Phase 10: close the open issues
+
+Every row of `docs/OPEN_ISSUES.md` ends as proved, proved unused, or cannot be known, with the reason.
+
+1. C port: run `check_port` with 60 random tries. Explain every difference, or fix it. The checkers use only addresses and block lists that the game could use.
+2. Scene movies: set up fights, bugs and never-run routines with `poke`, check them with `expect`, and run them through `play_port`.
+3. Makers and starters: a tool that lists every place that makes an object or sets a player state, with the writes seen in play.
+4. Pictures: look at every entry under "Looks not seen" and at the guessed names.
+5. Leftovers: bank `$09` in the moved ROM, tile `$3C`, the X2 comparisons. Then the notes, the full gate and the TAS.
+
+A scene set up with `poke` proves what the code does, not that play can get there. Its log never goes into `config/logged_code.txt`.
+
+Exit: no row of `docs/OPEN_ISSUES.md` is without an answer or a reason why there is none.
+
 ## Open questions
 
 - Are there cases where X3 reads a table that X2's tools expect at a fixed address?

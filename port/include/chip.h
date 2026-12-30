@@ -31,14 +31,6 @@ static inline void set_chip_ram8(Chip *c, uint32_t at, uint8_t value) {
     }
 }
 
-static inline uint8_t chip_rom8(const Chip *c, uint32_t address) {
-    uint32_t place = ((address >> 1) & 0x3F8000u) | (address & 0x7FFFu);
-    if ((address & 0x8000u) == 0u) {
-        return 0u;
-    }
-    return c->rom[place < CHIP_ROM_BYTES ? place : place - 0x80000u];
-}
-
 #define CHIP_JOB(name, outputs) void name(Chip *c)
 
 #include "chip_jobs.h"

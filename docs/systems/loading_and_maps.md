@@ -80,7 +80,7 @@ New in X3. With the helmet, X looks at a map of the stage's items on arrival.
 
 1. `player_finish_arrival` checks `wram_armour` bit 0 and that bit 1 of `wram_stage_flags` is clear. That bit is set after the map was shown, so a death does not show it again.
 2. `load_item_map` takes the stage's graphics set from `$06:8934` (sets `$4D` to `$54` for stages 1 to 8), loads it as task 1, and loads palette set `$AB`. It refuses when the first section number is not 0 or the stage has no map.
-3. `player_radar` loads sets `$4C` and `$67`, opens two panels (effect `$10`, params 8 and 7) for 48 frames, darkens the screen and hides the health bar. After 60 frames it adds panel 9 and layer 3, brightens the lines, and `radar_spawn_blips` marks the items not yet taken. The colours flicker until the fire button is pressed. Then the lines darken, layer 3 goes off and the screen gets light again.
+3. `player_radar` loads sets `$4C` and `$67`, sends rays out of X's helmet (effect `$10`, params 8 and 7) for 48 frames, darkens the screen and hides the health bar. After 60 frames it adds the rays of param 9 and shows the map on layer 3, brightens the lines, and `radar_spawn_blips` marks the items not yet taken. The colours flicker until the fire button is pressed. Then the lines darken, layer 3 goes off and the screen gets light again.
 4. `radar_restore_graphics` puts back the stage's own set from `$06:8943`.
 
 The helmet capsule calls `light_capsule_show_item_map`. It sets bit 4 of `$1F5F`, which skips the check of the section number and stage.

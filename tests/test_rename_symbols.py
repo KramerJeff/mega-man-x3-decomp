@@ -240,3 +240,14 @@ def test_rename_updates_shift_points(tmp_path):
     points.write_text("00 init_game 01\n09 init_game_extra\n1A - 2B\n")
     assert str(points) in rename([("init_game", "game_boot")], root)
     assert points.read_text() == "00 game_boot 01\n09 init_game_extra\n1A - 2B\n"
+
+
+def test_the_c_port_follows_in_both_spellings(tmp_path):
+    root = build(tmp_path)
+    folder = tmp_path / "port" / "src"
+    folder.mkdir(parents=True)
+    (folder / "boot.c").write_text("ROUTINE(init_game) {\n    ram8(g, WRAM_B);\n    init_game_extra(g);\n}\n")
+    (tmp_path / "port" / "names.h").write_text("#define WRAM_B 0x0020u\n#define WRAM_BB 1\n")
+    rename([("init_game", "game_boot"), ("wram_b", "wram_c")], root)
+    assert (folder / "boot.c").read_text() == "ROUTINE(game_boot) {\n    ram8(g, WRAM_C);\n    init_game_extra(g);\n}\n"
+    assert (tmp_path / "port" / "names.h").read_text() == "#define WRAM_C 0x0020u\n#define WRAM_BB 1\n"

@@ -299,18 +299,18 @@ List at `$0D18`, 15 slots. Table `run_enemy_type_jumps`. Names are from the cast
 | `01` | `update_hold_player_while_loading` | | Holds the player while a load runs, then goes. Nothing found makes it | |
 | `02` | `update_animated_tiles` | 0: `02`; 2: `03`; 4: `00`; 7: `04`; 13: `05 06` | Animated stage tiles. Only one can be live | The record: tiles and range of camera x |
 | `03` | `update_blady` | 3 | Blady | |
-| `04` | `update_stage_clear` | | Ends the stage and gives its weapon. One frame. No plain store of this type was found | |
+| `04` | `update_stage_clear` | | Ends the stage and gives its weapon. One frame. Nothing makes it | |
 | `05` | `update_carry_arm` | 1 | Carry Arm: a claw crane that lifts the player | Bits 4 to 6 the top height. Low bits: the section in which it goes away |
 | `06` | `update_spycopter` | 0, 3, 4, 5 | Spycopter (likely) | |
 | `07` | `update_title_three` | | The "3" of the title logo | 0 stands still for the menu, 1 flies in |
 | `08` | `update_notor_banger` | 0: `01`; 1: `00 01 80`; 2, 3, 4, 8, 9, 14: `00` | Notor Banger | Bit 0: jumps after each volley |
 | `09` | `update_escanail` | 11, 14: `00 40` | Escanail (likely): slides down a wall fast and climbs back | `$40` the other wall |
-| `0A` | `update_cargo_flyer` | | Cargo flyer. Made by type 0F, never seen in play | 0 body, 2 claw |
+| `0A` | `update_cargo_flyer` | | Cargo flyer. Made by type 0F, seen only in a scene movie | 0 body, 2 claw |
 | `0B` | `update_caterkiller` | 0, 5, 10, 11: `00 80`; 4, 12: `00`; 8: `80` | Caterkiller (likely) | Bit 7: wall on the other side |
 | `0C` | `update_drill_waying` | 7 | Drill Waying | |
 | `0D` | `update_helit` | 1, 2, 6, 11, 14 | Helit | 0 hovers. `$80` flies at the player, not placed |
 | `0E` | `update_wall_cancer` | 3: `00`; 6, 7, 9, 12, 14: `00 01` | Wall Cancer | 0 or not 0: which wall |
-| `0F` | `update_cargo_ambush` | 1 | Runs a locked fight. Never seen in play | |
+| `0F` | `update_cargo_ambush` | 1 | Runs a locked fight. Seen only in a scene movie | |
 | `10` | `update_weapon_get_picture` | | The turning weapon picture of the weapon get screen. Always in slot `$0D58` | |
 | `11` | `update_crablaster` | 5: `00 B0` | Crablaster | Bit 7: on the ceiling |
 | `12` | `update_breakable_wall` | | Hitbox over a breakable wall. Made by small object 0C | The wall, 16 bytes in `breakable_wall_start_data` |
@@ -354,7 +354,7 @@ List at `$0D18`, 15 slots. Table `run_enemy_type_jumps`. Names are from the cast
 | `38` | `update_sliding_wall_block` | 10 | Blocks that slide out of the walls of a shaft | 0 from the left, then by turns |
 | `39` | `update_falling_bridge` | 9: `00 01 02` | Bridge that falls piece by piece | The bridge |
 | `3A` | `update_ride_armour_breakable_floor` | 5 | Floor that breaks under a vehicle | |
-| `3B` | `update_factory_entrance_cover` | 6 | Closes the floor over the way to Vile's factory (likely) | |
+| `3B` | `update_factory_entrance_cover` | 6 | Closes the floor over the way to Vile's factory | |
 | `3C` | `update_quake_wall` | 6 | Wall that only the quake (shot 12) breaks | |
 | `3D` | `update_swivel_gun` | 5: `00 01 02`; 12: `00` | Gun that sweeps a laser sight. Official name not known | Bits 0 to 6 range and beam length. Bit 7: on the floor and aims up, else it hangs and aims down |
 | `3E` | `update_spiked_ceiling` | | Spiked ceiling of the Rex-2000 fight. Made by type 51 | 0 the machine, 1 to 3 the ceiling |
@@ -385,7 +385,7 @@ List at `$0D18`, 15 slots. Table `run_enemy_type_jumps`. Names are from the cast
 | `57` | `update_toxic_seahorse` | 4, 12 | Toxic Seahorse | |
 | `58` | `update_volt_catfish` | 5, 12 | Volt Catfish | |
 | `59` | `update_gravity_beetle` | 3, 12 | Gravity Beetle | |
-| `5A` | `update_press_disposer` | 10 | Press Disposer | 0 body, 1 acid spitter, 2 grab hand, 3 hitbox at the right end of the floor, 4 crane |
+| `5A` | `update_press_disposer` | 10 | Press Disposer | 0 body, 1 acid spitter, 2 grab hand, 3 the grinder at the right end of the conveyor, 4 crane |
 | `5B` | `update_mosquitus` | 11 | Mosquitus | |
 | `5C` | `update_light_hologram` | | Dr. Light's hologram. Made by the capsule | Kind of upgrade |
 | `5D` | `update_godkarmachine` | | Godkarmachine O Inary. Made by type 45 | |

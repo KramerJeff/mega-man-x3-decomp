@@ -2,7 +2,7 @@
 
 Everything here was read in the code. It is in the original ROM; the disassembly keeps it and a C port must copy what shows in play. Working oddities are in `quirks.md`.
 
-No row was checked against a recorded play, so every effect here is what the code says must happen. Addresses are for looking things up; the labels are what the source uses.
+The rows with a test in `tests/test_original_bugs.py` were proved by running the original routine with a chosen state. The others come from reading. No row was checked against a recorded play. Addresses are for looking things up; the labels are what the source uses.
 
 ## Bugs that can show in play
 
@@ -14,7 +14,7 @@ No row was checked against a recorded play, so every effect here is what the cod
 | `player_up_dash` `$04:8C05`, `player_air_dash` `$04:8AB6` | `bit $04` tests the contact bits against the fraction of the x position | `bit #$04`, on the floor | `PLAYER_FLOOR_SNAP_OFF` is cleared or kept by chance during the dash |
 | `load_stage` `$00:A1D0` | After a death, when the item map was already shown, it skips the load of the stage number into Y, which is still 0. It then loads the graphics set of the first entry of `$06:8943`, `$66` | Read the entry of the stage | Needs the helmet. Stages 0 and 3 want `$66`. Stages 2, 4, 10 and 11 do not get their own set back, and the others get one they should not. Wrong background tiles wherever the section's own tiles do not cover them (likely) |
 | `spawn_ride_armour_hawk_jet` `$03:A67C` | Does nothing unless the armour is the Hawk, but the Kangaroo's `ride_armour_drill_hold` and `ride_armour_drill_dash` call it | An effect for the drill dash (likely) | The Kangaroo's dash has no jet |
-| `goliath_lobbed_shot_fly` `$05:B5FC` | Adds `$A0` to the camera with the carry left by the calls before it (`step_anim` keeps the flags, so it comes from `draw_on_screen`), and compares only the low byte of y | `clc`, and a compare of the word | The shot can stop a pixel off |
+| `goliath_lobbed_shot_fly` `$05:B5FC` | Adds `$A0` to the camera with the carry left by the calls before it (`step_anim` keeps the flags, so it comes from `draw_on_screen`), and compares only the low byte of y | `clc`, and a compare of the word | The shot stops a pixel low when its draw list already holds 32 sprites |
 | `volt_kurageil_start_right_hand` `$3C:B87B` | `rep #$20` before an `adc`, where the left hand has `rep #$21` | Clear the carry | The right hand can start one pixel lower, by the carry of the call before |
 | `victoroid_fist_count_down` `$04:FD2F`, `tombort_wing_scrap_count_down` `$05:CBE6` | `cmp $10`, the attribute byte | `cmp #$10` | The blink before the end changes speed at the wrong time |
 | `walk_blaster_shot_remove` `$3A:FA16` | Compares what `step_anim` left in A | Load the timer `$34` | The fade does not blink as planned |

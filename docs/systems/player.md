@@ -96,7 +96,7 @@ Walking is `$0178` (`$0198` or `$01C8` on slopes), a dash `$0375`, a jump `$0553
 - `$40`, body: the force field takes off more.
 - `$80`, legs: the second air dash.
 
-All four chips give the gold palette. No other effect of the full set was found in the player's code. The helmet also breaks tile `$3C` from below.
+All four chips give the gold palette. No other effect of the full set was found in the player's code. With the helmet, X may start a jump right under a `$3C` tile (`check_ceiling`). His head still stops at it, and it does not break.
 
 ## Damage
 
@@ -154,7 +154,7 @@ A collision byte is a kind, with bit 6 set for a moving tile and bit 7 for a sli
 | 0, `$0F`, `$10` | Empty | `$33` and up | Solid |
 | 1 to `$0C` | Slopes, 1 to 4 steep | `$36` | Solid, with no wall slide or wall kick |
 | `$0D`, `$0E` | Water | `$37`, `$38` | Conveyor to the left, to the right |
-| `$11` | Quicksand | `$3C` | Broken by the helmet |
+| `$11` | Quicksand | `$3C` | Solid, with no wall slide or wall kick. The girders of the crane shaft in stage 6 |
 | `$12`, `$13` | Ladder and its top | `$3E` | Spikes, 2 damage |
 | `$30`, `$31` | Empty, but they splash; see below | `$3F` | Deadly, 127 damage |
 
